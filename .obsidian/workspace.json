@@ -4,19 +4,39 @@
     "type": "split",
     "children": [
       {
-        "id": "8311413c30810b10",
+        "id": "825389423b31bdd6",
         "type": "tabs",
         "children": [
           {
-            "id": "279e900b3baf2647",
+            "id": "fe9832907d61b0ef",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/04 Strategie di ricerca - SFS e SBS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "04 Strategie di ricerca - SFS e SBS"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6ce2a65a0652c0e3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "430c3e15333f0aa8",
             "type": "leaf",
             "state": {
               "type": "pdf",
               "state": {
-                "file": "Machine Learning/slide/Lec16 - Diffusion Models.pdf"
+                "file": "Machine Learning/Modulo 1/Machine Learning-Chapter-3.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "Lec16 - Diffusion Models"
+              "title": "Machine Learning-Chapter-3"
             }
           }
         ]
@@ -39,10 +59,12 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
-              "title": "Esplora risorse"
+              "title": "Esplora file"
             }
           },
           {
@@ -85,7 +107,7 @@
       {
         "id": "5b6acb33249dd028",
         "type": "tabs",
-        "dimension": 54.94186046511628,
+        "dimension": 37.87575150300601,
         "children": [
           {
             "id": "97eba380b4830006",
@@ -164,7 +186,7 @@
       {
         "id": "8c5d0feee6612537",
         "type": "tabs",
-        "dimension": 45.05813953488372,
+        "dimension": 62.124248496993985,
         "children": [
           {
             "id": "4fa20398feab46e3",
@@ -185,10 +207,10 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "switcher:Apri selezione rapida": false,
+      "switcher:Apri selettore rapido": false,
+      "daily-notes:Apri nota giornaliera": false,
       "graph:Apri vista grafo": false,
       "canvas:Crea nuova lavagna": false,
-      "daily-notes:Apri nota del giorno": false,
       "templates:Inserisci modello": false,
       "command-palette:Apri riquadro comandi": false,
       "bases:Crea nuova Base": false,
@@ -200,55 +222,54 @@
       "omnisearch:Omnisearch": false
     }
   },
-  "active": "279e900b3baf2647",
+  "active": "94f57f1a7dd72b8a",
   "lastOpenFiles": [
-    "Machine Learning/Lec7-GradientDescent.pdf",
-    "Machine Learning/Lec13-Intro2NN.pdf",
-    "Machine Learning/appunti/pseudocodice/16 Diffusion Models - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/10 Regularization - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/11 Unsupervised Learning - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/15 Modelli Generativi - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/14 Reti Neurali II - Ottimizzazione e CNN - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/12 Clustering - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/7 Gradient Descent - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/Ensemble Learning - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/13 Introduzione alle Reti Neurali - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/9 SVM - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/6 Multi-class Classification - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/6 Decision Trees - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/5 Perceptron - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice/4 KNN - Pseudocodice.md",
-    "Machine Learning/appunti/pseudocodice",
-    "Machine Learning/appunti/Conditional VAE - training.svg",
-    "Machine Learning/appunti/Conditional VAE - training.png",
-    "Machine Learning/appunti/Ensemble Learning.md",
-    "Machine Learning/appunti/9 SVM.md",
-    "Machine Learning/appunti/7 Gradient Descent.md",
-    "Machine Learning/appunti/6 Multi-class Classification.md",
-    "Machine Learning/appunti/6 Decision Trees.md",
-    "Machine Learning/appunti/5 Perceptron.md",
-    "Machine Learning/appunti/4 KNN.md",
-    "Machine Learning/appunti/3 MLBasics.md",
-    "Machine Learning/appunti/2 MLBasics.md",
-    "Machine Learning/appunti/16 Diffusion Models.md",
-    "Machine Learning/appunti/15 Modelli Generativi.md",
-    "Machine Learning/slide/Lec9-SVM.pdf",
-    "Machine Learning/slide/Lec7-GradientDescent.pdf",
-    "Machine Learning/slide/Lec6-Multi-class Classification.pdf",
-    "Machine Learning/slide/Lec6 - Decision_Trees.pdf",
-    "Machine Learning/slide/Lec5-Perceptron.pdf",
-    "Machine Learning/slide/Lec4-KNN.pdf",
-    "Machine Learning/slide/Lec3-MLBasics.pdf",
-    "Machine Learning/slide/Lec2-MLBasics.pdf",
-    "Machine Learning/Conditional VAE - training.svg",
-    "Machine Learning/Conditional VAE - training.png",
-    "Machine Learning/_dg_34.png",
-    "Machine Learning/_dg_33.png",
-    "Machine Learning/_dg_32.png",
-    "Machine Learning/_dg_31.png",
-    "Machine Learning/_dif_51.png",
-    "Machine Learning/_dif_50.png",
-    "Primo Anno/Joey/joey.canvas",
+    "images/04 SFS e SBS - schema.svg",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/02 Feature Selection e Divergenza.md",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/04 Strategie di ricerca - SFS e SBS.md",
+    "Machine Learning/Modulo 1/Machine Learning-Chapter-3.pdf",
+    "images/02 Divergenza - sovrapposizione.svg",
+    "images/03 Errore di Bayes - aree.svg",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/03 Bhattacharyya e Jeffries-Matusita.md",
+    "images/03 Jeffries-Matusita - radici.svg",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/02 Feature Selection e Divergenza.md.tmp.21372.b3ac832ed76b",
+    "image.png",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/01 Introduzione e Hughes Effect.md",
+    "Foundations of Artificial Intelligence/Foundations of Artificial Intelligence.md",
+    "Machine Learning/Modulo 1/Machine Learning-Chapter-4.pdf",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/00 Indice Chapter 3.md",
+    "Machine Learning/Modulo 1/Chapter 2 - Statistical Estimation/08 EM Algorithm.md",
+    "Machine Learning/Modulo 1/Machine Learning-Chapter-2.pdf",
+    "Machine Learning/sedfsVqQm",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/99 Formulario e domande Chapter 3.md",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/99 Formulario e domande Chapter 3.md.tmp.28308.61e7aa409ec2",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/08 PCA vs LDA.md",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/07 LDA - Linear Discriminant Analysis.md",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/06 PCA - Principal Component Analysis.md",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/05 Feature Extraction.md",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/00a Prerequisiti Chapter 3.md",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/00 Indice Chapter 3.md.tmp.28308.cbc7784ba42c",
+    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction",
+    "Machine Learning/Modulo 1/Chapter 2 - Statistical Estimation/07 Parzen Windows.md",
+    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/03 Frequenza e trasformata di Fourier.md",
+    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/02 Sistemi LTI, risposta all'impulso e convoluzione.md",
+    "Signal Image and Video/slides/01-theory-1.pdf",
+    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/01 Segnali e sistemi.md",
+    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/00 Indice Theory 1.md",
+    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/sedDbvb9M",
+    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/00 Indice Theory 2.md",
+    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/99 Formulario e domande Theory 1.md",
+    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/04 Filtri lineari nel dominio della frequenza.md",
+    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/99 Formulario e domande Theory 2.md",
+    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/06 DFT e filtraggio nel dominio digitale.md",
+    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/05 Sistemi numerici e convoluzione discreta.md",
+    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/04 Codifica e bitrate.md",
+    "Machine Learning/Modulo 1/Chapter 2 - Statistical Estimation/08 EM - mixture e dati incompleti.svg",
+    "images/07 Parzen Windows - bias.svg",
+    "images/07 Parzen Windows - kernel sferico.svg",
+    "images/07 Parzen Windows - interpolazione gaussiana.svg",
+    "images/07 Parzen Windows - finestre 1D.svg",
+    "LT/Primo Anno/Joey/joey.canvas",
     "Untitled.canvas"
   ]
 }
