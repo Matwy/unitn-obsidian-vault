@@ -1,9 +1,9 @@
 {
   "settings": {
-    "migrated": 4,
+    "migrated": 6,
     "iconPacksPath": ".obsidian/icons",
     "fontSize": 16,
-    "emojiStyle": "none",
+    "emojiStyle": "native",
     "iconColor": null,
     "recentlyUsedIcons": [
       "Fas3",
@@ -26,7 +26,13 @@
     "iconsBackgroundCheckEnabled": false,
     "iconsInNotesEnabled": true,
     "iconsInLinksEnabled": true,
-    "iconIdentifier": ":"
+    "iconIdentifier": ":",
+    "iconInTitlePosition": "above",
+    "iconInFrontmatterFieldName": "icon",
+    "iconColorInFrontmatterFieldName": "iconColor",
+    "lucideIconPackType": "native",
+    "debugMode": false,
+    "useInternalPlugins": false
   },
   "probabilità e statistica": "FasPercent",
   "Programmazione 2": "FabJava",
@@ -48,5 +54,21 @@
   "LT/Primo Anno/Calcolatori/Procedure.md": "SiRiscv",
   "LT/Primo Anno/Calcolatori/Reti Logiche.md": "TiLogicOr",
   "LT/Primo Anno/Calcolatori/RISC V.md": "SiRiscv",
-  "LT/Secondo Anno/Terzo Semestre.md": "Fas3"
+  "LT/Secondo Anno/Terzo Semestre.md": "Fas3",
+  "Foundations of Artificial Intelligence": "LiBot",
+  "Machine Learning": "LiBrain",
+  "Signal Image and Video": "LiAudioWaveform",
+  "LT/Secondo Anno/Algoritmi e strutture dati": "TiBinaryTree",
+  "LT/Secondo Anno/Basi di dati": "LiDatabase",
+  "LT/Secondo Anno/computerNetworkSecurity": "LiShieldCheck",
+  "LT/Secondo Anno/Fisica": "LiAtom",
+  "LT/Secondo Anno/Ingegneria del Sofware": "LiCode",
+  "LT/Secondo Anno/Reti": "LiGlobe",
+  "LT/Secondo Anno/sistemi operativi": "SiLinux",
+  "LT/Terzo anno/Embedded": "SiArduino",
+  "LT/Terzo anno/fisiologia": "LiHeartPulse",
+  "LT/Terzo anno/Introduction to Machine Learning": "LiBrainCircuit",
+  "LT/Terzo anno/Linguaggi formali": "LiRegex",
+  "LT/Terzo anno/Logica Computazionale": "TiLogicAnd",
+  "LT/Terzo anno/Mobile e tablet": "LiSmartphone"
 }

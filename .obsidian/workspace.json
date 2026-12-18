@@ -4,42 +4,47 @@
     "type": "split",
     "children": [
       {
-        "id": "825389423b31bdd6",
+        "id": "c660f985238520df",
         "type": "tabs",
         "children": [
           {
-            "id": "fe9832907d61b0ef",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/04 Strategie di ricerca - SFS e SBS.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "04 Strategie di ricerca - SFS e SBS"
-            }
-          }
-        ]
-      },
-      {
-        "id": "6ce2a65a0652c0e3",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "430c3e15333f0aa8",
+            "id": "609c7fe4668f4103",
             "type": "leaf",
             "state": {
               "type": "pdf",
               "state": {
-                "file": "Machine Learning/Modulo 1/Machine Learning-Chapter-3.pdf"
+                "file": "Foundations of Artificial Intelligence/Slides/lab/11-slides-planning_scheduling-complete.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "Machine Learning-Chapter-3"
+              "title": "11-slides-planning_scheduling-complete"
+            }
+          },
+          {
+            "id": "e69e758631bfad19",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "Foundations of Artificial Intelligence/Slides/lab/07-slides-propositional-complete.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "07-slides-propositional-complete"
+            }
+          },
+          {
+            "id": "77e1b6f06bfc4f33",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "Foundations of Artificial Intelligence/Past Exams/2026.06.10_main_v1_withsolutions.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "2026.06.10_main_v1_withsolutions"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -98,7 +103,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 290.5026054382324
+    "width": 427.32574462890625
   },
   "right": {
     "id": "343aed3ed67e75fe",
@@ -107,28 +112,14 @@
       {
         "id": "5b6acb33249dd028",
         "type": "tabs",
-        "dimension": 37.87575150300601,
         "children": [
           {
-            "id": "97eba380b4830006",
-            "type": "leaf",
-            "state": {
-              "type": "tag",
-              "state": {
-                "sortOrder": "frequency",
-                "useHierarchy": true
-              },
-              "icon": "lucide-tags",
-              "title": "Tags"
-            }
-          },
-          {
-            "id": "6ddcea47d6169af4",
+            "id": "505bb2a969117326",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Algoritmi e strutture dati/Grafi.md",
+                "file": "Machine Learning/Modulo 1 Parte 1/Machine Learning-Chapter-3.pdf",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -138,58 +129,40 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for Grafi"
+              "title": "Riferimenti"
             }
           },
           {
-            "id": "77d6a03e3eba1cf6",
-            "type": "leaf",
-            "state": {
-              "type": "outline",
-              "state": {
-                "file": "Algoritmi e strutture dati/files/seconda parte/15-local.pdf",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "Outline of 15-local"
-            }
-          },
-          {
-            "id": "c3345420286f6eb8",
-            "type": "leaf",
-            "state": {
-              "type": "chronology-calendar-view",
-              "state": {},
-              "icon": "clock",
-              "title": "Chronology"
-            }
-          },
-          {
-            "id": "b6c21c3b1e103f41",
+            "id": "e064732ae8de7dd3",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Algoritmi e strutture dati/Grafi.md",
+                "file": "Foundations of Artificial Intelligence/Slides/Senza animazioni/HANDOUTS-05-CSPs.pdf",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from Grafi"
+              "title": "Collegamenti in uscita"
             }
-          }
-        ],
-        "currentTab": 3
-      },
-      {
-        "id": "8c5d0feee6612537",
-        "type": "tabs",
-        "dimension": 62.124248496993985,
-        "children": [
+          },
           {
-            "id": "4fa20398feab46e3",
+            "id": "1a004aeb36d56af9",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etichette"
+            }
+          },
+          {
+            "id": "493357f0f316df1d",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -197,13 +170,68 @@
               "icon": "lucide-git-fork",
               "title": "Vista grafo"
             }
+          },
+          {
+            "id": "bf09087b2be07261",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Machine Learning/Modulo 1 Parte 1/Machine Learning-Chapter-3.pdf",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Struttura"
+            }
+          },
+          {
+            "id": "ff8eac95b0ebec0d",
+            "type": "leaf",
+            "state": {
+              "type": "claudian-view",
+              "state": {
+                "tabWorkspace": {
+                  "version": 1,
+                  "openTabs": [
+                    {
+                      "tabId": "tab-1793625153913-lka7hku",
+                      "conversationId": "conv-1797437009277-tm3qbyzz2"
+                    },
+                    {
+                      "tabId": "tab-1795092786943-m1lnkuv",
+                      "conversationId": null,
+                      "draftModel": "opus",
+                      "providerId": "claude"
+                    },
+                    {
+                      "tabId": "tab-1795163715345-shvvogx",
+                      "conversationId": "conv-1796144095587-xp9wnj3i7"
+                    },
+                    {
+                      "tabId": "tab-1796898485970-6k2b8gc",
+                      "conversationId": null,
+                      "draftModel": "opus",
+                      "providerId": "claude"
+                    }
+                  ],
+                  "activeTabId": "tab-1793625153913-lka7hku",
+                  "expandedTitleTabIds": [
+                    "tab-1796898485970-6k2b8gc"
+                  ]
+                }
+              },
+              "icon": "bot",
+              "title": "Claudian"
+            }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 304,
-    "collapsed": true
+    "width": 601.985595703125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -214,61 +242,61 @@
       "templates:Inserisci modello": false,
       "command-palette:Apri riquadro comandi": false,
       "bases:Crea nuova Base": false,
-      "syncthing-integration:Open Syncthing conflict manager modal": false,
       "templater-obsidian:Templater": false,
-      "obsidian-projects:Open projects": false,
-      "chronology:Open Chronology": false,
+      "realclaudian:Open Claudian": false,
       "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "obsidian-projects:Open projects": false,
       "omnisearch:Omnisearch": false
     }
   },
-  "active": "94f57f1a7dd72b8a",
+  "active": "ff8eac95b0ebec0d",
   "lastOpenFiles": [
-    "images/04 SFS e SBS - schema.svg",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/02 Feature Selection e Divergenza.md",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/04 Strategie di ricerca - SFS e SBS.md",
-    "Machine Learning/Modulo 1/Machine Learning-Chapter-3.pdf",
-    "images/02 Divergenza - sovrapposizione.svg",
-    "images/03 Errore di Bayes - aree.svg",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/03 Bhattacharyya e Jeffries-Matusita.md",
-    "images/03 Jeffries-Matusita - radici.svg",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/02 Feature Selection e Divergenza.md.tmp.21372.b3ac832ed76b",
-    "image.png",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/01 Introduzione e Hughes Effect.md",
+    "Foundations of Artificial Intelligence/Past Exams/2026.07.15_main_v1_withoutsolutions.pdf",
+    "Foundations of Artificial Intelligence/Past Exams/2026.07.15_main_v1_withsolutions.pdf",
+    "Foundations of Artificial Intelligence/Past Exams/2026.09.08_main_withsolutions.pdf",
+    "Foundations of Artificial Intelligence/Past Exams/2026.11.06_main_withoutsolutions.pdf",
+    "Foundations of Artificial Intelligence/Past Exams/2026.11.06_main_withsolutions.pdf",
+    "Foundations of Artificial Intelligence/Past Exams/2026.12.21_main_withsolutions.pdf",
+    "Foundations of Artificial Intelligence/Past Exams/MOCK-21-dec.pdf",
+    "Foundations of Artificial Intelligence/Slides/lab/07-slides-propositional-complete.pdf",
+    "Foundations of Artificial Intelligence/Slides/lab/06-2-slides-csp-complete.pdf",
+    "Foundations of Artificial Intelligence/Slides/lab/05-slides-adversarial-complete.pdf",
+    "Foundations of Artificial Intelligence/Slides/lab/04-slides-online_search-complete.pdf",
     "Foundations of Artificial Intelligence/Foundations of Artificial Intelligence.md",
-    "Machine Learning/Modulo 1/Machine Learning-Chapter-4.pdf",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/00 Indice Chapter 3.md",
-    "Machine Learning/Modulo 1/Chapter 2 - Statistical Estimation/08 EM Algorithm.md",
-    "Machine Learning/Modulo 1/Machine Learning-Chapter-2.pdf",
-    "Machine Learning/sedfsVqQm",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/99 Formulario e domande Chapter 3.md",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/99 Formulario e domande Chapter 3.md.tmp.28308.61e7aa409ec2",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/08 PCA vs LDA.md",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/07 LDA - Linear Discriminant Analysis.md",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/06 PCA - Principal Component Analysis.md",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/05 Feature Extraction.md",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/00a Prerequisiti Chapter 3.md",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction/00 Indice Chapter 3.md.tmp.28308.cbc7784ba42c",
-    "Machine Learning/Modulo 1/Chapter 3 - Feature Reduction",
-    "Machine Learning/Modulo 1/Chapter 2 - Statistical Estimation/07 Parzen Windows.md",
-    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/03 Frequenza e trasformata di Fourier.md",
-    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/02 Sistemi LTI, risposta all'impulso e convoluzione.md",
-    "Signal Image and Video/slides/01-theory-1.pdf",
-    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/01 Segnali e sistemi.md",
-    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/00 Indice Theory 1.md",
-    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/sedDbvb9M",
-    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/00 Indice Theory 2.md",
-    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/99 Formulario e domande Theory 1.md",
-    "Signal Image and Video/appunti/01 Theory 1 - Segnali e sistemi/04 Filtri lineari nel dominio della frequenza.md",
-    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/99 Formulario e domande Theory 2.md",
-    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/06 DFT e filtraggio nel dominio digitale.md",
-    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/05 Sistemi numerici e convoluzione discreta.md",
-    "Signal Image and Video/appunti/02 Theory 2 - Da analogico a digitale/04 Codifica e bitrate.md",
-    "Machine Learning/Modulo 1/Chapter 2 - Statistical Estimation/08 EM - mixture e dati incompleti.svg",
-    "images/07 Parzen Windows - bias.svg",
-    "images/07 Parzen Windows - kernel sferico.svg",
-    "images/07 Parzen Windows - interpolazione gaussiana.svg",
-    "images/07 Parzen Windows - finestre 1D.svg",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/00c Discorso di presentazione.md",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/99 Test di fattibilità - risultati.md",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e6_slider_rumore_kepler10_run1.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e6_injection_recovery_run1.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e6_slider_rumore_kepler10.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e6_injection_recovery.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/00b Stato dell'arte e riferimenti.md",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e5_challenge_curve_ripiegate.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e2_bls_numpy_vs_astropy.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e4_teoria_armoniche.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e4_ls_vs_bls_c.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e4_fft_ls_vs_bls_b.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/README.md",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/codice/figure/e3_spettro_prima_dopo.png",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/01 L'idea - il metodo dei transiti.md",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/03 Il rumore e il preprocessing.md",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/02 Il dato - la curva di luce di Kepler.md",
+    "Signal Image and Video/Progetto - Exoplanet Hunter/00 Indice Progetto.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 2 - Statistical Estimation/08 EM Algorithm.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 3 - Feature Reduction/07 LDA - Linear Discriminant Analysis.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 1 - Introduction/03 Esempio fish-packing - feature e overfitting.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 1 - Introduction/02 Sistema ML - schema a blocchi e fasi di progetto.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 1 - Introduction/01 Segnali e tipi di apprendimento.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 1 - Introduction/99 Formulario e domande Chapter 1.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 1 - Introduction/04 Applicazioni.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 1 - Introduction/00 Indice Chapter 1.md",
+    "altro/The London System in 12 Lessons - de Prado (IT).md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 3 - Feature Reduction/02 Feature Selection e Divergenza.md",
+    "esercizi core.md",
+    "LT/Primo Anno/Secondo Semestre.md",
+    "LT/Primo Anno/Primo Semestre.md",
+    "Machine Learning/Modulo 1 Parte 1/Chapter 2 - Statistical Estimation/05 Stima Bayesiana.md",
+    "Foundations of Artificial Intelligence/appunti/Chapter 05 - Constraint Satisfaction Problems/06 Local Search con CSP - Min-Conflicts.md",
+    "Foundations of Artificial Intelligence/appunti/Chapter 05 - Constraint Satisfaction Problems/03 Path Consistency e K-Consistency.md",
     "LT/Primo Anno/Joey/joey.canvas",
     "Untitled.canvas"
   ]

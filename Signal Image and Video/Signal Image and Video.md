@@ -12,4 +12,7 @@ pdf:
 - [[00-intro.pdf]]
 - [[01-theory-1.pdf]] → appunti: [[00 Indice Theory 1]]
 - [[02-theory-2.pdf]] → appunti: [[00 Indice Theory 2]]
-- [[03-images-1.pdf]]
+- [[03-images-1.pdf]] → appunti: [[00 Indice Images 1]]
+- [[04-images-2.pdf]] → appunti: [[00 Indice Images 2]]
+- [[05-images-3.pdf]] → appunti: [[00 Indice Images 3]]
+- [[06-video-1.pdf]] → appunti: [[00 Indice Video 1]]

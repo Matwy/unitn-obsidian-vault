@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 760" width="880" height="760" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="880" height="760" rx="10" fill="#ffffff"/>
+<text x="50.0" y="30.0" font-size="17" font-weight="600" fill="#222" text-anchor="start">LDA multiclasse: J(W) = |WᵗS<tspan baseline-shift="sub" font-size="75%">B</tspan>W| / |WᵗS<tspan baseline-shift="sub" font-size="75%">W</tspan>W| come rapporto di "volumi"</text>
+<text x="50.0" y="50.0" font-size="12" font-weight="normal" fill="#555" text-anchor="start">Esempio con C = 3 classi, già proiettate nello spazio (y₁, y₂) a C − 1 = 2 dimensioni.  |S| = λ₁·λ₂ ∝ (area dell'ellisse)²</text>
+<rect x="40" y="70" width="395" height="360" rx="8" fill="#fafafa" stroke="#ddd"/>
+<text x="55.0" y="94.0" font-size="14" font-weight="600" fill="#b7791f" text-anchor="start">① Numeratore |WᵗS<tspan baseline-shift="sub" font-size="75%">B</tspan>W|: volume delle MEDIE</text>
+<text x="55.0" y="112.0" font-size="12" font-weight="normal" fill="#555" text-anchor="start">Quanto le medie delle classi sono sparse attorno a m.</text>
+<circle cx="125.7" cy="314.5" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="126.6" cy="333.4" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="106.5" cy="336.4" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="164.7" cy="306.1" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="162.5" cy="310.8" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="144.2" cy="317.1" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="85.5" cy="317.2" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="147.4" cy="309.0" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="84.8" cy="377.7" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="107.7" cy="342.0" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="141.7" cy="323.1" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="147.8" cy="335.3" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="141.8" cy="312.9" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="114.2" cy="289.6" r="3.2" fill="#dd6b20" fill-opacity="0.18"/>
+<circle cx="356.9" cy="292.4" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="323.3" cy="346.3" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="331.2" cy="329.5" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="359.0" cy="313.8" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="328.3" cy="350.0" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="326.2" cy="300.1" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="318.0" cy="324.9" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="353.1" cy="355.7" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="342.4" cy="293.8" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="283.6" cy="347.2" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="338.0" cy="344.1" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="355.2" cy="322.1" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="299.3" cy="316.3" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="360.1" cy="297.4" r="3.2" fill="#2b6cb0" fill-opacity="0.18"/>
+<circle cx="278.0" cy="138.7" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="240.4" cy="187.2" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="254.5" cy="167.5" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="224.1" cy="190.8" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="209.4" cy="177.7" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="273.7" cy="195.3" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="195.5" cy="163.5" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="278.1" cy="133.6" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="182.9" cy="230.8" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="247.2" cy="172.4" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="205.1" cy="143.9" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="268.4" cy="146.0" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="244.0" cy="146.1" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<circle cx="282.4" cy="131.5" r="3.2" fill="#2f855a" fill-opacity="0.18"/>
+<ellipse cx="234.7" cy="271.0" rx="119.3" ry="104.3" transform="rotate(-12.1 234.7 271.0)" fill="#b7791f" fill-opacity="0.12" stroke="#b7791f" stroke-width="2.2" stroke-dasharray="6,4"/>
+<line x1="234.7" y1="271.0" x2="128.7" y2="323.2" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<line x1="234.7" y1="271.0" x2="333.9" y2="323.8" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<line x1="234.7" y1="271.0" x2="241.7" y2="166.1" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<rect x="123.7" y="318.2" width="10" height="10" fill="#dd6b20" stroke="#fff" stroke-width="1.5"/>
+<text x="137.7" y="315.2" font-size="13" font-weight="600" fill="#dd6b20" text-anchor="start">m₁</text>
+<rect x="328.9" y="318.8" width="10" height="10" fill="#2b6cb0" stroke="#fff" stroke-width="1.5"/>
+<text x="342.9" y="315.8" font-size="13" font-weight="600" fill="#2b6cb0" text-anchor="start">m₂</text>
+<rect x="236.7" y="161.1" width="10" height="10" fill="#2f855a" stroke="#fff" stroke-width="1.5"/>
+<text x="250.7" y="158.1" font-size="13" font-weight="600" fill="#2f855a" text-anchor="start">m₃</text>
+<circle cx="234.7" cy="271.0" r="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="242.7" y="287.0" font-size="11" font-weight="600" fill="#222" text-anchor="start">m (globale)</text>
+<text x="237.0" y="420.0" font-size="13" font-weight="600" fill="#b7791f" text-anchor="middle">Lo voglio GRANDE: classi lontane tra loro</text>
+<rect x="445" y="70" width="395" height="360" rx="8" fill="#fafafa" stroke="#ddd"/>
+<text x="460.0" y="94.0" font-size="14" font-weight="600" fill="#6b46c1" text-anchor="start">② Denominatore |WᵗS<tspan baseline-shift="sub" font-size="75%">W</tspan>W|: volume dei CAMPIONI</text>
+<text x="460.0" y="112.0" font-size="12" font-weight="normal" fill="#555" text-anchor="start">Quanto è sparpagliata ogni classe attorno alla sua media.</text>
+<circle cx="530.7" cy="314.5" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="531.6" cy="333.4" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="511.5" cy="336.4" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="569.7" cy="306.1" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="567.5" cy="310.8" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="549.2" cy="317.1" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="490.5" cy="317.2" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="552.4" cy="309.0" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="489.8" cy="377.7" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="512.7" cy="342.0" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="546.7" cy="323.1" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="552.8" cy="335.3" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="546.8" cy="312.9" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="519.2" cy="289.6" r="3.2" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="761.9" cy="292.4" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="728.3" cy="346.3" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="736.2" cy="329.5" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="764.0" cy="313.8" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="733.3" cy="350.0" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="731.2" cy="300.1" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="723.0" cy="324.9" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="758.1" cy="355.7" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="747.4" cy="293.8" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="688.6" cy="347.2" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="743.0" cy="344.1" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="760.2" cy="322.1" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="704.3" cy="316.3" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="765.1" cy="297.4" r="3.2" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="683.0" cy="138.7" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="645.4" cy="187.2" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="659.5" cy="167.5" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="629.1" cy="190.8" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="614.4" cy="177.7" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="678.7" cy="195.3" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="600.5" cy="163.5" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="683.1" cy="133.6" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="587.9" cy="230.8" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="652.2" cy="172.4" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="610.1" cy="143.9" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="673.4" cy="146.0" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="649.0" cy="146.1" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="687.4" cy="131.5" r="3.2" fill="#2f855a" fill-opacity="0.8"/>
+<ellipse cx="533.7" cy="323.2" rx="56.4" ry="30.8" transform="rotate(-34.1 533.7 323.2)" fill="#6b46c1" fill-opacity="0.08" stroke="#6b46c1" stroke-width="2"/>
+<ellipse cx="738.9" cy="323.8" rx="51.1" ry="35.1" transform="rotate(-42.4 738.9 323.8)" fill="#6b46c1" fill-opacity="0.08" stroke="#6b46c1" stroke-width="2"/>
+<ellipse cx="646.7" cy="166.1" rx="75.1" ry="39.2" transform="rotate(-37.0 646.7 166.1)" fill="#6b46c1" fill-opacity="0.08" stroke="#6b46c1" stroke-width="2"/>
+<rect x="529.7" y="319.2" width="8" height="8" fill="#dd6b20" stroke="#fff" stroke-width="1.5"/>
+<rect x="734.9" y="319.8" width="8" height="8" fill="#2b6cb0" stroke="#fff" stroke-width="1.5"/>
+<rect x="642.7" y="162.1" width="8" height="8" fill="#2f855a" stroke="#fff" stroke-width="1.5"/>
+<text x="642.0" y="404.0" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">S<tspan baseline-shift="sub" font-size="75%">W</tspan> = S₁ + S₂ + S₃: somma delle nuvole</text>
+<text x="642.0" y="420.0" font-size="13" font-weight="600" fill="#6b46c1" text-anchor="middle">Lo voglio PICCOLO: classi compatte</text>
+<text x="50.0" y="470.0" font-size="14" font-weight="600" fill="#222" text-anchor="start">③ Stesse classi, due proiezioni W diverse</text>
+<text x="50.0" y="488.0" font-size="12" font-weight="normal" fill="#555" text-anchor="start">Una W buona allarga il triangolo delle medie e stringe le nuvole. Una W cattiva schiaccia le medie insieme e le nuvole si mescolano.</text>
+<rect x="40" y="500" width="395" height="240" rx="8" fill="#fafafa" stroke="#ddd"/>
+<circle cx="132.1" cy="674.6" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="183.9" cy="666.4" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="195.7" cy="671.0" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="180.9" cy="659.5" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="183.6" cy="680.1" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="208.0" cy="656.6" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="187.3" cy="652.1" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="153.9" cy="688.3" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="180.3" cy="672.0" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="161.8" cy="679.3" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="179.2" cy="671.9" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="133.9" cy="684.5" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="175.3" cy="675.7" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="194.7" cy="686.3" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="292.4" cy="652.8" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="306.5" cy="663.7" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="313.4" cy="659.5" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="314.6" cy="685.2" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="344.3" cy="664.5" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="309.9" cy="655.8" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="327.7" cy="658.9" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="285.9" cy="690.6" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="326.7" cy="656.0" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="332.2" cy="646.7" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="296.7" cy="673.3" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="349.3" cy="665.9" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="283.9" cy="648.0" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="300.0" cy="655.9" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="207.5" cy="583.7" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="241.6" cy="561.0" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="247.9" cy="549.1" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="245.6" cy="585.0" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="260.6" cy="542.2" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="238.4" cy="560.9" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="196.5" cy="570.5" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="253.7" cy="568.6" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="240.7" cy="572.5" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="262.3" cy="525.1" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="231.5" cy="573.7" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="220.3" cy="546.2" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="248.2" cy="557.6" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="241.5" cy="573.3" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<ellipse cx="242.1" cy="632.5" rx="80.0" ry="70.5" transform="rotate(-7.9 242.1 632.5)" fill="#b7791f" fill-opacity="0.1" stroke="#b7791f" stroke-width="2" stroke-dasharray="6,4"/>
+<ellipse cx="175.0" cy="672.7" rx="44.5" ry="17.7" transform="rotate(-16.8 175.0 672.7)" fill="#6b46c1" fill-opacity="0.05" stroke="#6b46c1" stroke-width="1.5"/>
+<ellipse cx="313.1" cy="662.6" rx="40.1" ry="24.4" transform="rotate(-7.3 313.1 662.6)" fill="#6b46c1" fill-opacity="0.05" stroke="#6b46c1" stroke-width="1.5"/>
+<ellipse cx="238.3" cy="562.1" rx="42.1" ry="24.6" transform="rotate(-38.2 238.3 562.1)" fill="#6b46c1" fill-opacity="0.05" stroke="#6b46c1" stroke-width="1.5"/>
+<line x1="242.1" y1="632.5" x2="175.0" y2="672.7" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<line x1="242.1" y1="632.5" x2="313.1" y2="662.6" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<line x1="242.1" y1="632.5" x2="238.3" y2="562.1" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<rect x="170.0" y="667.7" width="10" height="10" fill="#dd6b20" stroke="#fff" stroke-width="1.5"/>
+<rect x="308.1" y="657.6" width="10" height="10" fill="#2b6cb0" stroke="#fff" stroke-width="1.5"/>
+<rect x="233.3" y="557.1" width="10" height="10" fill="#2f855a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="242.1" cy="632.5" r="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="237.0" y="522.0" font-size="14" font-weight="600" fill="#2f855a" text-anchor="middle">W buona  →  J grande</text>
+<text x="237.0" y="730.0" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">J = |S<tspan baseline-shift="sub" font-size="75%">B</tspan>| / |S<tspan baseline-shift="sub" font-size="75%">W</tspan>| ≈ 131</text>
+<rect x="445" y="500" width="395" height="240" rx="8" fill="#fafafa" stroke="#ddd"/>
+<circle cx="595.8" cy="644.1" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="644.2" cy="595.0" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="571.6" cy="680.3" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="584.0" cy="667.0" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="607.0" cy="682.1" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="619.8" cy="681.1" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="628.3" cy="665.9" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="620.8" cy="636.3" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="608.4" cy="665.2" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="588.3" cy="684.8" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="659.4" cy="619.5" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="669.3" cy="621.5" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="622.5" cy="660.3" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="604.3" cy="690.0" r="2.6" fill="#dd6b20" fill-opacity="0.8"/>
+<circle cx="703.6" cy="615.6" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="719.0" cy="598.9" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="641.7" cy="720.9" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="696.9" cy="635.6" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="643.2" cy="681.9" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="698.1" cy="597.6" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="686.8" cy="661.8" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="699.2" cy="614.1" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="636.3" cy="643.6" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="643.1" cy="659.2" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="688.3" cy="643.4" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="626.7" cy="656.0" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="629.2" cy="647.6" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="613.8" cy="681.8" r="2.6" fill="#2b6cb0" fill-opacity="0.8"/>
+<circle cx="627.4" cy="623.2" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="649.0" cy="592.5" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="698.8" cy="571.1" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="676.6" cy="617.3" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="675.5" cy="568.6" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="684.9" cy="552.1" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="614.6" cy="642.6" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="618.3" cy="624.6" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="685.6" cy="635.2" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="643.6" cy="576.0" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="637.4" cy="637.8" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="614.7" cy="597.0" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="665.2" cy="597.4" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<circle cx="652.7" cy="563.5" r="2.6" fill="#2f855a" fill-opacity="0.8"/>
+<ellipse cx="645.1" cy="634.5" rx="39.2" ry="24.4" transform="rotate(-55.1 645.1 634.5)" fill="#b7791f" fill-opacity="0.1" stroke="#b7791f" stroke-width="2" stroke-dasharray="6,4"/>
+<ellipse cx="616.0" cy="656.6" rx="72.3" ry="28.7" transform="rotate(-46.5 616.0 656.6)" fill="#6b46c1" fill-opacity="0.05" stroke="#6b46c1" stroke-width="1.5"/>
+<ellipse cx="666.1" cy="647.0" rx="88.4" ry="35.2" transform="rotate(-43.7 666.1 647.0)" fill="#6b46c1" fill-opacity="0.05" stroke="#6b46c1" stroke-width="1.5"/>
+<ellipse cx="653.2" cy="599.9" rx="69.0" ry="41.1" transform="rotate(-49.0 653.2 599.9)" fill="#6b46c1" fill-opacity="0.05" stroke="#6b46c1" stroke-width="1.5"/>
+<line x1="645.1" y1="634.5" x2="616.0" y2="656.6" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<line x1="645.1" y1="634.5" x2="666.1" y2="647.0" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<line x1="645.1" y1="634.5" x2="653.2" y2="599.9" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="3,3"/>
+<rect x="611.0" y="651.6" width="10" height="10" fill="#dd6b20" stroke="#fff" stroke-width="1.5"/>
+<rect x="661.1" y="642.0" width="10" height="10" fill="#2b6cb0" stroke="#fff" stroke-width="1.5"/>
+<rect x="648.2" y="594.9" width="10" height="10" fill="#2f855a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="645.1" cy="634.5" r="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="642.0" y="522.0" font-size="14" font-weight="600" fill="#c53030" text-anchor="middle">W cattiva  →  J piccolo</text>
+<text x="642.0" y="730.0" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">J = |S<tspan baseline-shift="sub" font-size="75%">B</tspan>| / |S<tspan baseline-shift="sub" font-size="75%">W</tspan>| ≈ 0.49</text>
+<line x1="600" y1="454" x2="630" y2="454" stroke="#b7791f" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="636.0" y="458.0" font-size="11" font-weight="normal" fill="#555" text-anchor="start">ellisse delle medie (S<tspan baseline-shift="sub" font-size="75%">B</tspan>)</text>
+<line x1="600" y1="470" x2="630" y2="470" stroke="#6b46c1" stroke-width="2"/>
+<text x="636.0" y="474.0" font-size="11" font-weight="normal" fill="#555" text-anchor="start">ellissi delle classi (Sᵢ)</text>
+</svg>

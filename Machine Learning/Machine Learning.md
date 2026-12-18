@@ -13,16 +13,30 @@ Materia: "[[Machine Learning/Machine Learning]]"
 - modulo due con ricci 15 punti
 
 ## Slide
-### Modulo 1
+### Modulo 1 Parte 1 (Melgani) — concluso
 - [[Machine Learning I - Part 1.pdf]]
-- [[Machine Learning I - Part 2.pdf]]
-- [[Machine Learning-Chapter-1.pdf]]
+- [[Machine Learning-Chapter-1.pdf]] → appunti: [[00 Indice Chapter 1]]
 - [[Machine Learning-Chapter-2.pdf]] → appunti: [[00 Indice Chapter 2]]
 - [[Machine Learning-Chapter-3.pdf]] → appunti: [[00 Indice Chapter 3]]
-- [[Machine Learning-Chapter-4.pdf]]
+- [[Machine Learning-Chapter-4.pdf]] → appunti: [[00 Indice Chapter 4]]
+### Modulo 1 Parte 2 (Passerini)
+- Sito: https://disi.unitn.it/~passerini/teaching/2026-2027/MachineLearning_AIS/index.html
+- [[Machine Learning I - Part 2.pdf]]
+- Slide (in `Modulo 1 Parte 2/Slides`):
+	- [[07_parameter_estimation.pdf]] → appunti: [[00 Indice Parameter Estimation]]
+	- [[08_bayesian_networks.pdf]] → appunti: [[01 Bayesian Networks]] ([[00a Prerequisiti Bayesian Networks|prerequisiti]])
+	- [[10_learning_bn.pdf]] → appunti: [[01 Learning Bayesian Networks]] ([[00a Prerequisiti Learning BN|prerequisiti]])
+	- [[11_naive_bayes.pdf]] → appunti: [[01 Naive Bayes]] ([[00a Prerequisiti Naive Bayes|prerequisiti]])
+	- [[bayesian_network_lab.pdf]]
+	- [[14_linear_discriminant.pdf]] → appunti: [[01 Linear Discriminant Functions]] ([[00a Prerequisiti Linear Discriminant|prerequisiti]])
+	- [[15_svm.pdf]] → appunti: [[00 Indice SVM]] ([[00a Prerequisiti SVM|prerequisiti]])
+	- [[17_kernel_machines.pdf]] → appunti: [[00 Indice Kernel Machines]] ([[00a Prerequisiti Kernel Machines|prerequisiti]])
+	- [[sklearn_lab.pdf]]
+	- [[23_ensemble_methods.pdf]]
+	- [[21_clustering.pdf]] → appunti: [[00 Indice Clustering]] ([[00a Prerequisiti Clustering|prerequisiti]])
+	- [[22_reinforcement_learning.pdf]] → appunti: [[00 Indice Reinforcement Learning]] ([[00a Prerequisiti Reinforcement Learning|prerequisiti]])
+### Modulo 2 (Ricci)
 - [[DeepLearning.pdf]]
-### Modulo 2
-- https://disi.unitn.it/~passerini/teaching/2026-2027/MachineLearning_AIS/index.html
 
 
 ## Mono Multidimensional Signals

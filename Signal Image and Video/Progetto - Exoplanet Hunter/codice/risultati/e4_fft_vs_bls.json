@@ -1,0 +1,29 @@
+{
+  "duty_b": 0.08935417004916481,
+  "duty_c": 0.006282994048089161,
+  "frac_fund_b": 0.19114267123666456,
+  "frac_fund_c": 0.012643797127101146,
+  "b": {
+    "ls_best_period": 0.83748642141343,
+    "ls_best_power": 0.09025295154362732,
+    "ls_rank_true": 1,
+    "ls_fap_best": 0.0,
+    "ls_best_over_ftrue": 1.0000057357187497,
+    "bls_best_period": 0.8374922278665701,
+    "bls_sde": 107.6199393163683,
+    "bls_rank_true": 1
+  },
+  "c": {
+    "ls_best_period": 1.3725904823002342,
+    "ls_best_power": 0.0043635873455905964,
+    "ls_rank_true": 44,
+    "ls_fap_best": 3.3133727598347085e-35,
+    "ls_best_over_ftrue": 32.99907988149123,
+    "bls_best_period": 45.29570702531341,
+    "bls_sde": 101.60760231630675,
+    "bls_rank_true": 1
+  },
+  "fft_fill_fraction": 0.7211800344616753,
+  "fft_best_freq": 1.1941643256750247,
+  "fft_best_over_fb": 1.0001021439608753
+}

@@ -1,0 +1,40 @@
+[KIC 10972507] local: 18 files, 69778 samples, 0.13s
+[KIC 11904151] local: 15 files, 54876 samples, 0.11s
+36 runs in 375s
+baseline (no injection) -> P=83.4590 D=1.0h SDE=8.8 SNR=7.4
+d=  10 P=  3.0 SNRexp=  9.4 -> P=   3.0001 D=3.0h SDE= 12.1 SNR=  7.9 rec=True
+d=  10 P=  7.0 SNRexp=  7.1 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  10 P=  7.0 SNRexp=  6.9 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  10 P= 15.0 SNRexp=  5.5 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  10 P= 15.0 SNRexp=  5.5 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  10 P= 30.0 SNRexp=  4.2 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  10 P= 30.0 SNRexp=  4.3 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  10 P= 60.0 SNRexp=  3.6 -> P=  83.4590 D=1.0h SDE=  8.8 SNR=  7.4 rec=False
+d=  10 P= 60.0 SNRexp=  3.5 -> P=  83.4590 D=1.0h SDE=  9.0 SNR=  7.4 rec=False
+d=  15 P=  7.0 SNRexp= 10.6 -> P=   6.9999 D=3.0h SDE= 14.7 SNR=  8.5 rec=True
+d=  15 P=  7.0 SNRexp= 10.5 -> P=   7.0004 D=3.0h SDE= 15.4 SNR=  8.8 rec=True
+d=  15 P= 15.0 SNRexp=  8.1 -> P=  15.0016 D=3.0h SDE= 11.9 SNR=  7.9 rec=True
+d=  15 P= 15.0 SNRexp=  8.4 -> P=  83.4590 D=1.0h SDE=  8.6 SNR=  7.4 rec=False
+d=  15 P= 30.0 SNRexp=  6.6 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  15 P= 30.0 SNRexp=  6.6 -> P=  83.4590 D=1.0h SDE=  8.8 SNR=  7.4 rec=False
+d=  15 P= 60.0 SNRexp=  5.1 -> P=  83.4590 D=1.0h SDE=  8.8 SNR=  7.4 rec=False
+d=  15 P= 60.0 SNRexp=  5.0 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  20 P= 15.0 SNRexp= 11.1 -> P=  15.0003 D=5.0h SDE= 20.2 SNR=  9.8 rec=True
+d=  20 P= 15.0 SNRexp= 11.0 -> P=  15.0003 D=4.0h SDE= 15.5 SNR=  8.8 rec=True
+d=  20 P= 30.0 SNRexp=  8.9 -> P=  83.4590 D=1.0h SDE=  8.7 SNR=  7.4 rec=False
+d=  20 P= 30.0 SNRexp=  8.8 -> P=  29.9975 D=5.0h SDE= 15.8 SNR=  8.9 rec=True
+d=  20 P= 60.0 SNRexp=  7.0 -> P=  83.4590 D=1.0h SDE=  8.8 SNR=  7.4 rec=False
+d=  20 P= 60.0 SNRexp=  6.7 -> P=  83.4590 D=1.0h SDE=  8.8 SNR=  7.4 rec=False
+d=  30 P= 30.0 SNRexp= 13.2 -> P=  30.0023 D=6.5h SDE= 12.5 SNR=  8.2 rec=True
+d=  30 P= 30.0 SNRexp= 13.4 -> P=  30.0007 D=5.0h SDE= 20.7 SNR=  9.9 rec=True
+d=  30 P= 60.0 SNRexp= 10.4 -> P=  59.9998 D=5.0h SDE= 13.4 SNR=  8.5 rec=True
+d=  30 P= 60.0 SNRexp=  9.9 -> P=  59.9998 D=6.5h SDE= 15.8 SNR=  9.0 rec=True
+Kepler-10 +0 ppm -> P=0.8375 SDE=118.0 SNR=211.7 rec=True
+Kepler-10 +0 ppm -> P=0.8375 SDE=118.0 SNR=211.7 rec=True
+Kepler-10 +1200 ppm -> P=0.8375 SDE=18.4 SNR=8.2 rec=True
+Kepler-10 +1200 ppm -> P=0.8375 SDE=17.9 SNR=7.5 rec=True
+Kepler-10 +1600 ppm -> P=0.8375 SDE=17.5 SNR=7.5 rec=True
+Kepler-10 +1600 ppm -> P=0.8375 SDE=16.7 SNR=6.9 rec=False
+Kepler-10 +2400 ppm -> P=81.5926 SDE=7.4 SNR=6.2 rec=False
+Kepler-10 +2400 ppm -> P=2.5125 SDE=10.8 SNR=6.5 rec=False
+previously lost, now recovered: 11/27

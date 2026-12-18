@@ -1,0 +1,509 @@
+{
+  "thresholds": [
+    9.0,
+    7.1,
+    3.0,
+    3.0,
+    0.03
+  ],
+  "stars": [
+    {
+      "kic": 11446443,
+      "name": "Kepler-1 (TrES-2)",
+      "note": "Giove caldo",
+      "t_cached_load_s": 0.12525680000544526,
+      "truth": "pianeta",
+      "kois": [
+        [
+          "K00001.01",
+          "CONFIRMED",
+          2.470613377,
+          14230.9
+        ]
+      ],
+      "t_preprocess_s": 0.6358922000217717,
+      "n_points": 51678,
+      "cdpp_ppm": 18.718305406897827,
+      "t_bls_s": 57.24611360000563,
+      "bls": {
+        "period": 2.4705963893205216,
+        "t0": 122.76997036714407,
+        "duration": 0.0625,
+        "depth": 0.010505340758738503,
+        "depth_err": 0.027975538889256288,
+        "snr": 0.37551879877363037,
+        "sde": 128.2050007776754,
+        "power_max": 0.07234241191170276,
+        "n_periods": 182761,
+        "runtime_s": 57.24611360000563
+      },
+      "vet": {
+        "depth": 0.010524394669431225,
+        "depth_err": 1.470011891247874e-06,
+        "depth_odd": 0.010530972332917998,
+        "depth_even": 0.010517786833176057,
+        "odd_even_sigma": 4.4848158364504185,
+        "depth_secondary": 1.0019644888448198e-05,
+        "secondary_sigma": 6.792593546247144
+      },
+      "snr": 7159.3942417004555,
+      "pred": "falso positivo",
+      "why": "pari/dispari 4.5\u03c3, secondaria 6.8\u03c3",
+      "period_match": "K00001.01",
+      "correct": false
+    },
+    {
+      "kic": 11904151,
+      "name": "Kepler-10",
+      "note": "2 pianeti piccoli",
+      "t_cached_load_s": 0.12322939999285154,
+      "truth": "pianeta",
+      "kois": [
+        [
+          "K00072.01",
+          "CONFIRMED",
+          0.837491225,
+          190.4
+        ],
+        [
+          "K00072.02",
+          "CONFIRMED",
+          45.29422297,
+          477.1
+        ]
+      ],
+      "t_preprocess_s": 0.019651600014185533,
+      "n_points": 51899,
+      "cdpp_ppm": 28.928107520182756,
+      "t_bls_s": 52.51366629998665,
+      "bls": {
+        "period": 0.8374922278665701,
+        "t0": 120.68706317723796,
+        "duration": 0.0625,
+        "depth": 0.00017394932817444808,
+        "depth_err": 0.016701904648922603,
+        "snr": 0.010414939603051147,
+        "sde": 107.6199393163683,
+        "power_max": 5.8610460312026136e-05,
+        "n_periods": 182764,
+        "runtime_s": 52.51366629998665
+      },
+      "vet": {
+        "depth": 0.0001779268647521537,
+        "depth_err": 8.404548653107257e-07,
+        "depth_odd": 0.00017612044315129527,
+        "depth_even": 0.00017970185424764917,
+        "odd_even_sigma": 2.13055650590423,
+        "depth_secondary": 4.103292745583076e-07,
+        "secondary_sigma": 0.4887266979444856
+      },
+      "snr": 211.703057589383,
+      "pred": "pianeta",
+      "why": "transito pulito",
+      "period_match": "K00072.01",
+      "correct": true
+    },
+    {
+      "kic": 8700771,
+      "name": "Kepler-806",
+      "note": "super-Terra, SNR~38",
+      "t_first_search_s": 19.39789710001787,
+      "t_first_download_s": 25.251193799980683,
+      "t_cached_load_s": 0.12313000002177432,
+      "truth": "pianeta",
+      "kois": [
+        [
+          "K01283.01",
+          "CONFIRMED",
+          8.0922105,
+          65.3
+        ]
+      ],
+      "t_preprocess_s": 0.03143240002100356,
+      "n_points": 65192,
+      "cdpp_ppm": 19.078508979194343,
+      "t_bls_s": 56.06618470000103,
+      "bls": {
+        "period": 8.092204503153656,
+        "t0": 121.86366332115286,
+        "duration": 0.20833333333333334,
+        "depth": 4.859177439421607e-05,
+        "depth_err": 0.024499107756399907,
+        "snr": 0.001983409962410669,
+        "sde": 80.33368510148647,
+        "power_max": 2.019972840924915e-06,
+        "n_periods": 182764,
+        "runtime_s": 56.06618470000103
+      },
+      "vet": {
+        "depth": 4.8666859786439254e-05,
+        "depth_err": 1.5682480505112993e-06,
+        "depth_odd": 5.214697025346382e-05,
+        "depth_even": 4.534186281468511e-05,
+        "odd_even_sigma": 2.1690890680801327,
+        "depth_secondary": 8.796855122117364e-07,
+        "secondary_sigma": 0.5548369877266505
+      },
+      "snr": 31.032628907507515,
+      "pred": "pianeta",
+      "why": "transito pulito",
+      "period_match": "K01283.01",
+      "correct": true
+    },
+    {
+      "kic": 11811193,
+      "name": "Kepler-1163",
+      "note": "taglia Terra, SNR~26",
+      "t_first_search_s": 6.7597237000009045,
+      "t_first_download_s": 27.273585999995703,
+      "t_cached_load_s": 0.1236190999916289,
+      "truth": "pianeta",
+      "kois": [
+        [
+          "K02260.01",
+          "CONFIRMED",
+          6.11784972,
+          60.5
+        ]
+      ],
+      "t_preprocess_s": 0.028087299986509606,
+      "n_points": 65155,
+      "cdpp_ppm": 20.661859640753242,
+      "t_bls_s": 54.436157999996794,
+      "bls": {
+        "period": 6.117929890508963,
+        "t0": 121.37221929762502,
+        "duration": 0.125,
+        "depth": 4.802322956672163e-05,
+        "depth_err": 0.027735295346960787,
+        "snr": 0.001731484340295081,
+        "sde": 70.11042660076221,
+        "power_max": 1.530183988514974e-06,
+        "n_periods": 182764,
+        "runtime_s": 54.436157999996794
+      },
+      "vet": {
+        "depth": 4.8345596870724705e-05,
+        "depth_err": 2.0279221155997806e-06,
+        "depth_odd": 4.7860944851763065e-05,
+        "depth_even": 4.883538913802443e-05,
+        "odd_even_sigma": 0.2402534893031848,
+        "depth_secondary": 2.221568663030027e-06,
+        "secondary_sigma": 1.100432216311555
+      },
+      "snr": 23.83996727429838,
+      "pred": "pianeta",
+      "why": "transito pulito",
+      "period_match": "K02260.01",
+      "correct": true
+    },
+    {
+      "kic": 9071386,
+      "name": "KOI-23",
+      "note": "FP: binaria a eclisse",
+      "t_first_search_s": 20.941252399992663,
+      "t_first_download_s": 25.845251299993834,
+      "t_cached_load_s": 0.12203549998230301,
+      "truth": "falso positivo",
+      "kois": [
+        [
+          "K00023.01",
+          "FALSE POSITIVE",
+          4.693305543,
+          14522.9
+        ]
+      ],
+      "t_preprocess_s": 0.028557499987073243,
+      "n_points": 65158,
+      "cdpp_ppm": 117.42214019950164,
+      "t_bls_s": 51.647005000006175,
+      "bls": {
+        "period": 4.69324504866231,
+        "t0": 122.78953525474208,
+        "duration": 0.16666666666666666,
+        "depth": 0.013350877568896014,
+        "depth_err": 0.021310007373696975,
+        "snr": 0.6265074119765465,
+        "sde": 88.76445527928504,
+        "power_max": 0.2033786082518615,
+        "n_periods": 182764,
+        "runtime_s": 51.647005000006175
+      },
+      "vet": {
+        "depth": 0.013429584473272471,
+        "depth_err": 2.9343307358659885e-06,
+        "depth_odd": 0.013454026616536718,
+        "depth_even": 0.013405398045543748,
+        "odd_even_sigma": 8.286028914209684,
+        "depth_secondary": 0.0003130556463775136,
+        "secondary_sigma": 107.98835161441956
+      },
+      "snr": 4576.711244279385,
+      "pred": "falso positivo",
+      "why": "pari/dispari 8.3\u03c3, secondaria 108.0\u03c3",
+      "period_match": "K00023.01",
+      "correct": true
+    },
+    {
+      "kic": 10960993,
+      "name": "KOI-1284",
+      "note": "FP: binaria a eclisse",
+      "t_first_search_s": 22.39352380001219,
+      "t_first_download_s": 30.30115549999755,
+      "t_cached_load_s": 0.128296600014437,
+      "truth": "falso positivo",
+      "kois": [
+        [
+          "K01284.01",
+          "FALSE POSITIVE",
+          3.117087797,
+          12152.1
+        ]
+      ],
+      "t_preprocess_s": 0.031884800002444535,
+      "n_points": 65108,
+      "cdpp_ppm": 189.00794653312843,
+      "t_bls_s": 54.61811250000028,
+      "bls": {
+        "period": 1.5585460685058004,
+        "t0": 120.65603434143655,
+        "duration": 0.08333333333333333,
+        "depth": 0.007458036171729142,
+        "depth_err": 0.017402408929873686,
+        "snr": 0.4285634363485375,
+        "sde": 100.1936548750564,
+        "power_max": 0.09703310852347197,
+        "n_periods": 182764,
+        "runtime_s": 54.61811250000028
+      },
+      "vet": {
+        "depth": 0.00751697747122404,
+        "depth_err": 2.9844661782851484e-06,
+        "depth_odd": 0.00913683613744476,
+        "depth_even": 0.005890605875271349,
+        "odd_even_sigma": 543.8533283310011,
+        "depth_secondary": -1.3270104203266797e-05,
+        "secondary_sigma": -4.42467333111955
+      },
+      "snr": 2518.7008403436616,
+      "pred": "falso positivo",
+      "why": "pari/dispari 543.9\u03c3",
+      "period_match": "K01284.01 \u00d70.5",
+      "correct": true
+    },
+    {
+      "kic": 7255336,
+      "name": "KOI-19",
+      "note": "FP: binaria, eclisse poco profonda",
+      "t_first_search_s": 17.814610899979016,
+      "t_first_download_s": 29.218189300008817,
+      "t_cached_load_s": 0.1262713000178337,
+      "truth": "falso positivo",
+      "kois": [
+        [
+          "K00019.01",
+          "FALSE POSITIVE",
+          1.20320092,
+          2807.1
+        ]
+      ],
+      "t_preprocess_s": 0.0265652000089176,
+      "n_points": 65149,
+      "cdpp_ppm": 174.64411206210679,
+      "t_bls_s": 54.11745919997338,
+      "bls": {
+        "period": 1.2031940448024054,
+        "t0": 120.70021438394275,
+        "duration": 0.0625,
+        "depth": 0.0019166688465077494,
+        "depth_err": 0.017657456276409297,
+        "snr": 0.10854727977259421,
+        "sde": 127.86617952812392,
+        "power_max": 0.006213927328723716,
+        "n_periods": 182764,
+        "runtime_s": 54.11745919997338
+      },
+      "vet": {
+        "depth": 0.0019349268222179639,
+        "depth_err": 2.565409491779731e-06,
+        "depth_odd": 0.0019857233912855543,
+        "depth_even": 0.0018850527450315901,
+        "odd_even_sigma": 19.619951488651168,
+        "depth_secondary": 7.687427118219237e-05,
+        "secondary_sigma": 29.961263002886795
+      },
+      "snr": 754.2370247003432,
+      "pred": "falso positivo",
+      "why": "pari/dispari 19.6\u03c3, secondaria 30.0\u03c3",
+      "period_match": "K00019.01",
+      "correct": true
+    },
+    {
+      "kic": 7700871,
+      "name": "KOI-88",
+      "note": "FP: solo spostamento del centroide",
+      "t_first_search_s": 7.74467809998896,
+      "t_first_download_s": 32.3648794000037,
+      "t_cached_load_s": 0.12504010001430288,
+      "truth": "falso positivo",
+      "kois": [
+        [
+          "K00088.01",
+          "FALSE POSITIVE",
+          5.17968868,
+          121.8
+        ]
+      ],
+      "t_preprocess_s": 0.027620000008028,
+      "n_points": 65191,
+      "cdpp_ppm": 17.938376691525182,
+      "t_bls_s": 53.9156194999814,
+      "bls": {
+        "period": 2.5898671200115975,
+        "t0": 120.92195186476796,
+        "duration": 0.125,
+        "depth": 7.680716776633266e-05,
+        "depth_err": 0.01825863566105537,
+        "snr": 0.0042066214142252685,
+        "sde": 95.30225321055521,
+        "power_max": 9.297361447970059e-06,
+        "n_periods": 182764,
+        "runtime_s": 53.9156194999814
+      },
+      "vet": {
+        "depth": 7.747712887062885e-05,
+        "depth_err": 1.0636350913467573e-06,
+        "depth_odd": 6.955774351757871e-05,
+        "depth_even": 8.552825064056524e-05,
+        "odd_even_sigma": 7.507256912891807,
+        "depth_secondary": 1.6933164344035134e-06,
+        "secondary_sigma": 1.5912510096910244
+      },
+      "snr": 72.84183222323794,
+      "pred": "falso positivo",
+      "why": "pari/dispari 7.5\u03c3",
+      "period_match": "K00088.01 \u00d70.5",
+      "correct": true
+    },
+    {
+      "kic": 10972507,
+      "name": "KIC 10972507",
+      "note": "nessun KOI, quieta",
+      "t_first_search_s": 17.82114470002125,
+      "t_first_download_s": 27.34978819999378,
+      "t_cached_load_s": 0.13964040001155809,
+      "truth": "nessun segnale",
+      "kois": [],
+      "t_preprocess_s": 0.031332299986388534,
+      "n_points": 65188,
+      "cdpp_ppm": 14.677444601252576,
+      "t_bls_s": 55.972902799985604,
+      "bls": {
+        "period": 0.6475437004165736,
+        "t0": 120.74726004776069,
+        "duration": 0.4166666666666667,
+        "depth": 2.5475762947219094e-06,
+        "depth_err": 0.008178796580834554,
+        "snr": 0.0003114854697195511,
+        "sde": 15.484208171342967,
+        "power_max": 1.3618595713388169e-07,
+        "n_periods": 182764,
+        "runtime_s": 55.972902799985604
+      },
+      "vet": {
+        "depth": NaN,
+        "depth_err": NaN,
+        "depth_odd": NaN,
+        "depth_even": NaN,
+        "odd_even_sigma": NaN,
+        "depth_secondary": NaN,
+        "secondary_sigma": NaN
+      },
+      "snr": NaN,
+      "pred": "nessun segnale",
+      "why": "sotto soglia",
+      "period_match": null,
+      "correct": true
+    },
+    {
+      "kic": 10592770,
+      "name": "KIC 10592770",
+      "note": "nessun KOI, quieta",
+      "t_first_search_s": 23.76176869997289,
+      "t_first_download_s": 31.872466600005282,
+      "t_cached_load_s": 0.27535499999066815,
+      "truth": "nessun segnale",
+      "kois": [],
+      "t_preprocess_s": 0.02952120002009906,
+      "n_points": 65160,
+      "cdpp_ppm": 15.815610905227429,
+      "t_bls_s": 84.13578680000501,
+      "bls": {
+        "period": 93.12325938941197,
+        "t0": 166.0515320360093,
+        "duration": 0.041666666666666664,
+        "depth": 0.0001455146356008993,
+        "depth_err": 0.21825306276253706,
+        "snr": 0.0006667243692209791,
+        "sde": 12.693121209143944,
+        "power_max": 2.2233234632765635e-07,
+        "n_periods": 182764,
+        "runtime_s": 84.13578680000501
+      },
+      "vet": {
+        "depth": 0.0001455692012276577,
+        "depth_err": 1.0449791914484239e-05,
+        "depth_odd": 4.377041384473479e-05,
+        "depth_even": 0.0003109922307241719,
+        "odd_even_sigma": 12.41828563602067,
+        "depth_secondary": -3.6537208343290217e-06,
+        "secondary_sigma": -0.39646052695724776
+      },
+      "snr": 13.930344490964195,
+      "pred": "falso positivo",
+      "why": "pari/dispari 12.4\u03c3",
+      "period_match": null,
+      "correct": false
+    },
+    {
+      "kic": 10323195,
+      "name": "KIC 10323195",
+      "note": "nessun KOI, molto variabile",
+      "t_first_search_s": 13.464680499979295,
+      "t_first_download_s": 29.670034900016617,
+      "t_cached_load_s": 0.08941159999812953,
+      "truth": "nessun segnale",
+      "kois": [],
+      "t_preprocess_s": 0.029535300011048093,
+      "n_points": 65126,
+      "cdpp_ppm": 643.8722432519718,
+      "t_bls_s": 54.84725950000575,
+      "bls": {
+        "period": 0.5568571465807236,
+        "t0": 120.76437940279865,
+        "duration": 0.4166666666666667,
+        "depth": 0.00012739054415998607,
+        "depth_err": 0.009022186003127519,
+        "snr": 0.014119698276651185,
+        "sde": 24.481410562360562,
+        "power_max": 0.000395127883851056,
+        "n_periods": 182764,
+        "runtime_s": 54.84725950000575
+      },
+      "vet": {
+        "depth": NaN,
+        "depth_err": NaN,
+        "depth_odd": NaN,
+        "depth_even": NaN,
+        "odd_even_sigma": NaN,
+        "depth_secondary": NaN,
+        "secondary_sigma": NaN
+      },
+      "snr": NaN,
+      "pred": "nessun segnale",
+      "why": "sotto soglia",
+      "period_match": null,
+      "correct": true
+    }
+  ]
+}

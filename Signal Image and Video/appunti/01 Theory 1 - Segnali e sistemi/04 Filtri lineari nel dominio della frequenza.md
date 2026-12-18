@@ -75,12 +75,13 @@ Allo stesso modo si definiscono vari tipi di filtri, utili per applicazioni dive
 | **Notch** | taglia **una parte specifica** dello spettro lasciando il resto | 0 in una banda stretta, 1 altrove |
 
 **Uso tipico**:
-| Applicazione | Filtro |
-|---|---|
-| Rimozione del rumore | LPF, BPF |
-| Rimozione di interferenze (es. il ronzio a 50 Hz) | BPF, notch |
-| Separazione di segnali | BPF |
-| Evidenziare le variazioni (es. bordi in un'immagine) | HPF |
+
+| Applicazione                                         | Filtro     |
+| ---------------------------------------------------- | ---------- |
+| Rimozione del rumore                                 | LPF, BPF   |
+| Rimozione di interferenze (es. il ronzio a 50 Hz)    | BPF, notch |
+| Separazione di segnali                               | BPF        |
+| Evidenziare le variazioni (es. bordi in un'immagine) | HPF        |
 
 > [!tip] Collegamento con le immagini
 > Le stesse idee valgono nel dominio spaziale: un LPF su un'immagine la **sfoca** (smoothing, riduce il rumore), un HPF **esalta i bordi** (le variazioni ripide sono alte frequenze).

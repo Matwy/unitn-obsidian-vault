@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione: la curva ROC</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #fcfcfb; --page: #f9f9f7;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230;
+  --btn: #f0efec; --accent-bg: #eef4fc; --good: #0b7a35; --bad: #c62828;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #1a1a19; --page: #0d0d0d;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624;
+    --btn: #262624; --accent-bg: #16202c; --good: #4cc27a; --bad: #ef6b6b;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #1a1a19; --page: #0d0d0d;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624;
+  --btn: #262624; --accent-bg: #16202c; --good: #4cc27a; --bad: #ef6b6b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--series-1); width: 0; z-index: 20; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 80px; }
+h1 { font-size: 30px; margin: 0 0 6px; line-height: 1.2; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; }
+.step { margin-top: 56px; scroll-margin-top: 16px; }
+.step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.badge { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--series-1); color: #fff; font-weight: 700; font-size: 15px; transform: translateY(-3px); }
+h2 { font-size: 23px; margin: 0; line-height: 1.25; }
+.slide-ref { color: var(--muted); font-size: 14px; margin: 0 0 12px 44px; }
+h3 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.fig { margin: 18px 0; }
+.fig-title { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.fig-title .hint { color: var(--muted); font-weight: 400; }
+.fig-controls { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 10px; font-size: 14px; }
+.fig-controls label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.fig-controls input[type=range] { width: 180px; }
+output { font-variant-numeric: tabular-nums; min-width: 42px; display: inline-block; color: var(--text-secondary); font-weight: 400; }
+.cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--btn); color: var(--text-primary); }
+button:hover { border-color: var(--muted); }
+button.primary { border-color: var(--series-1); font-weight: 600; }
+canvas { width: 100%; display: block; touch-action: none; }
+canvas.drag { cursor: ew-resize; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--text-secondary); font-size: 13px; margin-bottom: 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.hatch { background-image: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 5px); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 15px; margin: 10px 0; }
+th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; }
+td.num { text-align: right; font-weight: 600; }
+.cm td, .cm th { text-align: center; }
+.readout { font-size: 14px; color: var(--text-secondary); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.readout b { color: var(--text-primary); }
+.box { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 14px 0; background: var(--surface-1); }
+.box > b:first-child { display: block; margin-bottom: 2px; }
+.box.key { border-left: 4px solid var(--series-1); background: var(--accent-bg); }
+.box.look { border-left: 4px solid var(--series-2); }
+.box.extra { border-style: dashed; }
+.goal { margin: 0; padding-left: 20px; }
+.toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 18px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.toc a { color: var(--text-primary); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc .n { display: inline-block; width: 24px; color: var(--muted); font-variant-numeric: tabular-nums; }
+details { margin: 8px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details > div { padding: 6px 0 4px 18px; }
+.bars { display: grid; grid-template-columns: 200px 1fr 56px; gap: 8px 10px; align-items: center; font-size: 14px; margin-top: 10px; }
+.bar { height: 16px; border-radius: 0 4px 4px 0; }
+.bar-bg { background: var(--grid); border-radius: 4px; overflow: hidden; }
+.quiz .q { margin: 14px 0; }
+.quiz .opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.quiz .fb { font-size: 14px; margin-top: 4px; min-height: 1.2em; }
+.quiz button.right { border-color: var(--good); color: var(--good); font-weight: 600; }
+.quiz button.wrong { border-color: var(--bad); color: var(--bad); }
+.calc { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.calc input[type=number] { width: 80px; font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--btn); color: var(--text-primary); }
+.tip { position: fixed; pointer-events: none; opacity: 0; transition: opacity .1s;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 10;
+  font-variant-numeric: tabular-nums; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.small { font-size: 13px; color: var(--text-secondary); }
+</style>
+</head>
+<body class="viz-root">
+<div class="progress" id="prog"></div>
+<div class="wrap">
+
+<h1>Lezione: la curva ROC</h1>
+<p class="sub">Machine Learning · Chapter 4 (Melgani) · slide 68–72 · circa 25 minuti. Leggi dall'alto in basso: ogni passo aggiunge un solo pezzo, e ogni grafico serve a vedere quel pezzo.</p>
+
+<div class="card">
+  <h3>Il problema da cui partiamo</h3>
+  <p style="margin:4px 0 10px">Un esame del sangue misura un valore $x$. Nei <b>sani</b> tende a essere basso, nei <b>malati</b> tende a essere alto, ma i due gruppi <b>si sovrappongono</b>: c'è chi è sano con un valore alto e chi è malato con un valore basso. Dobbiamo scegliere <b>sopra quale valore diciamo "malato"</b>. Qualunque scelta facciamo, qualche volta sbaglieremo. La curva ROC è lo strumento per vedere e confrontare <b>tutte le scelte possibili</b>.</p>
+  <h3>Alla fine della lezione saprai</h3>
+  <ul class="goal">
+    <li>cosa sono $P_D$, $P_F$, $P_M$, $P_C$ (TPR, FPR, FNR, TNR) e da dove vengono;</li>
+    <li>cos'è la ROC, come si costruisce e come si legge;</li>
+    <li>ricavare le formule nel caso gaussiano e il ruolo di $h=m/\sigma$;</li>
+    <li>cos'è l'AUC;</li>
+    <li>perché la ROC non dipende da priori e costi, e a cosa servono allora.</li>
+  </ul>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h3>Indice</h3>
+  <ul class="toc">
+    <li><a href="#p1"><span class="n">1</span>Due classi, una misura</a></li>
+    <li><a href="#p2"><span class="n">2</span>Decidere con una soglia</a></li>
+    <li><a href="#p3"><span class="n">3</span>Quattro esiti, quattro aree</a></li>
+    <li><a href="#p4"><span class="n">4</span>Il compromesso</a></li>
+    <li><a href="#p5"><span class="n">5</span>Ogni soglia è un punto</a></li>
+    <li><a href="#p6"><span class="n">6</span>Tutte le soglie: la curva ROC</a></li>
+    <li><a href="#p7"><span class="n">7</span>Le formule nel caso gaussiano</a></li>
+    <li><a href="#p8"><span class="n">8</span>Il parametro h e l'AUC</a></li>
+    <li><a href="#p9"><span class="n">9</span>γ e η: la stessa manopola</a></li>
+    <li><a href="#p10"><span class="n">10</span>Priori e costi scelgono il punto</a></li>
+    <li><a href="#p11"><span class="n">11</span>Perché si chiama così</a></li>
+    <li><a href="#p12"><span class="n">✓</span>Riassunto e quiz</a></li>
+  </ul>
+</div>
+
+<!-- ============================ PASSO 1 ============================ -->
+<section class="step" id="p1">
+  <div class="step-head"><span class="badge">1</span><h2>Due classi, una misura</h2></div>
+  <p class="slide-ref">Slide 71 (il setup)</p>
+  <p>Chiamiamo le due classi con i nomi delle slide:</p>
+  <ul>
+    <li>$H_0$ = <b>negativi</b> (sani, "niente da segnalare");</li>
+    <li>$H_1$ = <b>positivi</b> (malati, "c'è qualcosa").</li>
+  </ul>
+  <p>Per ogni classe, la misura $x$ ha la sua distribuzione. Nel caso della slide 71 sono due gaussiane con la <b>stessa larghezza</b> $\sigma$ e medie diverse:</p>
+  $$p(x\mid H_0)=\mathcal N(0,\sigma^2)\qquad\qquad p(x\mid H_1)=\mathcal N(m,\sigma^2)$$
+  <p>Quanto sono distinguibili le due classi? Dipende da quanto sono lontane le medie <b>rispetto alla larghezza</b>. Per questo si usa un solo numero:</p>
+  $$h=\frac{m}{\sigma}\qquad\text{(distanza tra le medie, misurata in deviazioni standard)}$$
+
+  <div class="card fig">
+    <div class="fig-title">Le due distribuzioni <span class="hint">· cambia h e guarda quanto si sovrappongono (qui σ = 1, quindi m = h)</span></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--series-1)"></i>p(x|H₀): negativi</span>
+      <span><i class="sw" style="background:var(--series-2)"></i>p(x|H₁): positivi</span>
+    </div>
+    <canvas id="c1" data-aspect="0.36"></canvas>
+    <div class="fig-controls">
+      <label>h = m/σ <input type="range" id="r1h" min="0" max="4" step="0.05"><output id="r1ho"></output></label>
+    </div>
+  </div>
+  <div class="box look"><b>Cosa notare</b>Con $h$ piccolo le curve sono quasi una sopra l'altra: un valore di $x$ dice poco sulla classe. Con $h$ grande sono ben separate: guardando $x$ si capisce quasi sempre la classe. Con $h=0$ sono identiche e $x$ non serve a niente.</div>
+</section>
+
+<!-- ============================ PASSO 2 ============================ -->
+<section class="step" id="p2">
+  <div class="step-head"><span class="badge">2</span><h2>Decidere con una soglia</h2></div>
+  <p class="slide-ref">Slide 71 (zone Z₀ e Z₁)</p>
+  <p>La regola più semplice: scelgo un valore $\gamma$ (la <b>soglia</b>) e</p>
+  <ul>
+    <li>se $x&lt;\gamma$ → zona $Z_0$ → decido $H_0$ (decisione $D_0$, "negativo");</li>
+    <li>se $x&gt;\gamma$ → zona $Z_1$ → decido $H_1$ (decisione $D_1$, "positivo").</li>
+  </ul>
+
+  <div class="card fig">
+    <div class="fig-title">La soglia divide l'asse in due zone <span class="hint">· trascina il grafico per spostare γ; passa sopra per vedere la decisione</span></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--series-1)"></i>p(x|H₀): negativi</span>
+      <span><i class="sw" style="background:var(--series-2)"></i>p(x|H₁): positivi</span>
+    </div>
+    <canvas id="c2" class="drag" data-aspect="0.38"></canvas>
+    <div class="fig-controls">
+      <label>Soglia γ <input type="range" id="r2g" min="-4" max="8" step="0.01"><output id="r2go"></output></label>
+    </div>
+  </div>
+  <details class="card"><summary>Domanda: esiste una soglia che non sbaglia mai?</summary><div>No. Finché le due curve si sovrappongono, ovunque metti $\gamma$ ci sono dei negativi a destra (li chiamerai positivi) o dei positivi a sinistra (li chiamerai negativi), di solito entrambi. Il passo successivo misura <b>quanto</b> si sbaglia.</div></details>
+</section>
+
+<!-- ============================ PASSO 3 ============================ -->
+<section class="step" id="p3">
+  <div class="step-head"><span class="badge">3</span><h2>Quattro esiti, quattro aree</h2></div>
+  <p class="slide-ref">Slide 68 e 69</p>
+  <p>Ogni caso ha una <b>classe vera</b> (2 possibilità) e riceve una <b>decisione</b> (2 possibilità): ci sono 4 esiti. Per vederli bene separiamo le due classi: sopra solo i negativi, sotto solo i positivi.</p>
+
+  <div class="card fig">
+    <div class="fig-title">La soglia taglia ogni curva in due pezzi <span class="hint">· trascina uno dei due grafici</span></div>
+    <canvas id="c3n" class="drag" data-aspect="0.27"></canvas>
+    <canvas id="c3p" class="drag" data-aspect="0.27" style="margin-top:8px"></canvas>
+    <div class="legend" style="margin-top:6px">
+      <span><i class="sw" style="background:var(--muted)"></i>area piena = decisione giusta</span>
+      <span><i class="sw hatch" style="color:var(--muted);border:1px solid var(--muted)"></i>area tratteggiata = errore</span>
+    </div>
+    <div class="fig-controls">
+      <label>Soglia γ <input type="range" id="r3g" min="-4" max="8" step="0.01"><output id="r3go"></output></label>
+    </div>
+    <table class="cm" id="t3"></table>
+  </div>
+
+  <p>Ogni pezzo è un'<b>area</b> sotto una curva, quindi una <b>probabilità</b>. Le slide usano due nomi per ognuna, uno da radar e uno da machine learning:</p>
+  <table>
+    <tr><th>Slide (radar)</th><th>Nome ML</th><th>Area</th><th>In parole</th></tr>
+    <tr><td>$P_C$ correct rejection</td><td>TNR</td><td>$\displaystyle\int_{-\infty}^{\gamma}p(x\mid H_0)\,dx$</td><td>negativo, detto negativo ✔</td></tr>
+    <tr><td>$P_F$ false alarm</td><td>FPR</td><td>$\displaystyle\int_{\gamma}^{+\infty}p(x\mid H_0)\,dx$</td><td>negativo, detto positivo ✘</td></tr>
+    <tr><td>$P_M$ missed alarm</td><td>FNR</td><td>$\displaystyle\int_{-\infty}^{\gamma}p(x\mid H_1)\,dx$</td><td>positivo, detto negativo ✘</td></tr>
+    <tr><td>$P_D$ detection</td><td>TPR</td><td>$\displaystyle\int_{\gamma}^{+\infty}p(x\mid H_1)\,dx$</td><td>positivo, detto positivo ✔</td></tr>
+  </table>
+  <p>Ogni curva ha area totale 1, e la soglia la divide in due pezzi. Quindi:</p>
+  $$P_C+P_F=1\qquad\qquad P_M+P_D=1$$
+  <div class="box key"><b>Il punto chiave del passo</b>Bastano <b>due numeri</b>, $P_F$ (quanti negativi faccio scattare per errore) e $P_D$ (quanti positivi trovo). Gli altri due si ricavano. Sono proprio i due numeri che metteremo sugli assi della ROC.</div>
+  <p>Con dei dati veri, le stesse probabilità si stimano contando nella confusion matrix (slide 69):</p>
+  $$P_D=TPR\approx\frac{TP}{TP+FN}\qquad\qquad P_F=FPR\approx\frac{FP}{FP+TN}$$
+  <details class="card"><summary>Perché nella slide 68 alcune aree hanno due frecce e altre una sola?</summary><div>Nella slide le curve sono disegnate sovrapposte. Dove si coprono, l'area cambia colore (viola a destra, azzurro a sinistra). Un'area divisa in due colori riceve due frecce, un'area di un solo colore una freccia sola. Non c'entra nulla con la definizione: qui, con le curve separate, ogni area è un pezzo unico.</div></details>
+</section>
+
+<!-- ============================ PASSO 4 ============================ -->
+<section class="step" id="p4">
+  <div class="step-head"><span class="badge">4</span><h2>Il compromesso</h2></div>
+  <p class="slide-ref">Slide 68 (la freccia verde su x*)</p>
+  <p>Vorremmo $P_D$ <b>alta</b> (trovare tutti i malati) e $P_F$ <b>bassa</b> (pochi falsi allarmi). Guarda cosa succede quando sposti la soglia.</p>
+
+  <div class="card fig">
+    <div class="fig-title">Le due probabilità si muovono insieme <span class="hint">· trascina il grafico o usa lo slider</span></div>
+    <canvas id="c4" class="drag" data-aspect="0.30"></canvas>
+    <div class="bars" id="b4"></div>
+    <div class="fig-controls">
+      <label>Soglia γ <input type="range" id="r4g" min="-4" max="8" step="0.01"><output id="r4go"></output></label>
+    </div>
+  </div>
+  <ul>
+    <li>Soglia <b>a destra</b> (più severa): $P_F\downarrow$, ma anche $P_D\downarrow$: perdo malati.</li>
+    <li>Soglia <b>a sinistra</b> (più permissiva): $P_D\uparrow$, ma anche $P_F\uparrow$: più falsi allarmi.</li>
+  </ul>
+  <div class="box key"><b>Il punto chiave del passo</b>Spostando solo la soglia <b>non puoi</b> migliorare entrambe le probabilità. Non esiste una soglia "migliore in assoluto": dipende da quanto costano i due errori. Serve un modo per vedere <b>tutti i compromessi insieme</b>: è la ROC.</div>
+</section>
+
+<!-- ============================ PASSO 5 ============================ -->
+<section class="step" id="p5">
+  <div class="step-head"><span class="badge">5</span><h2>Ogni soglia è un punto</h2></div>
+  <p class="slide-ref">Slide 70 (secondo punto)</p>
+  <p>Idea: per ogni soglia ho una coppia di numeri $(P_F,\,P_D)$. La disegno come un <b>punto</b> in un piano con $P_F$ sull'asse x e $P_D$ sull'asse y.</p>
+
+  <div class="card fig">
+    <div class="fig-title">Sposta la soglia: ogni posizione lascia un puntino <span class="hint">· trascina il grafico di sinistra</span></div>
+    <div class="cols">
+      <div>
+        <canvas id="c5d" class="drag" data-aspect="0.8"></canvas>
+      </div>
+      <div>
+        <canvas id="c5r" data-aspect="sq"></canvas>
+      </div>
+    </div>
+    <div class="fig-controls">
+      <label>Soglia γ <input type="range" id="r5g" min="-4" max="8" step="0.01"><output id="r5go"></output></label>
+      <button id="b5clear">Cancella i puntini</button>
+    </div>
+  </div>
+  <div class="box look"><b>Cosa notare</b>Prova molte soglie diverse: i puntini non finiscono a caso, ma stanno tutti <b>sulla stessa curva</b>. Soglia tutta a destra → puntino vicino a $(0,0)$. Soglia tutta a sinistra → vicino a $(1,1)$.</div>
+</section>
+
+<!-- ============================ PASSO 6 ============================ -->
+<section class="step" id="p6">
+  <div class="step-head"><span class="badge">6</span><h2>Tutte le soglie: la curva ROC</h2></div>
+  <p class="slide-ref">Slide 70</p>
+  <p>Se prendo <b>tutte</b> le soglie possibili, i puntini diventano una curva continua. Questa è la ROC. La definizione della slide 70, in italiano:</p>
+  <div class="box key"><b>Definizione</b>La curva ROC descrive l'andamento di $TPR$ ($P_D$) in funzione di $FPR$ ($P_F$) <b>al variare della soglia di decisione</b>. Serve a valutare un classificatore binario e quindi a scegliere la strategia di decisione migliore.</div>
+
+  <div class="card fig">
+    <div class="fig-title">Guarda la soglia disegnare la curva</div>
+    <div class="cols">
+      <div><canvas id="c6d" class="drag" data-aspect="0.8"></canvas></div>
+      <div><canvas id="c6r" data-aspect="sq"></canvas></div>
+    </div>
+    <div class="fig-controls">
+      <button id="b6anim" class="primary">▶ Disegna la curva</button>
+      <label>oppure sposta γ a mano <input type="range" id="r6g" min="-4" max="8" step="0.01"><output id="r6go"></output></label>
+    </div>
+  </div>
+  <table>
+    <tr><th>Punto</th><th>Che soglia è</th><th>Significato</th></tr>
+    <tr><td>$(0,0)$</td><td>$\gamma=+\infty$</td><td>non dico mai "positivo": zero falsi allarmi, ma anche zero detection</td></tr>
+    <tr><td>$(1,1)$</td><td>$\gamma=-\infty$</td><td>dico sempre "positivo": trovo tutti i malati, ma do l'allarme a tutti i sani</td></tr>
+    <tr><td>$(0,1)$</td><td>(nessuna, se le curve si sovrappongono)</td><td>il classificatore <b>perfetto</b>: tutti i positivi, nessun falso allarme</td></tr>
+  </table>
+  <div class="box key"><b>Il punto chiave del passo</b>Ogni ROC parte da $(0,0)$ e arriva a $(1,1)$. Un classificatore è tanto migliore quanto più la curva <b>sale verso l'angolo in alto a sinistra</b>, cioè quanta detection guadagna pagando pochi falsi allarmi.</div>
+  <details class="card"><summary>Tabella dei punti della curva (h = 1)</summary><div><table id="t6"></table></div></details>
+</section>
+
+<!-- ============================ PASSO 7 ============================ -->
+<section class="step" id="p7">
+  <div class="step-head"><span class="badge">7</span><h2>Le formule nel caso gaussiano</h2></div>
+  <p class="slide-ref">Slide 71</p>
+  <p>Finora abbiamo guardato le aree. Ora le calcoliamo. Serve una sola funzione, la <b>coda destra</b> della gaussiana standard:</p>
+  $$Q(z)=P(Z>z)=\int_{z}^{+\infty}\frac{1}{\sqrt{2\pi}}\,e^{-t^2/2}\,dt=1-\Phi(z)$$
+  <p>$\Phi$ è la CDF della normale standard, quella delle tavole. Tre valori da ricordare: $Q(0)=0.5$, $\;Q(1)\approx0.159$, $\;Q(-1)\approx0.841$.</p>
+
+  <h3>Passo A: falso allarme</h3>
+  <p>$P_F$ è l'area di $p(x\mid H_0)$ a destra di $\gamma$. Si standardizza con $z=x/\sigma$, che trasforma $\mathcal N(0,\sigma^2)$ in $\mathcal N(0,1)$:</p>
+  $$P_F=\int_{\gamma}^{+\infty}\frac{1}{\sqrt{2\pi}\,\sigma}\,e^{-x^2/2\sigma^2}\,dx\;=\;\int_{\gamma/\sigma}^{+\infty}\frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}\,dz\;=\;Q\!\left(\frac{\gamma}{\sigma}\right)$$
+
+  <h3>Passo B: detection</h3>
+  <p>$P_D$ è l'area di $p(x\mid H_1)$ a destra di $\gamma$. Stessa cosa, ma prima si toglie la media: $z=(x-m)/\sigma$:</p>
+  $$P_D=\int_{\gamma}^{+\infty}\frac{1}{\sqrt{2\pi}\,\sigma}\,e^{-(x-m)^2/2\sigma^2}\,dx\;=\;Q\!\left(\frac{\gamma-m}{\sigma}\right)\;=\;Q\!\left(\frac{\gamma}{\sigma}-h\right)$$
+
+  <h3>Passo C: conta solo h</h3>
+  <p>Chiamo $t=\gamma/\sigma$ (la soglia misurata in deviazioni standard). Allora</p>
+  $$P_F=Q(t)\qquad\qquad P_D=Q(t-h)$$
+  <p>Facendo variare $t$ da $+\infty$ a $-\infty$, il punto $(P_F,P_D)$ percorre la ROC. Ricavo $t=Q^{-1}(P_F)$ dalla prima e lo metto nella seconda:</p>
+  $$\boxed{\,P_D=Q\big(Q^{-1}(P_F)-h\big)\,}$$
+  <p>Nella formula della curva compare <b>solo $h$</b>. È quello che dice la slide 71: le curve ROC si <b>parametrizzano</b> con $h=m/\sigma$.</p>
+
+  <div class="card fig">
+    <div class="fig-title">Prova tu: calcola a mano, poi controlla</div>
+    <div class="calc">
+      <label>γ = <input type="number" id="k7g" value="0.5" step="0.1"></label>
+      <label>m = <input type="number" id="k7m" value="1" step="0.1"></label>
+      <label>σ = <input type="number" id="k7s" value="1" step="0.1" min="0.1"></label>
+    </div>
+    <div id="k7out" class="readout" style="font-size:15px"></div>
+  </div>
+  <div class="box look"><b>Cosa notare</b>Prova $\gamma=1,\ m=2,\ \sigma=2$ e poi $\gamma=0.5,\ m=1,\ \sigma=1$: escono gli stessi numeri, perché $t$ e $h$ sono uguali. Raddoppiare tutto non cambia nulla.</div>
+</section>
+
+<!-- ============================ PASSO 8 ============================ -->
+<section class="step" id="p8">
+  <div class="step-head"><span class="badge">8</span><h2>Il parametro h e l'AUC</h2></div>
+  <p class="slide-ref">Slide 72</p>
+  <p>La slide 72 disegna le ROC per $h=0.5,\ 1,\ 2$. Muovi $h$ e guarda insieme le distribuzioni e la curva.</p>
+
+  <div class="card fig">
+    <div class="fig-title">Più le classi sono separate, più la curva sale verso (0,1)</div>
+    <div class="cols">
+      <div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--series-1)"></i>p(x|H₀)</span>
+          <span><i class="sw" style="background:var(--series-2)"></i>p(x|H₁)</span>
+        </div>
+        <canvas id="c8d" data-aspect="0.8"></canvas>
+      </div>
+      <div><canvas id="c8r" data-aspect="sq"></canvas></div>
+    </div>
+    <div class="fig-controls">
+      <label>h = m/σ <input type="range" id="r8h" min="0" max="4" step="0.05"><output id="r8ho"></output></label>
+      <button data-h8="0">h = 0</button><button data-h8="0.5">h = 0.5</button><button data-h8="1">h = 1</button><button data-h8="2">h = 2</button>
+    </div>
+  </div>
+  <table>
+    <tr><th>h</th><th>Distribuzioni</th><th>ROC</th></tr>
+    <tr><td>$0$</td><td>identiche</td><td>la <b>diagonale</b> $P_D=P_F$: come tirare una moneta</td></tr>
+    <tr><td>piccolo</td><td>molto sovrapposte</td><td>vicina alla diagonale</td></tr>
+    <tr><td>grande</td><td>ben separate</td><td>schiacciata contro l'angolo $(0,1)$</td></tr>
+  </table>
+
+  <h3>L'AUC: un numero per riassumere la curva</h3>
+  <p>La slide 72 suggerisce di calcolare l'<b>area sotto la curva</b> (Area Under the Curve):</p>
+  $$AUC=\int_0^1 P_D\;dP_F\qquad\qquad 0.5\ (\text{a caso})\;\le\;AUC\;\le\;1\ (\text{perfetto})$$
+  <div class="box extra"><b>Extra (non nelle slide): formula chiusa nel caso gaussiano</b>
+  $$AUC=\Phi\!\left(\frac{h}{\sqrt2}\right)\qquad h=0.5\to0.638,\quad h=1\to0.760,\quad h=2\to0.921$$
+  Significato: l'AUC è la probabilità che un <b>positivo preso a caso</b> abbia $x$ più alto di un <b>negativo preso a caso</b>. Infatti $x_1-x_0\sim\mathcal N(m,2\sigma^2)$, quindi $P(x_1&gt;x_0)=\Phi\big(m/(\sigma\sqrt2)\big)=\Phi(h/\sqrt2)$.</div>
+</section>
+
+<!-- ============================ PASSO 9 ============================ -->
+<section class="step" id="p9">
+  <div class="step-head"><span class="badge">9</span><h2>γ e η: la stessa manopola</h2></div>
+  <p class="slide-ref">Slide 70 e 72 (la soglia η)</p>
+  <p>Le slide chiamano la soglia $\eta$, non $\gamma$. Il motivo: nella teoria bayesiana (rischio minimo, MAP, ML) la decisione è un test sul <b>rapporto di verosimiglianza</b>:</p>
+  $$\Lambda(x)=\frac{p(x\mid H_1)}{p(x\mid H_0)}\ \underset{H_0}{\overset{H_1}{\gtrless}}\ \eta$$
+  <p>Nel caso gaussiano il rapporto delle due esponenziali dà:</p>
+  $$\Lambda(x)=\exp\!\left(\frac{-(x-m)^2+x^2}{2\sigma^2}\right)=\exp\!\left(\frac{m\,x-m^2/2}{\sigma^2}\right)\qquad\Longrightarrow\qquad\ln\Lambda(x)=\frac{m}{\sigma^2}\,x-\frac{m^2}{2\sigma^2}$$
+  <p>$\ln\Lambda(x)$ è una <b>retta crescente</b> in $x$. Quindi "$\Lambda(x)&gt;\eta$" equivale a "$x&gt;\gamma$", con</p>
+  $$\gamma=\frac{\sigma^2}{m}\ln\eta+\frac{m}{2}$$
+
+  <div class="card fig">
+    <div class="fig-title">Una soglia su ln Λ è una soglia su x <span class="hint">· trascina per spostare γ</span></div>
+    <canvas id="c9" class="drag" data-aspect="0.42"></canvas>
+    <div class="fig-controls">
+      <label>Soglia γ <input type="range" id="r9g" min="-3" max="5" step="0.01"><output id="r9go"></output></label>
+      <label>h <input type="range" id="r9h" min="0.3" max="2" step="0.05"><output id="r9ho"></output></label>
+    </div>
+    <div class="readout" id="o9"></div>
+  </div>
+  <table>
+    <tr><th>η</th><th>γ</th><th>Decisione</th><th>Punto ROC</th></tr>
+    <tr><td>$+\infty$</td><td>$+\infty$</td><td>mai "positivo"</td><td>$(0,0)$</td></tr>
+    <tr><td>$1$</td><td>$m/2$</td><td>soglia a metà tra le medie (criterio ML)</td><td>a metà curva</td></tr>
+    <tr><td>$0$</td><td>$-\infty$</td><td>sempre "positivo"</td><td>$(1,1)$</td></tr>
+  </table>
+  <div class="box key"><b>Il punto chiave del passo</b>$\eta$ e $\gamma$ sono la stessa manopola su due scale diverse. Ecco perché nella slide 72 gli estremi della curva sono etichettati $\eta=+\infty$ (in basso) e $\eta=0$ (in alto).</div>
+</section>
+
+<!-- ============================ PASSO 10 ============================ -->
+<section class="step" id="p10">
+  <div class="step-head"><span class="badge">10</span><h2>Priori e costi scelgono il punto</h2></div>
+  <p class="slide-ref">Slide 70 (terzo punto)</p>
+  <div class="box key"><b>Dalla slide 70</b>La ROC dipende <b>solo</b> dalle pdf condizionate $p(\mathbf x\mid H_0)$ e $p(\mathbf x\mid H_1)$. <b>Non</b> dipende né dalla matrice dei costi né dalle priori.</div>
+  <p><b>Perché?</b> $P_F$ si calcola solo con $p(x\mid H_0)$ e $P_D$ solo con $p(x\mid H_1)$ (passo 7): le priori $P(H_0),P(H_1)$ e i costi non compaiono mai.</p>
+  <p><b>Dove entrano allora?</b> Nella scelta di $\eta$, cioè <b>di quale punto</b> usare. Con costo zero per le decisioni giuste, la regola del rischio minimo dà:</p>
+  $$\eta=\frac{P(H_0)}{P(H_1)}\cdot\frac{C_{FA}}{C_{M}}\qquad C_{FA}=\text{costo di un falso allarme},\qquad C_M=\text{costo di un mancato allarme}$$
+
+  <div class="card fig">
+    <div class="fig-title">Cambia priori e costi: la curva resta ferma, si sposta solo il punto <span class="hint">· h = 1.5</span></div>
+    <div class="cols">
+      <div><canvas id="c10d" data-aspect="0.8"></canvas></div>
+      <div><canvas id="c10r" data-aspect="sq"></canvas></div>
+    </div>
+    <div class="fig-controls">
+      <label>% di positivi P(H₁) <input type="range" id="r10p" min="1" max="99" step="1"><output id="r10po"></output></label>
+      <label><span>C<sub>M</sub> / C<sub>FA</sub></span> <input type="range" id="r10c" min="-2" max="2" step="0.05"><output id="r10co"></output></label>
+    </div>
+    <div class="fig-controls">
+      <span class="small">Scenari:</span>
+      <button data-sc="50,0">Neutro (50%, costi uguali)</button>
+      <button data-sc="5,1.7">Screening tumori (5% malati, mancato allarme 50× più grave)</button>
+      <button data-sc="30,-1">Filtro spam (30% spam, perdere una mail buona 10× più grave)</button>
+    </div>
+    <div class="readout" id="o10"></div>
+    <table class="cm" id="t10"></table>
+  </div>
+  <ul>
+    <li><b>Positivi rari</b> o <b>falso allarme costoso</b> → $\eta$ grande → soglia alta → punto <b>in basso a sinistra</b> (spam).</li>
+    <li><b>Mancato allarme costoso</b> → $\eta$ piccolo → soglia bassa → punto <b>in alto a destra</b> (tumori).</li>
+  </ul>
+  <div class="box key"><b>Il punto chiave del passo</b>La <b>curva</b> descrive cosa il classificatore <b>sa fare</b>. Priori e costi decidono <b>quale punto</b> della curva usare. Per questo la slide 70 dice che la ROC serve "a scegliere la strategia di decisione migliore".</div>
+  <p><b>Neyman–Pearson</b>: se priori e costi non li conosci, fissi un massimo di falsi allarmi (es. $P_F\le0.05$), vai sulla ROC a quella $P_F$ e prendi la $P_D$ più alta.</p>
+  <div class="box extra"><b>Extra: la linea tratteggiata nel grafico</b>La pendenza della ROC nel punto scelto è esattamente $\eta$: $\;\dfrac{dP_D}{dP_F}=\dfrac{p(\gamma\mid H_1)}{p(\gamma\mid H_0)}=\Lambda(\gamma)=\eta$. Per questo la curva è ripida vicino a $(0,0)$ ($\eta$ grande) e piatta vicino a $(1,1)$ ($\eta$ piccolo).</div>
+  <div class="box look"><b>Confronto con la precision</b>Nella tabella, la precision $\frac{TP}{TP+FP}$ cambia molto con la % di positivi, perché mescola positivi e negativi veri. TPR e FPR, invece, usano una classe ciascuna. Con la soglia fissa non cambierebbero affatto: qui si muovono solo perché cambiando le priori cambia anche la soglia ottima.</div>
+</section>
+
+<!-- ============================ PASSO 11 ============================ -->
+<section class="step" id="p11">
+  <div class="step-head"><span class="badge">11</span><h2>Perché si chiama "Receiver Operating Characteristic"</h2></div>
+  <p class="slide-ref">Curiosità, utile per ricordare i nomi della slide 68</p>
+  <p>Il nome viene dai <b>radar della Seconda guerra mondiale</b>. L'operatore guardava il segnale del <b>ricevitore</b> (<i>receiver</i>) e doveva decidere: aereo nemico ($H_1$) o solo rumore ($H_0$)? Regolando la sensibilità sceglieva il suo <b>punto di lavoro</b> (<i>operating point</i>). La curva che descrive il ricevitore per tutti i punti di lavoro è la sua <b>caratteristica</b> (<i>characteristic</i>).</p>
+  <p>Da qui i nomi della slide 68: <i>detection</i> (aereo visto), <i>false alarm</i> (allarme per niente), <i>missed alarm</i> (aereo non visto), <i>correct rejection</i> (rumore ignorato correttamente).</p>
+</section>
+
+<!-- ============================ RIASSUNTO ============================ -->
+<section class="step" id="p12">
+  <div class="step-head"><span class="badge">✓</span><h2>Riassunto e quiz</h2></div>
+  <div class="card">
+    <h3>Cosa portare all'esame</h3>
+    <ol style="margin:4px 0 0">
+      <li>Con una soglia ogni curva si divide in due: $P_C+P_F=1$, $P_M+P_D=1$. Nomi: $P_D$=TPR, $P_F$=FPR, $P_M$=FNR, $P_C$=TNR.</li>
+      <li>La ROC è <b>$P_D$ (TPR) in funzione di $P_F$ (FPR) al variare della soglia</b> $\eta$.</li>
+      <li>Caso gaussiano: $P_F=Q(\gamma/\sigma)$, $\;P_D=Q(\gamma/\sigma-h)$, e la curva dipende solo da $h=m/\sigma$.</li>
+      <li>Estremi: $\eta=+\infty\to(0,0)$, $\;\eta=0\to(1,1)$. Ideale $(0,1)$. Diagonale = caso ($h=0$).</li>
+      <li>$h$ cresce → curva verso $(0,1)$. AUC = area sotto la curva: 0.5 a caso, 1 perfetto.</li>
+      <li>Dipende solo da $p(x\mid H_0)$ e $p(x\mid H_1)$: <b>non da priori né costi</b>, che scelgono solo il punto di lavoro.</li>
+    </ol>
+  </div>
+
+  <div class="card quiz" id="quiz" style="margin-top:14px">
+    <h3>Quiz veloce <span class="small" id="qscore"></span></h3>
+  </div>
+</section>
+
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+(() => {
+  // ================= matematica =================
+  const SQ2PI = Math.sqrt(2 * Math.PI);
+  function erf(x) { // Abramowitz-Stegun 7.1.26
+    const s = x < 0 ? -1 : 1; x = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * x);
+    const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  const Q = z => 1 - Phi(z);
+  const pdf = (x, mu) => Math.exp(-0.5 * (x - mu) * (x - mu)) / SQ2PI;
+  const X0 = -4, X1 = 8;
+  const f3 = v => v.toFixed(3);
+  const sgn = s => String(s).replace('-', '−');
+  const fnum = v => (v > 999 || v < 0.001) ? v.toExponential(2).replace('-', '−') : f3(v);
+  const rocPts = h => { const a = []; for (let g = 10; g >= -7.0001; g -= 0.02) a.push({ g, f: Q(g), d: Q(g - h) }); return a; };
+  const $ = id => document.getElementById(id);
+
+  // ================= canvas helpers =================
+  const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+  function setup(cv) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth;
+    const h = cv.dataset.aspect === 'sq' ? Math.round(w - 62 + 58) : Math.round(w * +cv.dataset.aspect);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+  function colors() {
+    const s = getComputedStyle(document.body), g = n => s.getPropertyValue(n).trim();
+    return { s1: g('--series-1'), s2: g('--series-2'), text: g('--text-primary'), text2: g('--text-secondary'),
+      muted: g('--muted'), grid: g('--grid'), axis: g('--axis'), surf: g('--surface-1') };
+  }
+  function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; }
+  function hatch(ctx, color) {
+    const p = document.createElement('canvas'); p.width = p.height = 7;
+    const c = p.getContext('2d'); c.strokeStyle = color; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(-1, 8); c.lineTo(8, -1); c.moveTo(-1, 1); c.lineTo(1, -1); c.moveTo(6, 8); c.lineTo(8, 6); c.stroke();
+    return ctx.createPattern(p, 'repeat');
+  }
+  function rich(ctx, s, x, y, align = 'left', size = 12, weight = '') {
+    const parts = []; const re = /_\{([^}]*)\}/g; let last = 0, m;
+    while ((m = re.exec(s))) { if (m.index > last) parts.push([s.slice(last, m.index), 0]); parts.push([m[1], 1]); last = re.lastIndex; }
+    if (last < s.length) parts.push([s.slice(last), 0]);
+    const f0 = `${weight} ${size}px ${FONT}`, f1 = `${weight} ${Math.round(size * 0.75)}px ${FONT}`;
+    let tot = 0; for (const [t, sub] of parts) { ctx.font = sub ? f1 : f0; tot += ctx.measureText(t).width; }
+    let cx = align === 'left' ? x : align === 'right' ? x - tot : x - tot / 2;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    for (const [t, sub] of parts) { ctx.font = sub ? f1 : f0; ctx.fillText(t, cx, sub ? y + size * 0.28 : y); cx += ctx.measureText(t).width; }
+    return tot;
+  }
+
+  // ================= grafico densità =================
+  // mode: 'plain' | 'thresh' | 'neg' | 'pos'
+  function drawDens(cv, S, mode, opt = {}) {
+    const { ctx, w, h } = setup(cv); const c = colors();
+    const compact = w < 420;
+    const m = { l: 12, r: 12, t: mode === 'plain' ? 12 : mode === 'thresh' ? 46 : 42, b: (mode === 'neg' || mode === 'pos') ? 20 : 34 };
+    const ymax = 0.42;
+    const sx = x => m.l + (x - X0) / (X1 - X0) * (w - m.l - m.r);
+    const sy = y => h - m.b - y / ymax * (h - m.b - m.t);
+    cv._inv = px => X0 + (px - m.l) / (w - m.l - m.r) * (X1 - X0);
+    const g = Math.max(X0, Math.min(X1, S.g ?? 0));
+    const region = (mu, a, b) => {
+      ctx.beginPath(); ctx.moveTo(sx(a), sy(0));
+      for (let x = a; x < b; x += 0.02) ctx.lineTo(sx(x), sy(pdf(x, mu)));
+      ctx.lineTo(sx(b), sy(pdf(b, mu))); ctx.lineTo(sx(b), sy(0)); ctx.closePath();
+    };
+    const curve = (mu, col) => {
+      ctx.beginPath();
+      for (let i = 0, x = X0; x <= X1 + 1e-9; i++, x = X0 + i * 0.02) { const X = sx(x), Y = sy(pdf(x, mu)); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+    };
+    ctx.strokeStyle = c.axis; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(m.l, sy(0) + .5); ctx.lineTo(w - m.r, sy(0) + .5); ctx.stroke();
+    ctx.fillStyle = c.muted; ctx.font = `10px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let k = X0; k <= X1; k++) { if (compact && k % 2) continue; const X = sx(k); ctx.beginPath(); ctx.moveTo(X, sy(0)); ctx.lineTo(X, sy(0) + 4); ctx.stroke(); ctx.fillText(sgn(k), X, sy(0) + 6); }
+
+    if (mode === 'plain' || mode === 'thresh') {
+      region(0, X0, X1); ctx.fillStyle = hexA(c.s1, .10); ctx.fill();
+      region(S.h, X0, X1); ctx.fillStyle = hexA(c.s2, .10); ctx.fill();
+      ctx.setLineDash([2, 3]); ctx.strokeStyle = c.muted;
+      for (const mu of [0, S.h]) { ctx.beginPath(); ctx.moveTo(sx(mu), sy(0)); ctx.lineTo(sx(mu), sy(pdf(mu, mu))); ctx.stroke(); }
+      ctx.setLineDash([]);
+      curve(0, c.s1); curve(S.h, c.s2);
+      ctx.fillStyle = c.text2; ctx.font = `11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      if (S.h >= 1.3) { ctx.fillText('media 0', sx(0), h - 3); ctx.fillText('media m', sx(S.h), h - 3); }
+      else ctx.fillText(S.h === 0 ? 'medie coincidenti' : 'medie 0 e m', sx(S.h / 2), h - 3);
+      if (mode === 'plain' && opt.showH) {
+        ctx.fillStyle = c.text; rich(ctx, `h = ${S.h.toFixed(2)}`, w - m.r, 22, 'right', 13, '600');
+      }
+      if (mode === 'thresh') {
+        const X = sx(g); ctx.fillStyle = c.text2;
+        const need = compact ? 50 : 120;
+        if (X - need > 0) rich(ctx, compact ? '← D_{0}' : '← Z_{0}: decido H_{0}', X - 8, m.t - 8, 'right', compact ? 11 : 12);
+        if (X + need < w) rich(ctx, compact ? 'D_{1} →' : 'Z_{1}: decido H_{1} →', X + 8, m.t - 8, 'left', compact ? 11 : 12);
+        ctx.fillStyle = c.text; rich(ctx, `γ = ${sgn(S.g.toFixed(2))}`, X, 14, 'center', 13, '600');
+      }
+    } else {
+      const neg = mode === 'neg', mu = neg ? 0 : S.h, col = neg ? c.s1 : c.s2, pat = hatch(ctx, col);
+      region(mu, X0, g);
+      if (neg) { ctx.fillStyle = hexA(col, .55); ctx.fill(); } else { ctx.fillStyle = hexA(col, .12); ctx.fill(); ctx.fillStyle = pat; ctx.fill(); }
+      region(mu, g, X1);
+      if (neg) { ctx.fillStyle = hexA(col, .12); ctx.fill(); ctx.fillStyle = pat; ctx.fill(); } else { ctx.fillStyle = hexA(col, .55); ctx.fill(); }
+      curve(mu, col);
+      const pf = Q(S.g), pd = Q(S.g - S.h);
+      const L = neg ? ['Negativi · a sinistra: TN, correct rejection ✔', `P_{C} = TNR = ${f3(1 - pf)}`] : ['Positivi · a sinistra: FN, missed alarm ✘', `P_{M} = FNR = ${f3(1 - pd)}`];
+      const R = neg ? ['a destra: FP, false alarm ✘', `P_{F} = FPR = ${f3(pf)}`] : ['a destra: TP, detection ✔', `P_{D} = TPR = ${f3(pd)}`];
+      ctx.fillStyle = c.text2; rich(ctx, L[0], m.l, 14, 'left', 11); rich(ctx, R[0], w - m.r, 14, 'right', 11);
+      ctx.fillStyle = c.text; rich(ctx, L[1], m.l, 31, 'left', 13, '600'); rich(ctx, R[1], w - m.r, 31, 'right', 13, '600');
+    }
+    if (mode !== 'plain') {
+      const X = Math.round(sx(g)) + .5;
+      ctx.strokeStyle = c.text; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(X, sy(0)); ctx.lineTo(X, mode === 'thresh' ? 20 : m.t - 2); ctx.stroke();
+    }
+  }
+
+  // ================= grafico ROC =================
+  // opt: curve, trace, refs, auc, point, trail[], tangent (eta)
+  function drawRoc(cv, S, opt = {}) {
+    const { ctx, w, h } = setup(cv); const c = colors();
+    const m = { l: 46, r: 14, t: 14, b: 44 };
+    const P = Math.min(w - m.l - m.r, h - m.t - m.b);
+    const sx = f => m.l + f * P, sy = t => m.t + (1 - t) * P;
+    cv._map = { sx, sy };
+    ctx.lineWidth = 1; ctx.font = `10px ${FONT}`; ctx.fillStyle = c.muted;
+    for (const v of [0, .25, .5, .75, 1]) {
+      ctx.strokeStyle = v === 0 ? c.axis : c.grid;
+      ctx.beginPath(); ctx.moveTo(sx(v) + .5, sy(0)); ctx.lineTo(sx(v) + .5, sy(1)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sx(0), sy(v) + .5); ctx.lineTo(sx(1), sy(v) + .5); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(v), sx(v), sy(0) + 5);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(String(v), sx(0) - 6, sy(v));
+    }
+    ctx.fillStyle = c.text2;
+    rich(ctx, 'FPR = P_{F}  (falsi allarmi)', sx(.5), h - 8, 'center', 12);
+    ctx.save(); ctx.translate(13, sy(.5)); ctx.rotate(-Math.PI / 2); rich(ctx, 'TPR = P_{D}  (detection)', 0, 0, 'center', 12); ctx.restore();
+
+    const pts = rocPts(S.h);
+    if (opt.auc && opt.curve && !opt.trace) {
+      ctx.beginPath(); ctx.moveTo(sx(0), sy(0));
+      for (const p of pts) ctx.lineTo(sx(p.f), sy(p.d));
+      ctx.lineTo(sx(1), sy(0)); ctx.closePath(); ctx.fillStyle = hexA(c.s1, .10); ctx.fill();
+    }
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = c.muted; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx(0), sy(0)); ctx.lineTo(sx(1), sy(1)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.save(); ctx.translate(sx(.8) + 7, sy(.8) + 7); ctx.rotate(-Math.PI / 4);
+    ctx.fillStyle = c.muted; rich(ctx, 'diagonale = a caso', 0, 4, 'center', 10); ctx.restore();
+    if (opt.refs) for (const hh of [0.5, 1, 2]) {
+      const rp = rocPts(hh);
+      ctx.beginPath(); rp.forEach((p, i) => i ? ctx.lineTo(sx(p.f), sy(p.d)) : ctx.moveTo(sx(p.f), sy(p.d)));
+      ctx.strokeStyle = hexA(c.muted, .7); ctx.lineWidth = 1; ctx.stroke();
+      if (Math.abs(hh - S.h) > 0.06) { const fe = Q(hh / 2); ctx.fillStyle = c.muted; rich(ctx, `h = ${hh}`, sx(fe) - 5, sy(1 - fe) - 5, 'right', 10); }
+    }
+    if (opt.trail) { ctx.fillStyle = hexA(c.text2, .55); for (const p of opt.trail) { ctx.beginPath(); ctx.arc(sx(p.f), sy(p.d), 2.6, 0, 2 * Math.PI); ctx.fill(); } }
+    if (opt.curve) {
+      const vis = opt.trace ? pts.filter(p => p.g >= S.g) : pts;
+      ctx.beginPath(); vis.forEach((p, i) => i ? ctx.lineTo(sx(p.f), sy(p.d)) : ctx.moveTo(sx(p.f), sy(p.d)));
+      ctx.strokeStyle = c.text; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    const cpf = Q(S.g), cpd = Q(S.g - S.h), showPt = opt.point !== false;
+    const near = (a, b) => showPt && Math.hypot(cpf - a, cpd - b) < 0.16;
+    ctx.fillStyle = c.text2;
+    if (!near(0, 0) && !(showPt && cpf < 0.22)) rich(ctx, '(0,0): γ = +∞', sx(0) + 8, sy(0) - 22, 'left', 10);
+    if (!near(1, 1)) rich(ctx, '(1,1): γ = −∞', sx(1) - 6, sy(1) + 16, 'right', 10);
+    if (!near(0, 1) && !(showPt && cpd > 0.88)) rich(ctx, '(0,1) = perfetto', sx(0) + 8, sy(1) + 13, 'left', 10);
+    if (opt.auc && opt.curve && !opt.trace) {
+      ctx.fillStyle = c.text; rich(ctx, `AUC = ${f3(Phi(S.h / Math.SQRT2))}`, sx(.97), sy(.14), 'right', 14, '600');
+      ctx.fillStyle = c.text2; rich(ctx, 'area colorata', sx(.97), sy(.14) + 15, 'right', 10);
+    }
+    if (opt.point !== false) {
+      const pf = Q(S.g), pd = Q(S.g - S.h), X = sx(pf), Y = sy(pd);
+      if (opt.tangent) {
+        ctx.save(); ctx.beginPath(); ctx.rect(sx(0), sy(1), P, P); ctx.clip();
+        const e = opt.tangent, dx = 0.3 / Math.sqrt(1 + e * e);
+        ctx.setLineDash([6, 4]); ctx.strokeStyle = c.s2; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(sx(pf - dx), sy(pd - e * dx)); ctx.lineTo(sx(pf + dx), sy(pd + e * dx)); ctx.stroke();
+        ctx.setLineDash([]); ctx.restore();
+      }
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = c.text2; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X, sy(0)); ctx.moveTo(X, Y); ctx.lineTo(sx(0), Y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(X, Y, 6.5, 0, 2 * Math.PI); ctx.fillStyle = c.text; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = c.surf; ctx.stroke();
+      ctx.fillStyle = c.text;
+      if (pf < 0.15 && pd < 0.15) {
+        rich(ctx, `(P_{F}, P_{D}) = (${f3(pf)}, ${f3(pd)})`, X + 10, Y - 10, 'left', 11, '600');
+      } else if (pf > 0.85 && pd > 0.85) {
+        rich(ctx, `(P_{F}, P_{D}) = (${f3(pf)}, ${f3(pd)})`, X - 10, Y + 20, 'right', 11, '600');
+      } else {
+        rich(ctx, `P_{F} = ${f3(pf)}`, Math.max(sx(0) + 30, Math.min(sx(1) - 30, X)), sy(0) - 6, 'center', 11, '600');
+        rich(ctx, `P_{D} = ${f3(pd)}`, sx(0) + 6, Y - 6, 'left', 11, '600');
+      }
+    }
+    if (S.hover) { ctx.beginPath(); ctx.arc(sx(S.hover.f), sy(S.hover.d), 8, 0, 2 * Math.PI); ctx.strokeStyle = c.text; ctx.lineWidth = 1.5; ctx.stroke(); }
+  }
+
+  // ================= interazione =================
+  const tip = $('tip');
+  const showTip = (html, x, y) => { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (x + 14) + 'px'; tip.style.top = (y + 14) + 'px'; };
+  const hideTip = () => { tip.style.opacity = 0; };
+  function dragDens(cv, S, upd, lo = -4, hi = 8, withTip = true) {
+    let down = false;
+    const setG = e => { const r = cv.getBoundingClientRect(); S.g = Math.max(lo, Math.min(hi, Math.round(cv._inv(e.clientX - r.left) * 100) / 100)); if (S.onUser) S.onUser(); upd(); };
+    cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); setG(e); });
+    cv.addEventListener('pointermove', e => {
+      if (down) setG(e);
+      if (!withTip) return;
+      const r = cv.getBoundingClientRect(), x = cv._inv(e.clientX - r.left);
+      const dec = x > S.g ? '<b>decido H₁</b> (positivo)' : '<b>decido H₀</b> (negativo)';
+      showTip(`x = ${sgn(x.toFixed(2))} → ${dec}<br>p(x|H₀) = ${f3(pdf(x, 0))} · p(x|H₁) = ${f3(pdf(x, S.h))}`, e.clientX, e.clientY);
+    });
+    cv.addEventListener('pointerup', () => { down = false; });
+    cv.addEventListener('pointerleave', hideTip);
+  }
+  function hoverRoc(cv, S, upd, pick = true) {
+    let down = false;
+    const nearest = e => {
+      const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, { sx, sy } = cv._map;
+      let best = null, bd = 1e9;
+      for (const p of rocPts(S.h)) { const d = (sx(p.f) - px) ** 2 + (sy(p.d) - py) ** 2; if (d < bd) { bd = d; best = p; } }
+      return bd < 40 * 40 ? best : null;
+    };
+    if (pick) cv.addEventListener('pointerdown', e => { const p = nearest(e); if (p) { down = true; cv.setPointerCapture(e.pointerId); S.g = Math.round(p.g * 100) / 100; if (S.onUser) S.onUser(); upd(); } });
+    cv.addEventListener('pointermove', e => {
+      const p = nearest(e); S.hover = p;
+      if (p) { if (down) { S.g = Math.round(p.g * 100) / 100; if (S.onUser) S.onUser(); } showTip(`γ = ${sgn(p.g.toFixed(2))}<br>FPR = ${f3(p.f)} · TPR = ${f3(p.d)}`, e.clientX, e.clientY); }
+      else hideTip();
+      upd();
+    });
+    cv.addEventListener('pointerup', () => { down = false; });
+    cv.addEventListener('pointerleave', () => { S.hover = null; hideTip(); upd(); });
+    cv.style.cursor = pick ? 'pointer' : 'default';
+  }
+  function bindRange(id, S, key, upd, fmt = v => v.toFixed(2)) {
+    const el = $(id), out = $(id + 'o');
+    const sync = () => { el.value = S[key]; if (out) out.textContent = fmt(S[key]); };
+    el.addEventListener('input', () => { S[key] = +el.value; if (S.onUser) S.onUser(); upd(); });
+    return sync;
+  }
+  const figs = [];
+  const reg = fn => { figs.push(fn); fn(); };
+  const gfmt = v => sgn(v.toFixed(2));
+
+  // ================= PASSO 1 =================
+  { const S = { h: 1 }; const c = $('c1');
+    const sync = bindRange('r1h', S, 'h', () => u());
+    function u() { sync(); drawDens(c, S, 'plain', { showH: true }); }
+    reg(u); }
+
+  // ================= PASSO 2 =================
+  { const S = { h: 1, g: 0.5 }; const c = $('c2');
+    const sync = bindRange('r2g', S, 'g', () => u(), gfmt);
+    function u() { sync(); drawDens(c, S, 'thresh'); }
+    dragDens(c, S, u); reg(u); }
+
+  // ================= PASSO 3 =================
+  { const S = { h: 1, g: 0.5 }; const cn = $('c3n'), cp = $('c3p');
+    const sync = bindRange('r3g', S, 'g', () => u(), gfmt);
+    function u() {
+      sync(); drawDens(cn, S, 'neg'); drawDens(cp, S, 'pos');
+      const pf = Q(S.g), pd = Q(S.g - S.h);
+      $('t3').innerHTML = `
+        <tr><th></th><th>Decido D₀ (negativo)</th><th>Decido D₁ (positivo)</th><th>Somma della riga</th></tr>
+        <tr><th>Vero H₀ (negativi)</th><td><i>P</i><sub>C</sub> = ${f3(1 - pf)}</td><td><i>P</i><sub>F</sub> = ${f3(pf)}</td><td class="num">1</td></tr>
+        <tr><th>Vero H₁ (positivi)</th><td><i>P</i><sub>M</sub> = ${f3(1 - pd)}</td><td><i>P</i><sub>D</sub> = ${f3(pd)}</td><td class="num">1</td></tr>`;
+    }
+    dragDens(cn, S, u); dragDens(cp, S, u); reg(u); }
+
+  // ================= PASSO 4 =================
+  { const S = { h: 1, g: 0.5 }; const c = $('c4');
+    const sync = bindRange('r4g', S, 'g', () => u(), gfmt);
+    function u() {
+      sync(); drawDens(c, S, 'thresh');
+      const pf = Q(S.g), pd = Q(S.g - S.h);
+      $('b4').innerHTML = `
+        <span><b><i>P</i><sub>D</sub></b> detection <span class="small">(vorrei alta ↑)</span></span>
+        <div class="bar-bg"><div class="bar" style="width:${pd * 100}%;background:var(--series-2)"></div></div><b class="num">${f3(pd)}</b>
+        <span><b><i>P</i><sub>F</sub></b> falsi allarmi <span class="small">(vorrei bassa ↓)</span></span>
+        <div class="bar-bg"><div class="bar" style="width:${pf * 100}%;background:var(--series-1)"></div></div><b class="num">${f3(pf)}</b>`;
+    }
+    dragDens(c, S, u); reg(u); }
+
+  // ================= PASSO 5 =================
+  { const S = { h: 1, g: 1.5, trail: [] }; const cd = $('c5d'), cr = $('c5r');
+    const add = () => { S.trail.push({ f: Q(S.g), d: Q(S.g - S.h) }); if (S.trail.length > 400) S.trail.shift(); };
+    S.onUser = add;
+    const sync = bindRange('r5g', S, 'g', () => u(), gfmt);
+    function u() { sync(); drawDens(cd, S, 'thresh'); drawRoc(cr, S, { curve: false, trail: S.trail }); }
+    $('b5clear').addEventListener('click', () => { S.trail = []; u(); });
+    dragDens(cd, S, u); add(); reg(u); }
+
+  // ================= PASSO 6 =================
+  { const S = { h: 1, g: 7, anim: false }; const cd = $('c6d'), cr = $('c6r'), btn = $('b6anim');
+    let traced = false;
+    const stop = () => { S.anim = false; btn.textContent = '▶ Disegna la curva'; };
+    S.onUser = () => { stop(); traced = true; };
+    const sync = bindRange('r6g', S, 'g', () => u(), gfmt);
+    function u() { sync(); drawDens(cd, S, 'thresh'); drawRoc(cr, S, { curve: true, trace: S.anim || !traced, auc: false }); }
+    btn.addEventListener('click', () => {
+      if (S.anim) { stop(); traced = true; u(); return; }
+      S.anim = true; traced = false; S.g = 7; btn.textContent = '■ Ferma';
+      const step = () => { if (!S.anim) return; S.g -= 0.035; if (S.g <= -4) { S.g = -4; stop(); traced = true; u(); return; } u(); requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    dragDens(cd, S, u); hoverRoc(cr, S, u); reg(u);
+    let s = '<tr><th>γ</th><th>FPR = Q(γ)</th><th>TPR = Q(γ − 1)</th></tr>';
+    for (let g = -3; g <= 5.0001; g += 0.5) s += `<tr><td>${sgn(g.toFixed(1))}</td><td>${f3(Q(g))}</td><td>${f3(Q(g - 1))}</td></tr>`;
+    $('t6').innerHTML = s; }
+
+  // ================= PASSO 7 =================
+  { const u = () => {
+      const g = +$('k7g').value, m = +$('k7m').value, s = Math.max(0.01, +$('k7s').value);
+      const t = g / s, h = m / s;
+      $('k7out').innerHTML = `
+        t = γ/σ = ${sgn(g)}/${s} = <b>${sgn(t.toFixed(3))}</b> &nbsp;·&nbsp; h = m/σ = ${sgn(m)}/${s} = <b>${sgn(h.toFixed(3))}</b><br>
+        <i>P</i><sub>F</sub> = Q(t) = Q(${sgn(t.toFixed(3))}) = <b>${f3(Q(t))}</b> &nbsp;&nbsp;→&nbsp; <i>P</i><sub>C</sub> = 1 − <i>P</i><sub>F</sub> = ${f3(1 - Q(t))}<br>
+        <i>P</i><sub>D</sub> = Q(t − h) = Q(${sgn((t - h).toFixed(3))}) = <b>${f3(Q(t - h))}</b> &nbsp;&nbsp;→&nbsp; <i>P</i><sub>M</sub> = 1 − <i>P</i><sub>D</sub> = ${f3(1 - Q(t - h))}<br>
+        Punto ROC: (<b>${f3(Q(t))}</b>, <b>${f3(Q(t - h))}</b>)`;
+    };
+    ['k7g', 'k7m', 'k7s'].forEach(id => $(id).addEventListener('input', u)); u(); }
+
+  // ================= PASSO 8 =================
+  { const S = { h: 1, g: 0.5 }; const cd = $('c8d'), cr = $('c8r');
+    const sync = bindRange('r8h', S, 'h', () => u());
+    function u() { sync(); S.g = S.h / 2; drawDens(cd, S, 'plain', { showH: true }); drawRoc(cr, S, { curve: true, refs: true, auc: true, point: false }); }
+    document.querySelectorAll('[data-h8]').forEach(b => b.addEventListener('click', () => { S.h = +b.dataset.h8; u(); }));
+    hoverRoc(cr, S, u, false); reg(u); }
+
+  // ================= PASSO 9 =================
+  { const S = { h: 1, g: 1.2 }; const c = $('c9');
+    const syncG = bindRange('r9g', S, 'g', () => u(), gfmt), syncH = bindRange('r9h', S, 'h', () => u());
+    function draw() {
+      const { ctx, w, h } = setup(c); const col = colors();
+      const xa = -3, xb = 5, m = { l: 48, r: 14, t: 16, b: 34 };
+      const L = x => S.h * x - S.h * S.h / 2;
+      const ya = Math.min(L(xa), -1), yb = Math.max(L(xb), 1);
+      const sx = x => m.l + (x - xa) / (xb - xa) * (w - m.l - m.r);
+      const sy = y => m.t + (yb - y) / (yb - ya) * (h - m.t - m.b);
+      c._inv = px => xa + (px - m.l) / (w - m.l - m.r) * (xb - xa);
+      // zona decido H1
+      ctx.fillStyle = hexA(col.s2, .10); ctx.fillRect(sx(S.g), m.t, sx(xb) - sx(S.g), h - m.t - m.b);
+      ctx.fillStyle = hexA(col.s1, .08); ctx.fillRect(sx(xa), m.t, sx(S.g) - sx(xa), h - m.t - m.b);
+      // assi
+      ctx.strokeStyle = col.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(m.l, sy(0) + .5); ctx.lineTo(w - m.r, sy(0) + .5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(m.l + .5, m.t); ctx.lineTo(m.l + .5, h - m.b); ctx.stroke();
+      ctx.fillStyle = col.muted; ctx.font = `10px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (let k = xa; k <= xb; k++) ctx.fillText(sgn(k), sx(k), h - m.b + 6);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      const step = (yb - ya) > 10 ? 4 : 2;
+      for (let k = Math.ceil(ya / step) * step; k <= yb; k += step) ctx.fillText(sgn(k), m.l - 6, sy(k));
+      ctx.fillStyle = col.text2; rich(ctx, 'x', w - m.r, h - 4, 'right', 12);
+      ctx.save(); ctx.translate(12, (m.t + h - m.b) / 2); ctx.rotate(-Math.PI / 2); rich(ctx, 'ln Λ(x)', 0, 0, 'center', 12); ctx.restore();
+      // retta
+      ctx.strokeStyle = col.text; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(sx(xa), sy(L(xa))); ctx.lineTo(sx(xb), sy(L(xb))); ctx.stroke();
+      // soglie
+      const le = L(S.g);
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = col.s2; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(m.l, sy(le)); ctx.lineTo(w - m.r, sy(le)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = col.text; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(sx(S.g), m.t); ctx.lineTo(sx(S.g), h - m.b); ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx(S.g), sy(le), 5.5, 0, 2 * Math.PI); ctx.fillStyle = col.text; ctx.fill(); ctx.strokeStyle = col.surf; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = col.text;
+      rich(ctx, `ln η = ${sgn(le.toFixed(2))}`, w - m.r - 4, sy(le) - 6, 'right', 12, '600');
+      rich(ctx, `γ = ${sgn(S.g.toFixed(2))}`, sx(S.g) + 6, m.t + 14, 'left', 12, '600');
+      ctx.fillStyle = col.text2;
+      rich(ctx, 'decido H_{0}', sx(xa) + 6, m.t + 14, 'left', 11);
+      rich(ctx, 'decido H_{1}', sx(xb) - 6, h - m.b - 8, 'right', 11);
+    }
+    function u() {
+      syncG(); syncH(); draw();
+      const eta = Math.exp(S.h * S.g - S.h * S.h / 2);
+      $('o9').innerHTML = `γ = <b>${sgn(S.g.toFixed(2))}</b> ⇔ η = Λ(γ) = <b>${fnum(eta)}</b> &nbsp;·&nbsp; punto ROC = (${f3(Q(S.g))}, ${f3(Q(S.g - S.h))}) &nbsp;·&nbsp; con γ = m/2 = ${(S.h / 2).toFixed(2)} si ha η = 1`;
+    }
+    dragDens(c, S, u, -3, 5, false); reg(u); }
+
+  // ================= PASSO 10 =================
+  { const S = { h: 1.5, g: 0.75, p: 50, c: 0 }; const cd = $('c10d'), cr = $('c10r');
+    const syncP = bindRange('r10p', S, 'p', () => u(), v => v + '%');
+    const syncC = bindRange('r10c', S, 'c', () => u(), v => { const r = Math.pow(10, v); return (r >= 1 ? r.toFixed(r < 10 ? 1 : 0) : r.toFixed(2)) + '×'; });
+    function u() {
+      syncP(); syncC();
+      const p1 = S.p / 100, ratio = Math.pow(10, S.c); // C_M / C_FA
+      const eta = (1 - p1) / p1 / ratio;
+      S.g = Math.log(eta) / S.h + S.h / 2;
+      const gd = Math.max(-4, Math.min(8, S.g));
+      drawDens(cd, { ...S, g: gd }, 'thresh');
+      drawRoc(cr, S, { curve: true, tangent: eta });
+      const pf = Q(S.g), pd = Q(S.g - S.h);
+      const N = 1000, Pn = N * p1, Nn = N - Pn, TP = pd * Pn, FN = Pn - TP, FP = pf * Nn, TN = Nn - FP;
+      const prec = TP + FP > 1e-9 ? TP / (TP + FP) : NaN;
+      $('o10').innerHTML = `η = P(H₀)/P(H₁) · C<sub>FA</sub>/C<sub>M</sub> = <b>${fnum(eta)}</b> &nbsp;→&nbsp; γ = ln η / h + h/2 = <b>${sgn(S.g.toFixed(2))}</b> &nbsp;→&nbsp; punto (<b>${f3(pf)}</b>, <b>${f3(pd)}</b>)`;
+      const r = v => Math.round(v);
+      $('t10').innerHTML = `
+        <tr><th>su 1000 casi</th><th>Decido D₀</th><th>Decido D₁</th><th>Precision</th></tr>
+        <tr><th>Vero H₀ (${r(Nn)})</th><td>TN = ${r(TN)}</td><td>FP = ${r(FP)}</td><td rowspan="2" style="vertical-align:middle">${isNaN(prec) ? '—' : f3(prec)}</td></tr>
+        <tr><th>Vero H₁ (${r(Pn)})</th><td>FN = ${r(FN)}</td><td>TP = ${r(TP)}</td></tr>`;
+    }
+    document.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { const [p, c] = b.dataset.sc.split(',').map(Number); S.p = p; S.c = c; u(); }));
+    reg(u); }
+
+  // ================= QUIZ =================
+  { const QZ = [
+      ['Cosa c\'è sugli assi della ROC?', ['precision (x) e recall (y)', 'FPR = P_F (x) e TPR = P_D (y)', 'TPR (x) e FPR (y)'], 1, 'Asse x: falsi allarmi P_F. Asse y: detection P_D.'],
+      ['Con soglia γ = +∞ il punto ROC è…', ['(0,0)', '(1,1)', '(0,1)'], 0, 'Non dico mai "positivo": niente falsi allarmi, ma anche niente detection.'],
+      ['Se h = 0 la ROC è…', ['il punto (0,1)', 'la diagonale P_D = P_F', 'una retta orizzontale a quota 0.5'], 1, 'Curve identiche: ogni soglia "pesca" la stessa frazione di positivi e negativi.'],
+      ['Nel caso gaussiano, con γ = 0 quanto vale P_F?', ['0', '0.5', '1'], 1, 'P_F = Q(0/σ) = Q(0) = 0.5: metà della gaussiana dei negativi sta a destra della sua media.'],
+      ['Aumento molto la percentuale di positivi nella popolazione. La ROC…', ['si avvicina a (0,1)', 'non cambia', 'si abbassa verso la diagonale'], 1, 'Dipende solo da p(x|H₀) e p(x|H₁), non dalle priori. Cambia solo il punto di lavoro ottimo.'],
+      ['Un classificatore ha AUC = 0.5. Significa che…', ['è perfetto', 'vale quanto tirare a caso', 'sbaglia sempre'], 1, 'L\'area sotto la diagonale è 0.5.'],
+      ['Un mancato allarme costa molto più di un falso allarme. Dove ti sposti sulla ROC?', ['verso (0,0): soglia alta', 'verso (1,1): soglia bassa', 'non cambia nulla'], 1, 'η = P(H₀)/P(H₁) · C_FA/C_M diventa piccolo → soglia bassa → più detection, più falsi allarmi.'],
+    ];
+    const subs = t => t.replace(/([PC])_([A-Z]+)/g, '<i>$1</i><sub>$2</sub>');
+    const box = $('quiz'); let score = 0, answered = 0;
+    const upd = () => { $('qscore').textContent = answered ? `· ${score}/${answered} corrette su ${QZ.length}` : ''; };
+    QZ.forEach(([q, opts, ok, why], i) => {
+      const d = document.createElement('div'); d.className = 'q';
+      d.innerHTML = `<div><b>${i + 1}.</b> ${q}</div><div class="opts"></div><div class="fb"></div>`;
+      const od = d.querySelector('.opts'), fb = d.querySelector('.fb'); let done = false;
+      opts.forEach((o, j) => {
+        const b = document.createElement('button'); b.innerHTML = subs(o);
+        b.addEventListener('click', () => {
+          if (done) return; done = true; answered++;
+          if (j === ok) { score++; b.classList.add('right'); fb.innerHTML = `<b style="color:var(--good)">Giusto.</b> ${subs(why)}`; }
+          else { b.classList.add('wrong'); od.children[ok].classList.add('right'); fb.innerHTML = `<b style="color:var(--bad)">No.</b> ${subs(why)}`; }
+          upd();
+        });
+        od.appendChild(b);
+      });
+      box.appendChild(d);
+    }); }
+
+  // ================= globale =================
+  const redraw = () => figs.forEach(f => f());
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(redraw, 50); }).observe(document.querySelector('.wrap'));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+  const prog = $('prog');
+  addEventListener('scroll', () => { const d = document.documentElement; prog.style.width = (100 * d.scrollTop / (d.scrollHeight - d.clientHeight)) + '%'; }, { passive: true });
+})();
+</script>
+</body>
+</html>

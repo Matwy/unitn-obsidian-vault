@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mappa ML Modulo 1 Parte 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one-screen tool. Four chapter columns of topic rows on the left (scrolls both ways),
+   wires drawn between related topics, a recall panel on the right. */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --surface-2:#eceef4;
+  --ink:#1a1e2b; --muted:#5b6377; --line:#d7dbe6; --line-strong:#aeb5c6;
+  --accent:#2b3a9a; --wire:#6b7390; --hot:#1a1e2b;
+  --c1:#2563c9; --c2:#7a45c9; --c3:#0e8590; --c4:#c2337f;
+  --ok:#1c9150; --mid:#c28200; --bad:#d23f3f;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#11131a; --surface:#1a1d27; --surface-2:#232733;
+    --ink:#e7e9f1; --muted:#9aa2b6; --line:#2c3140; --line-strong:#4a5165;
+    --accent:#aab6ff; --wire:#8891ad; --hot:#f2f4fa;
+    --c1:#6ea3ff; --c2:#b592f7; --c3:#4cc3cf; --c4:#f07ab6;
+    --ok:#3fbf7c; --mid:#e0a92e; --bad:#f06a6a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#11131a; --surface:#1a1d27; --surface-2:#232733;
+  --ink:#e7e9f1; --muted:#9aa2b6; --line:#2c3140; --line-strong:#4a5165;
+  --accent:#aab6ff; --wire:#8891ad; --hot:#f2f4fa;
+  --c1:#6ea3ff; --c2:#b592f7; --c3:#4cc3cf; --c4:#f07ab6;
+  --ok:#3fbf7c; --mid:#e0a92e; --bad:#f06a6a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.45;
+  display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 18px;
+  background:var(--surface);border-bottom:1px solid var(--line)}
+.bar h1{font-family:var(--font-display);font-weight:700;font-size:19px;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.bar h1 span{color:var(--muted);font-weight:500}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--line-strong)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip b{font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;border:1.5px solid var(--line-strong)}
+.dot.ok{background:var(--ok);border-color:var(--ok)}
+.dot.mid{background:var(--mid);border-color:var(--mid)}
+.dot.bad{background:var(--bad);border-color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.search{width:170px;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg)}
+.btn{padding:5px 12px;border-radius:7px;border:1px solid var(--line-strong);background:var(--surface);font-weight:500;font-size:13px}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn.primary:hover{filter:brightness(1.1);background:var(--accent)}
+.btn.quiet{border-color:transparent;color:var(--muted)}
+.check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
+
+/* ---------- main ---------- */
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
+.map{overflow:auto;min-width:0}
+.inner{position:relative;min-width:1130px;padding:18px 40px 48px 18px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:54px;align-items:start}
+#wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+#wires path{fill:none;stroke:var(--wire);stroke-width:1;opacity:.22;transition:opacity .15s}
+#wires.focus path{opacity:0}
+#wires.active path{opacity:0}
+#wires.active path.on{stroke:var(--hot);stroke-width:1.8;opacity:.9}
+
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.col-head{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;gap:2px 10px;align-items:start;padding:0 2px 4px;min-height:84px}
+.col-num{grid-row:span 2;font-family:var(--font-display);font-weight:700;font-size:40px;line-height:.9;color:var(--cc)}
+.col-title{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.15}
+.col-sub{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.meter{grid-column:1/-1;display:flex;height:5px;border-radius:3px;overflow:hidden;background:var(--line);margin-top:6px}
+.meter i{display:block;height:100%}
+.meter .ok{background:var(--ok)} .meter .mid{background:var(--mid)} .meter .bad{background:var(--bad)}
+
+.sec{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--cc);border-radius:8px;padding:7px 6px 6px}
+.sec-title{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding:0 6px 4px;text-transform:uppercase}
+.node{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;
+  padding:4px 6px;border:1px solid transparent;border-radius:6px;background:transparent;font-size:13.5px;line-height:1.3;
+  transition:opacity .15s}
+.node:hover{background:var(--surface-2)}
+.node .mark{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;
+  font-size:9px;font-weight:700;line-height:1;color:var(--surface)}
+.node[data-st="ok"] .mark{background:var(--ok);border-color:var(--ok)}
+.node[data-st="mid"] .mark{background:var(--mid);border-color:var(--mid)}
+.node[data-st="bad"] .mark{background:var(--bad);border-color:var(--bad)}
+.node .deg{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:12px;text-align:right}
+.node.sel{background:color-mix(in srgb,var(--cc) 14%,transparent);border-color:var(--cc);font-weight:600}
+.node.nb{border-color:var(--hot);border-style:dashed}
+.node.dim{opacity:.28}
+
+/* ---------- panel ---------- */
+.panel{background:var(--surface);border-left:1px solid var(--line);overflow:auto;padding:18px 20px 28px;min-width:0}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--cc)}
+.tag::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--cc)}
+.panel h2{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.12;margin:6px 0 12px;text-wrap:balance}
+.q{font-size:15.5px;font-weight:500;margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+.hint{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.formula{overflow-x:auto;padding:8px 2px;margin:0 0 4px}
+.formula math{font-size:1.12em}
+math{font-size:1.06em}
+mi[mathvariant="bold"]{font-weight:700;text-transform:none;font-style:normal}
+code.tex{font-size:12px;background:var(--surface-2);padding:1px 4px;border-radius:4px;word-break:break-word}
+.ans{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 6px}
+.rate button{padding:8px 4px;border-radius:8px;border:1.5px solid var(--line-strong);background:var(--surface);font-weight:600;font-size:13px;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.rate button kbd{font:inherit;font-size:10.5px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.rate .r-ok[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.rate .r-mid[aria-pressed="true"]{background:var(--mid);border-color:var(--mid);color:var(--surface)}
+.rate .r-bad[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.rate button[aria-pressed="true"] kbd{color:inherit;border-color:currentColor;opacity:.8}
+.panel h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:22px 0 8px;font-weight:600}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.links button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+  border-left:3px solid var(--cc);background:var(--surface)}
+.links button:hover{background:var(--surface-2)}
+.links .lt{font-weight:600;font-size:13.5px}
+.links .lc{font-size:11.5px;color:var(--cc);font-weight:600;margin-left:6px}
+.links .lw{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.note{color:var(--muted);font-size:12px;margin-top:16px}
+.intro p{margin:0 0 10px;max-width:60ch}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:4px 0 0;font-size:13px}
+.legend .ln{width:26px;border-top:1.5px solid var(--wire)}
+.legend .lb{width:26px;height:14px;border:1px dashed var(--hot);border-radius:4px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;margin:0}
+.keys kbd{font:inherit;font-size:11.5px;border:1px solid var(--line-strong);border-radius:4px;padding:0 6px;background:var(--surface-2);justify-self:start}
+
+/* ---------- exam questions view ---------- */
+.views{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.views button{padding:5px 12px;border:0;background:var(--surface);font-weight:600;font-size:13px}
+.views button+button{border-left:1px solid var(--line-strong)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.map[hidden],.exam[hidden]{display:none}
+body.exam-on .filters,body.exam-on .only-map{display:none}
+.exam{overflow:auto;min-width:0;padding:20px 22px 48px}
+.exam-top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;max-width:920px}
+.exam-top h2{font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.15;margin:0;text-wrap:balance}
+.exam-top p{margin:0;color:var(--muted);flex-basis:100%;max-width:70ch}
+.exam-ch{max-width:920px;margin-top:22px}
+.exam-ch h3{display:flex;gap:10px;align-items:baseline;font-family:var(--font-display);font-weight:700;font-size:17px;margin:0 0 8px}
+.exam-ch h3 b{color:var(--cc);font-size:26px;line-height:1}
+.exam-ch h3 span{font-family:var(--font-body);font-weight:400;font-size:12px;color:var(--muted)}
+.qlist{display:flex;flex-direction:column;gap:6px}
+.qrow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 12px 9px 10px;
+  background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--cc);border-radius:8px}
+.qrow[hidden]{display:none}
+.qmark{width:18px;height:18px;margin-top:1px;padding:0;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;
+  display:grid;place-items:center;font-size:11px;font-weight:700;line-height:1;color:var(--surface)}
+.qrow[data-st="ok"] .qmark{background:var(--ok);border-color:var(--ok)}
+.qrow[data-st="mid"] .qmark{background:var(--mid);border-color:var(--mid)}
+.qrow[data-st="bad"] .qmark{background:var(--bad);border-color:var(--bad)}
+.qtext{font-size:14px}
+.qtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.qtag{font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.qtag:hover{border-color:var(--cc)}
+.qshow{font-size:12px;font-weight:600;padding:1px 10px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.qshow:hover{background:var(--accent);color:var(--surface)}
+.qans{grid-column:2/-1;display:flex;flex-direction:column;gap:9px;margin-top:4px;padding-top:11px;border-top:1px solid var(--line);
+  font-size:14.5px;line-height:1.6;max-width:74ch}
+.qans p{margin:0}
+.qans .formula{margin:0;padding:4px 0}
+.times{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.times.hot{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.asked{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.asked li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+
+@media (max-width:860px){
+  .main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,46%)}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .tools{margin-left:0}
+  .search{width:130px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <h1>Machine Learning <span>· Modulo 1 Parte 1</span></h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button type="button" data-view="map" aria-pressed="true">Mappa</button>
+    <button type="button" data-view="exam" aria-pressed="false">Domande d'esame</button>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtra per valutazione"></div>
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="Cerca argomento" aria-label="Cerca argomento">
+    <label class="check only-map"><input type="checkbox" id="wiresAll" checked> Tutti i collegamenti</label>
+    <label class="check"><input type="checkbox" id="openAns"> Risposte visibili</label>
+    <button class="btn primary" id="quiz" type="button">Interrogami</button>
+    <button class="btn quiet" id="reset" type="button">Azzera</button>
+  </div>
+</header>
+
+<div class="main">
+  <div class="map" id="map">
+    <div class="inner" id="inner">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div class="cols" id="cols"></div>
+    </div>
+  </div>
+  <div class="exam" id="exam" hidden>
+    <div class="exam-top">
+      <h2 id="examTitle"></h2>
+      <label class="check"><input type="checkbox" id="hotFirst"> Più chieste prima</label>
+      <p>Dal PDF delle domande 2024/2025 (42 resoconti d'orale), spezzate per argomento e unite quando si ripetono. Il numero a destra dice in quanti resoconti compare. Ogni domanda ha una risposta da orale: prova a rispondere, poi aprila. Clicca il pallino per segnare come va, clicca un argomento per aprirlo nel pannello.</p>
+    </div>
+    <div id="examList"></div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+const R = String.raw;
+
+/* ---------------------------------------------------------------- data */
+const CH = [
+  {id:1, t:'Introduzione', k:'La cornice del corso'},
+  {id:2, t:'Stima statistica', k:'Stimare p(x) dai campioni'},
+  {id:3, t:'Feature reduction', k:'Meno feature, stessa separabilità'},
+  {id:4, t:'Classificazione supervisionata', k:'Decidere la classe e valutare'}
+];
+
+const SEC = [
+  {id:'1a', ch:1, t:'Segnali e apprendimento', note:'01 Segnali e tipi di apprendimento'},
+  {id:'1b', ch:1, t:'Sistema ML', note:'02 Sistema ML - schema a blocchi e fasi di progetto'},
+  {id:'1c', ch:1, t:'Esempio dei pesci', note:'03 Esempio fish-packing - feature e overfitting'},
+  {id:'1d', ch:1, t:'Applicazioni e domande trasversali', note:'04 Applicazioni · 99 Formulario e domande Chapter 1'},
+
+  {id:'2a', ch:2, t:'Il problema', note:'01 Introduzione e PDF Estimation'},
+  {id:'2b', ch:2, t:'Bontà dello stimatore', note:'02 Stima parametrica e bontà dello stimatore'},
+  {id:'2c', ch:2, t:'Maximum Likelihood', note:'03 Maximum Likelihood Estimation'},
+  {id:'2d', ch:2, t:'Modelli statistici', note:'04 Modelli statistici e modello Gaussiano'},
+  {id:'2e', ch:2, t:'Stima Bayesiana', note:'05 Stima Bayesiana'},
+  {id:'2f', ch:2, t:'Non parametrica', note:'06 Stima non parametrica e K-NN'},
+  {id:'2g', ch:2, t:'Parzen', note:'07 Parzen Windows'},
+  {id:'2h', ch:2, t:'Dati incompleti: EM', note:'08 EM Algorithm'},
+
+  {id:'3a', ch:3, t:'Perché ridurre', note:'01 Introduzione e Hughes Effect'},
+  {id:'3b', ch:3, t:'Selection: misura J', note:'02 Feature Selection e Divergenza · 03 Bhattacharyya e Jeffries-Matusita'},
+  {id:'3c', ch:3, t:'Selection: ricerca', note:'04 Strategie di ricerca - SFS e SBS'},
+  {id:'3d', ch:3, t:'Extraction', note:'05 Feature Extraction · 06 PCA · 07 LDA · 08 PCA vs LDA'},
+
+  {id:'4a', ch:4, t:'Classificatori semplici', note:'01 Introduzione, MDM e Box classifier'},
+  {id:'4b', ch:4, t:'Decisione Bayesiana', note:'02 Classificazione Bayesiana - MAP e ML'},
+  {id:'4c', ch:4, t:'Rischio minimo', note:'03 Teoria del rischio minimo'},
+  {id:'4d', ch:4, t:'Discriminanti Gaussiane', note:'04 Funzioni discriminanti Gaussiane'},
+  {id:'4e', ch:4, t:'Decision Trees', note:'05 Decision Trees e impurità · 06 CART - stop, pruning ed esempi'},
+  {id:'4f', ch:4, t:'Stima dell\'errore', note:'07 Errore di generalizzazione e cross-validation'},
+  {id:'4g', ch:4, t:'Metriche', note:'08 Metriche - confusion matrix e ROC'},
+  {id:'4h', ch:4, t:'Confronto tra classificatori', note:'09 Confronto tra classificatori - T-test e McNemar'}
+];
+
+const NODES = [
+/* ===== Chapter 1 ===== */
+{id:'segnali', s:'1a', t:'Segnali e acquisizione',
+ q:R`Come si passa dal fenomeno fisico al dato digitale? Che tipi di segnale esistono?`,
+ a:[R`Catena: processo fisico → segnali fisici → **sensori** → **campionamento** → **quantizzazione** → segnale digitale.`,
+    R`1-D $f(\lambda)$ (ECG), 2-D (immagine), n-D $g(\lambda_1,\lambda_2,\dots)$ (immagine multispettrale).`]},
+{id:'paradigmi', s:'1a', t:'I cinque paradigmi',
+ q:R`Quali sono i cinque paradigmi di apprendimento e cosa riceve chi impara in ciascuno?`,
+ a:[R`**Supervisionato**: coppie input/output.`,
+    R`**Non supervisionato**: solo input.`,
+    R`**Semi-supervisionato**: poche coppie etichettate più molti dati non etichettati.`,
+    R`**Active**: chi impara chiede a un oracolo di etichettare i campioni che sceglie.`,
+    R`**Reinforcement**: un agente agisce in un ambiente e riceve ricompense.`,
+    R`Semi-supervisionato e active esistono perché etichettare costa.`]},
+{id:'sup', s:'1a', t:'Supervisionato e i suoi task',
+ q:R`Com'è fatto il training set supervisionato? Quali task esistono?`,
+ a:[R`$\{(\mathbf{x}_i,y_i)\}_{i=1}^N$: si impara la mappa $\mathbf{x}\mapsto y$.`,
+    R`Classificazione binaria, multiclasse, multilabel; regressione (uscita continua); ranking; captioning.`,
+    R`**Multiclasse**: una sola etichetta tra $C>2$. **Multilabel**: più etichette insieme per lo stesso campione.`]},
+{id:'unsup', s:'1a', t:'Non supervisionato',
+ q:R`Cosa cambia senza etichette? Fai un esempio dal corso.`,
+ a:[R`Il training set è solo $\{\mathbf{x}_i\}_{i=1}^N$: l'algoritmo cerca da solo la struttura dei dati (clustering).`,
+    R`Nel corso: **EM** su una mixture di Gaussiane, e la **PCA**, che non usa le etichette.`]},
+{id:'blocchi', s:'1b', t:'Schema a blocchi',
+ q:R`Disegna lo schema a blocchi di un sistema ML.`,
+ a:[R`Mondo fisico → acquisizione → pre-processing → **feature extraction** → **classificazione** → post-processing → decisione.`,
+    R`Il **supervisore** è collegato a tutti i blocchi.`]},
+{id:'fasi', s:'1b', t:'Fasi di progetto',
+ q:R`Quali sono le fasi di progetto e cosa le lega?`,
+ a:[R`Raccolta dati → scelta delle feature → scelta del modello → training → valutazione.`,
+    R`È un ciclo: dalla valutazione si **torna indietro**.`,
+    R`La **prior knowledge** entra in ogni fase.`]},
+{id:'pesci', s:'1c', t:'Scelta delle feature',
+ q:R`Cosa mostra l'esempio salmone / branzino sulle feature?`,
+ a:[R`Lunghezza: istogrammi molto sovrapposti. Luminosità: meglio. Luminosità + larghezza, $\mathbf{x}=[x_1,x_2]$: ancora meglio.`,
+    R`La feature buona è quella **discriminante**: classi lontane e compatte, pdf poco sovrapposte.`]},
+{id:'soglia', s:'1c', t:'Modello e funzione di costo',
+ q:R`Fissate le feature, cosa resta da decidere?`,
+ a:[R`Un **modello** (soglia, retta, frontiera più complessa) e una **funzione di costo** da ottimizzare.`,
+    R`Se i due errori non costano uguale, la soglia si sposta.`]},
+{id:'overfit', s:'1c', t:'Overfitting e generalizzazione',
+ q:R`Perché una frontiera che separa perfettamente il training non va bene?`,
+ a:[R`Una frontiera molto contorta impara anche il rumore: errore zero sul training, alto sui campioni nuovi.`,
+    R`Conta la **generalizzazione**.`,
+    R`Training buono e test scarso = overfitting. Entrambi scarsi = underfitting.`]},
+{id:'app', s:'1d', t:'Domini applicativi',
+ q:R`Cita tre applicazioni e il tipo di task di ciascuna.`,
+ a:[R`Immagini da drone o da satellite: classificazione multiclasse pixel per pixel.`,
+    R`Batimetria da dati multispettrali: **regressione**. Image retrieval: **ranking**. Captioning: l'uscita è una frase.`,
+    R`Biometria, videosorveglianza, georadar (GPR).`]},
+{id:'lossreg', s:'1d', t:'Loss di regressione',
+ q:R`Scrivi MSE, RMSE, MAE e $\rho$. Perché $\rho$ da solo non basta?`,
+ f:[R`\text{MSE}=\frac1N\sum_{i=1}^N(y_i-\hat y_i)^2`, R`\text{MAE}=\frac1N\sum_{i=1}^N\lvert y_i-\hat y_i\rvert`],
+ a:[R`RMSE $=\sqrt{\text{MSE}}$: stessa unità di misura di $y$.`,
+    R`MAE è più robusto agli outlier.`,
+    R`$\rho\in[-1,1]$ misura l'accordo lineare ma ignora offset e scala: va affiancato a RMSE o MAE.`]},
+{id:'accbassa', s:'1d', t:'Accuratezza bassa: che fare',
+ q:R`Il classificatore ha accuratezza bassa. Come procedi?`,
+ a:[R`Ripercorri le fasi di progetto **all'indietro**.`,
+    R`Valutazione: stima affidabile (k-fold) e confronto tra errore di training e di test.`,
+    R`Dati: più campioni, meno rumore. Feature: più discriminanti, oppure meno feature.`,
+    R`Modello: più semplice se c'è overfitting (pruning, $K$ più grande, $h$ più largo), più complesso se c'è underfitting.`,
+    R`Iperparametri scelti con cross-validation.`]},
+{id:'pfpm', s:'1d', t:'Meno falsi e mancati allarmi',
+ q:R`L'utente vuole meno falsi allarmi e meno mancati allarmi insieme. Si può?`,
+ a:[R`Spostando la **soglia** (o i costi) ti muovi lungo la stessa ROC: se $P_F$ scende, $P_M$ sale.`,
+    R`Per ridurli entrambi serve una **ROC migliore** (AUC più alta): feature più discriminanti, più dati, un modello più adatto.`]},
+
+/* ===== Chapter 2 ===== */
+{id:'pdfgoal', s:'2a', t:'Stima della pdf',
+ q:R`Qual è l'obiettivo e quali sono le due famiglie di approcci?`,
+ a:[R`Ottenere $\hat p(\mathbf{x})$ vicina alla vera $p(\mathbf{x})$ a partire da $N$ campioni iid.`,
+    R`**Parametrica**: la forma è nota, stimo solo $\theta$ (ML, Bayes; EM con dati incompleti).`,
+    R`**Non parametrica**: la forma è ignota, stimo direttamente la densità (K-NN, Parzen).`]},
+{id:'segn3', s:'2a', t:'Tre categorie di segnali',
+ q:R`Quali sono le tre categorie di segnali stocastici e su quali lavora il corso?`,
+ a:[R`**Noisy deterministic**: sorgente nota, il rumore entra in trasmissione (PAM).`,
+    R`**Noisy parametric**: sorgente parzialmente nota, si stimano i parametri (velocità di un target sonar).`,
+    R`**Noisy random**: sorgente ignota (oggetti sepolti con il GPR).`,
+    R`Il corso lavora sulla seconda e sulla terza.`]},
+{id:'lik', s:'2b', t:'Likelihood',
+ q:R`Cos'è la likelihood e perché si usa il logaritmo?`,
+ f:[R`p(X\mid\theta)=\prod_{k=1}^N p(\mathbf{x}_k\mid\theta)`],
+ a:[R`È la probabilità dei campioni osservati vista come funzione di $\theta$. Il prodotto viene dall'ipotesi iid.`,
+    R`Il log trasforma il prodotto in somma e non sposta il massimo, perché è monotono.`]},
+{id:'biasvar', s:'2b', t:'Bias e varianza',
+ q:R`Come si giudica uno stimatore?`,
+ a:[R`Errore di stima: $\varepsilon=\hat\theta-\theta$.`,
+    R`**Unbiased** se $E\{\hat\theta\}=\theta$.`,
+    R`**Varianza** dell'errore piccola: stime poco disperse al variare del training set.`]},
+{id:'cr', s:'2b', t:'Cramér-Rao ed efficienza',
+ q:R`Qual è il limite inferiore della varianza? Quando uno stimatore è efficiente?`,
+ f:[R`\operatorname{var}\{\varepsilon_i\}\ge[I^{-1}(\theta)]_{ii}`],
+ a:[R`Vale per gli stimatori unbiased.`,
+    R`Fisher information: $[I(\theta)]_{ij}=E\{\partial_i\ln p(X\mid\theta)\,\partial_j\ln p(X\mid\theta)\}$.`,
+    R`**Efficiente**: unbiased e raggiunge il bound.`]},
+{id:'asint', s:'2b', t:'Proprietà asintotiche',
+ q:R`Definisci asymptotically unbiased, asymptotically efficient e consistent.`,
+ a:[R`Asint. unbiased: $\lim_{N\to\infty}E\{\hat\theta\}=\theta$.`,
+    R`Asint. efficiente: $\operatorname{var}\{\varepsilon_i\}/[I^{-1}(\theta)]_{ii}\to1$.`,
+    R`Consistente: $\lim_{N\to\infty}P\{\lVert\varepsilon\rVert<\delta\}=1$ per ogni $\delta>0$.`,
+    R`Per la consistenza: asint. unbiased e varianza che tende a zero.`]},
+{id:'mle', s:'2c', t:'Stimatore ML',
+ q:R`Definizione e proprietà dello stimatore ML.`,
+ f:[R`\hat\theta=\arg\max_\theta\,\ln p(X\mid\theta)`],
+ a:[R`$\theta$ è **fisso ma sconosciuto**: scelgo il valore che rende più probabili i campioni osservati.`,
+    R`Se esiste uno stimatore efficiente, è quello ML.`,
+    R`In ogni caso è asint. unbiased, asint. efficiente e consistente.`]},
+{id:'mlgauss', s:'2c', t:'ML per la Gaussiana',
+ q:R`Quali sono le stime ML di media e covarianza? Sono unbiased?`,
+ f:[R`\hat{\mathbf m}=\frac1N\sum_{k=1}^N\mathbf x_k`, R`\hat\Sigma=\frac1N\sum_{k=1}^N(\mathbf x_k-\hat{\mathbf m})(\mathbf x_k-\hat{\mathbf m})^t`],
+ a:[R`La media campionaria è unbiased.`,
+    R`$E\{\hat\Sigma\}=\frac{N-1}{N}\Sigma$: biased, ma asintoticamente unbiased.`,
+    R`Dividendo per $N-1$ diventa unbiased.`]},
+{id:'modelli', s:'2d', t:'Modelli comuni',
+ q:R`Quali modelli di pdf si usano oltre alla Gaussiana?`,
+ a:[R`**Generalized Gaussian**: $\beta=1$ Laplaciana, $\beta=2$ Gaussiana, $\beta\to\infty$ uniforme.`,
+    R`**Gamma** (solo $x>0$, asimmetrica), **Rayleigh** (ampiezze, radar), **Chi-square**, **Log-Normal** (il log di $x$ è Gaussiano).`]},
+{id:'gauss', s:'2d', t:'Gaussiana multivariata',
+ q:R`Scrivi la pdf. Che proprietà ha $\Sigma$ e che forma hanno gli isolivelli?`,
+ f:[R`p(\mathbf x)=\frac{1}{(2\pi)^{n/2}\lvert\Sigma\rvert^{1/2}}\exp\left[-\tfrac12(\mathbf x-\mathbf m)^t\Sigma^{-1}(\mathbf x-\mathbf m)\right]`],
+ a:[R`Parametri: media $\mathbf m$ ($n$ valori) e covarianza $\Sigma$ simmetrica ($\frac{n(n+1)}2$ valori).`,
+    R`Isolivelli: **ellissoidi** a distanza di Mahalanobis costante, con assi lungo gli autovettori di $\Sigma$.`,
+    R`$\Sigma$ diagonale: feature scorrelate, ellissi allineate agli assi.`]},
+{id:'bayes', s:'2e', t:'Stima Bayesiana',
+ q:R`In cosa differisce dall'ML? Qual è la formula chiave?`,
+ f:[R`p(\mathbf x\mid X)=\int p(\mathbf x\mid\theta)\,p(\theta\mid X)\,d\theta`],
+ a:[R`$\theta$ è una **variabile aleatoria** con prior $p(\theta)$ nota.`,
+    R`I campioni trasformano la prior nella posterior: $p(\theta\mid X)\propto p(X\mid\theta)\,p(\theta)$.`,
+    R`Il risultato è una densità predittiva: media su tutti i $\theta$, pesati dalla posterior.`]},
+{id:'bayesg', s:'2e', t:'Caso Gaussiano 1-D',
+ q:R`Media incognita con prior $\mathcal N(\mu_0,\sigma_0^2)$: come evolve la posterior con $N$?`,
+ f:[R`\mu_N=\frac{N\sigma_0^2}{N\sigma_0^2+\sigma^2}\bar X+\frac{\sigma^2}{N\sigma_0^2+\sigma^2}\mu_0`, R`\sigma_N^2=\frac{\sigma_0^2\sigma^2}{N\sigma_0^2+\sigma^2}`],
+ a:[R`$\mu_N$ è una media pesata tra media campionaria e prior: con $N$ grande vince il dato.`,
+    R`$\sigma_N^2\to0$: la posterior si stringe attorno al valore vero (**Bayesian learning**).`,
+    R`Predittiva: $p(x\mid X)\sim\mathcal N(\mu_N,\sigma^2+\sigma_N^2)$.`]},
+{id:'mlbayes', s:'2e', t:'ML vs Bayes',
+ q:R`Quando coincidono? Perché in pratica si preferisce ML?`,
+ a:[R`ML restituisce un **punto**, Bayes una **distribuzione**.`,
+    R`Coincidono con infiniti campioni oppure con prior uniforme.`,
+    R`ML costa meno (niente integrali) ed è più interpretabile.`]},
+{id:'knv', s:'2f', t:'Formula fondamentale K/(NV)',
+ q:R`Da dove viene $K/(NV)$ e qual è il compromesso sulla regione?`,
+ f:[R`\hat p(\mathbf x^*)=\frac{K}{NV}`],
+ a:[R`$K$ campioni su $N$ cadono in una regione $R$ di volume $V$ attorno a $\mathbf x^*$: $P\approx K/N$ e $P\approx p(\mathbf x^*)\,V$.`,
+    R`$R$ grande: stima troppo liscia. $R$ piccola: pochi campioni, stima rumorosa.`,
+    R`Fisso $K$ → K-NN. Fisso $V$ → Parzen.`]},
+{id:'knn', s:'2f', t:'Stima K-NN',
+ q:R`Come funziona e quando è consistente?`,
+ a:[R`Fisso $K$ e allargo la regione finché contiene $K$ campioni: $\hat p(\mathbf x^*)=\frac{K}{N\,V_K(\mathbf x^*)}$.`,
+    R`Il volume si adatta: piccolo dove i dati sono densi, grande dove sono radi.`,
+    R`Consistente se $K_N\to\infty$ e $K_N/N\to0$, per esempio $K_N=\sqrt N$.`]},
+{id:'parzen', s:'2g', t:'Finestre di Parzen',
+ q:R`Scrivi la stima di Parzen. Che condizioni deve rispettare il kernel?`,
+ f:[R`\hat p(\mathbf x)=\frac1N\sum_{k=1}^N\frac1{h^n}\,\gamma\left(\frac{\mathbf x-\mathbf x_k}{h}\right)`],
+ a:[R`Volume fisso $V=h^n$. Dall'ipercubo (conta dei campioni) si passa a un kernel liscio centrato su ogni campione.`,
+    R`Kernel: $\gamma(\mathbf x)\ge0$ e $\int\gamma(\mathbf x)\,d\mathbf x=1$, così $\hat p$ è una densità.`,
+    R`In più: massimo nell'origine, continuo, tende a zero all'infinito.`]},
+{id:'parzenh', s:'2g', t:'Effetto di h',
+ q:R`Cosa succede variando $h$? Bias, varianza, consistenza.`,
+ a:[R`$h$ grande: stima liscia, **bias** alto. $h$ piccolo: picchi sui campioni, **varianza** alta.`,
+    R`Bias: $E\{\hat p\}$ è la convoluzione di $p$ con il kernel.`,
+    R`Varianza $\le\dfrac{\sup\gamma\cdot E\{\hat p(\mathbf x)\}}{N\,h_N^n}$.`,
+    R`Consistente se $h_N\to0$ e $N h_N^n\to\infty$, per esempio $h_N=N^{-1/(2n)}$.`]},
+{id:'specht', s:'2g', t:'Kernel Gaussiano (Specht)',
+ q:R`Com'è il metodo di Specht e come si sceglie $\sigma$?`,
+ f:[R`\hat p(\mathbf x)=\frac1N\sum_{k=1}^N\frac1{(2\pi\sigma^2)^{n/2}}\exp\left(-\frac{\lVert\mathbf x-\mathbf x_k\rVert^2}{2\sigma^2}\right)`],
+ a:[R`Kernel Gaussiano a simmetria sferica; $\sigma$ è il parametro di smoothing.`,
+    R`Stesso $\sigma$ su tutte le feature: prima bisogna **normalizzarle**.`,
+    R`Versione adattiva: $\sigma_k=\frac1L\sum_{l=1}^L\lVert\mathbf x_k-\mathbf y_l\rVert$, distanza media dagli $L$ vicini.`,
+    R`Si implementa con le **Probabilistic Neural Networks**.`]},
+{id:'incompl', s:'2h', t:'Mixture e dati incompleti',
+ q:R`Perché una mixture di Gaussiane è un problema a dati incompleti?`,
+ a:[R`$p(\mathbf x\mid\theta)=\sum_iP_i\,p(\mathbf x\mid\mathbf m_i,\Sigma_i)$: non si sa da quale componente viene ogni campione.`,
+    R`L'etichetta di componente è la variabile **nascosta** $Y$. Con $Y$ nota basterebbe l'ML per ogni componente.`,
+    R`La log-likelihood contiene il log di una somma: niente soluzione in forma chiusa.`]},
+{id:'em', s:'2h', t:'Algoritmo EM',
+ q:R`Descrivi E-step e M-step. Converge sempre al massimo globale?`,
+ f:[R`Q(\theta,\theta^{(k)})=E\{\log p(X,Y\mid\theta)\mid X,\theta^{(k)}\}`, R`\theta^{(k+1)}=\arg\max_\theta\,Q(\theta,\theta^{(k)})`],
+ a:[R`**E-step**: valore atteso della log-likelihood completa, dati $X$ e la stima corrente.`,
+    R`**M-step**: massimizzo $Q$ rispetto a $\theta$.`,
+    R`La log-likelihood non decresce mai: $l(\theta^{(i+1)})\ge l(\theta^{(i)})$.`,
+    R`Può fermarsi in massimi locali o punti di sella: dipende dall'inizializzazione.`]},
+{id:'emgmm', s:'2h', t:'EM per mixture di Gaussiane',
+ q:R`Scrivi le equazioni di aggiornamento.`,
+ f:[R`\gamma_{ij}=\frac{P_i\,p(\mathbf x_j\mid\mathbf m_i,\Sigma_i)}{p(\mathbf x_j\mid\theta)}`],
+ a:[R`E-step: responsabilità $\gamma_{ij}$ della componente $i$ per il campione $j$.`,
+    R`M-step: $P_i=\frac1N\sum_j\gamma_{ij}$ e $\mathbf m_i=\dfrac{\sum_j\gamma_{ij}\mathbf x_j}{\sum_j\gamma_{ij}}$.`,
+    R`$\Sigma_i=\dfrac{\sum_j\gamma_{ij}(\mathbf x_j-\mathbf m_i)(\mathbf x_j-\mathbf m_i)^t}{\sum_j\gamma_{ij}}$.`,
+    R`Sono le stime ML Gaussiane **pesate** dalle responsabilità.`]},
+
+/* ===== Chapter 3 ===== */
+{id:'hughes', s:'3a', t:'Hughes effect',
+ q:R`Cos'è, perché succede e cosa cambia con $N$?`,
+ a:[R`A parità di campioni di training, oltre un certo numero di feature l'accuratezza sul test **scende**.`,
+    R`I parametri da stimare crescono (Gaussiana: $n+\frac{n(n+1)}2$) mentre i campioni restano gli stessi: stime inaffidabili.`,
+    R`Con $N$ più grande il massimo si sposta a destra e più in alto. Con $N=\infty$ la curva è sempre crescente.`]},
+{id:'vuoto', s:'3a', t:'Spazi ad alta dimensione vuoti',
+ q:R`Spiega con l'ipersfera inscritta nell'ipercubo.`,
+ f:[R`f_n=\frac{V_s(r)}{V_c(r)}=\frac{1}{n\,2^{n-1}}\,\frac{\pi^{n/2}}{\Gamma(n/2)}\ \to\ 0`],
+ a:[R`La frazione di volume del cubo occupata dalla sfera tende a zero: il volume finisce negli angoli.`,
+    R`Dati Gaussiani si concentrano nelle code, dati uniformi negli angoli: stimare la densità diventa difficile.`,
+    R`I dati stanno di solito in una struttura a dimensione più bassa: per questo la riduzione funziona.`]},
+{id:'reduction', s:'3a', t:'Selection vs extraction',
+ q:R`Qual è l'obiettivo della feature reduction e quali sono le due strade?`,
+ a:[R`Passare da $n$ a $m<n$ feature mantenendo la capacità di discriminare le classi.`,
+    R`**Selection**: scelgo un sottoinsieme delle feature originali.`,
+    R`**Extraction**: creo nuove feature combinando le originali, $\mathbf y=\Phi^t\mathbf x$.`]},
+{id:'fsprob', s:'3b', t:'Problema della selection',
+ q:R`Formula il problema. Quali sono i due ingredienti?`,
+ f:[R`F^*=\arg\max_{F'\subset F,\ \operatorname{card}(F')=m}J(F')`],
+ a:[R`Una **misura di separabilità** $J$: divergenza, Bhattacharyya, Jeffries-Matusita.`,
+    R`Una **strategia di ricerca** tra i sottoinsiemi: esaustiva, SFS, SBS.`]},
+{id:'div', s:'3b', t:'Divergenza',
+ q:R`Definisci la divergenza. Proprietà e difetto?`,
+ f:[R`D_{ij}=E_i\{\ln L_{ij}\}+E_j\{\ln L_{ji}\}=\int(p_i-p_j)\ln\frac{p_i}{p_j}\,d\mathbf x`],
+ a:[R`Parte dal likelihood ratio $L_{ij}(\mathbf x)=p(\mathbf x\mid\omega_i)/p(\mathbf x\mid\omega_j)$.`,
+    R`Nulla solo per classi uguali, simmetrica, monotona nel numero di feature, additiva con feature indipendenti.`,
+    R`Caso Gaussiano: forma chiusa, con un termine sulle covarianze e uno sulle medie.`,
+    R`Difetto: **non satura**, cresce anche quando l'errore è già quasi zero.`]},
+{id:'multi', s:'3b', t:'Estensione multiclasse',
+ q:R`Come si passa da una misura a coppie a $C$ classi?`,
+ a:[R`Media pesata dalle priori: $D_{ave}=\sum_i\sum_{j>i}P(\omega_i)P(\omega_j)D_{ij}$.`,
+    R`Oppure il caso peggiore: $D_{\min}=\min_{i<j}D_{ij}$.`,
+    R`Con una misura che non satura, una coppia molto separata domina la media.`]},
+{id:'chernoff', s:'3b', t:'Errore di Bayes e Chernoff',
+ q:R`Come si lega la separabilità all'errore di classificazione?`,
+ f:[R`P_e=\int\min\left[P_i\,p(\mathbf x\mid\omega_i),\,P_j\,p(\mathbf x\mid\omega_j)\right]d\mathbf x`, R`P_e\le P_i^s\,P_j^{1-s}\,e^{-\mu_{ij}(s)}`],
+ a:[R`L'errore di Bayes è l'area di sovrapposizione delle pdf pesate: è l'errore minimo, ma l'integrale è difficile.`,
+    R`Da $\min[a,b]\le a^s b^{1-s}$ con $0\le s\le1$ si ottiene un limite superiore.`,
+    R`$\mu_{ij}(s)$ è la distanza di Chernoff. Con $s=\frac12$ diventa Bhattacharyya.`]},
+{id:'bhatt', s:'3b', t:'Bhattacharyya',
+ q:R`Definizione, forma Gaussiana e legame con l'errore.`,
+ f:[R`B_{ij}=\frac18(\mathbf m_i-\mathbf m_j)^t\left[\frac{\Sigma_i+\Sigma_j}2\right]^{-1}(\mathbf m_i-\mathbf m_j)+\frac12\ln\frac{\left\lvert\frac{\Sigma_i+\Sigma_j}2\right\rvert}{\lvert\Sigma_i\rvert^{1/2}\lvert\Sigma_j\rvert^{1/2}}`],
+ a:[R`In generale $B_{ij}=-\ln\int\sqrt{p_i\,p_j}\,d\mathbf x$.`,
+    R`Bound sull'errore: $P_e\le\sqrt{P_iP_j}\,e^{-B_{ij}}$.`,
+    R`Primo termine: distanza tra le medie. Secondo: differenza tra le covarianze.`,
+    R`Stesse proprietà della divergenza, compreso il difetto: non satura.`]},
+{id:'jm', s:'3b', t:'Jeffries-Matusita',
+ q:R`Perché si introduce e come satura?`,
+ f:[R`JM_{ij}=\left\{\int\left[\sqrt{p_i}-\sqrt{p_j}\right]^2d\mathbf x\right\}^{1/2}=\sqrt{2\left(1-e^{-B_{ij}}\right)}`],
+ a:[R`$JM_{ij}\in[0,\sqrt2]$: quando le classi sono già ben separate smette di crescere, come l'errore.`,
+    R`Nelle medie multiclasse nessuna coppia domina.`]},
+{id:'esaust', s:'3c', t:'Ricerca esaustiva',
+ q:R`Perché è impraticabile?`,
+ f:[R`\binom nm=\frac{n!}{m!\,(n-m)!}`],
+ a:[R`È l'unica che garantisce l'ottimo, ma i sottoinsiemi esplodono: $\binom{200}{30}\approx4\cdot10^{35}$.`,
+    R`Le migliori $m$ feature prese una per una non formano per forza il miglior sottoinsieme di $m$.`]},
+{id:'sfs', s:'3c', t:'SFS e SBS',
+ q:R`Descrivi le due strategie, il loro limite e quando usarle.`,
+ a:[R`**SFS** (bottom-up): parto da zero e aggiungo ogni volta la feature che massimizza $J$.`,
+    R`**SBS** (top-down): parto da tutte e tolgo ogni volta quella che fa perdere meno.`,
+    R`Subottime per il **nesting effect**: una scelta fatta non si rivede più.`,
+    R`SFS se $m\ll n$, SBS se $m$ è vicino a $n$.`]},
+{id:'extr', s:'3d', t:'Extraction lineare',
+ q:R`Perché combinare le feature può perdere meno informazione che sceglierle?`,
+ f:[R`\mathbf y=\Phi^t\mathbf x\in\mathbb R^m,\qquad \Phi\ \text{di dimensione}\ n\times m`],
+ a:[R`Da cartesiane a polari: una sola nuova feature, il raggio, separa classi che nessuna feature originale separa.`,
+    R`Scelte di progetto: lineare o no, con o senza etichette, quale obiettivo.`,
+    R`Minimo errore di ricostruzione → PCA. Massima separabilità → LDA. Indipendenza → ICA.`]},
+{id:'pca', s:'3d', t:'PCA',
+ q:R`Criterio, soluzione e significato degli autovalori.`,
+ f:[R`S=\sum_{i=1}^N(\mathbf x_i-\mathbf m)(\mathbf x_i-\mathbf m)^t`, R`J_m=\sum_{k>m}\lambda_k`],
+ a:[R`Cerca la base che minimizza l'**errore di ricostruzione** dei dati centrati.`,
+    R`Soluzione: gli $m$ autovettori di $S$ con autovalori più grandi, cioè le direzioni di massima varianza.`,
+    R`L'errore è la somma degli autovalori scartati.`,
+    R`Algoritmo: baricentro → centratura → covarianza → autovalori e autovettori → proiezione.`]},
+{id:'lda', s:'3d', t:'LDA e criterio di Fisher',
+ q:R`Cosa massimizza l'LDA e qual è la direzione ottima a due classi?`,
+ f:[R`J(\mathbf w)=\frac{(\tilde m_1-\tilde m_2)^2}{\tilde s_1^2+\tilde s_2^2}=\frac{\mathbf w^tS_B\mathbf w}{\mathbf w^tS_W\mathbf w}`],
+ a:[R`Medie proiettate lontane e classi proiettate compatte.`,
+    R`$S_W=S_1+S_2$ (within), $S_B=(\mathbf m_1-\mathbf m_2)(\mathbf m_1-\mathbf m_2)^t$ (between).`,
+    R`Soluzione: $\mathbf w=S_W^{-1}(\mathbf m_1-\mathbf m_2)$.`]},
+{id:'ldac', s:'3d', t:'LDA multiclasse',
+ q:R`Come si estende a $C$ classi? Quante direzioni al massimo?`,
+ f:[R`J(W)=\frac{\lvert W^tS_BW\rvert}{\lvert W^tS_WW\rvert}`],
+ a:[R`$S_W=\sum_iS_i$ e $S_B=\sum_i\#(X_i)\,(\mathbf m_i-\mathbf m)(\mathbf m_i-\mathbf m)^t$.`,
+    R`Colonne di $W$: autovettori di $S_W^{-1}S_B$.`,
+    R`Al più $C-1$ direzioni: è il rango di $S_B$.`,
+    R`Serve $S_W$ invertibile: con pochi campioni e tante feature è singolare.`]},
+{id:'pcalda', s:'3d', t:'PCA vs LDA',
+ q:R`Differenze, e un caso in cui la PCA fallisce.`,
+ a:[R`**PCA**: non supervisionata, conserva la varianza, diagonalizza $S$.`,
+    R`**LDA**: supervisionata, conserva la separabilità, diagonalizza $S_W^{-1}S_B$, al più $C-1$ feature.`,
+    R`Classi allungate nella stessa direzione e separate lungo quella a bassa varianza: la PCA tiene la direzione sbagliata.`,
+    R`Se $N<n$: prima PCA, poi LDA nello spazio ridotto.`]},
+
+/* ===== Chapter 4 ===== */
+{id:'tasso', s:'4a', t:'Progetto e tassonomia',
+ q:R`Da cosa dipende il progetto di un classificatore supervisionato? Come si dividono gli approcci?`,
+ a:[R`Dipende da: feature, campioni di training, tipo di modello, funzione di costo.`,
+    R`**Parametrici**: Bayesiano con un modello (Gaussiana + ML), MDM, Box.`,
+    R`**Non parametrici**: Bayesiano con Parzen o K-NN, Decision Trees, reti neurali, SVM.`]},
+{id:'mdm', s:'4a', t:'MDM',
+ q:R`Regola, ipotesi e forma delle frontiere.`,
+ f:[R`\mathbf x\in\omega_j\iff\lVert\mathbf x-\mathbf m_j\rVert\le\lVert\mathbf x-\mathbf m_i\rVert\quad\forall i`],
+ a:[R`Ogni classe è riassunta dal solo baricentro: assegno al più vicino.`,
+    R`Equivale a $g_i=\mathbf m_i^t\mathbf x-\frac12\mathbf m_i^t\mathbf m_i$: frontiere **lineari**.`,
+    R`Ignora la dispersione delle classi.`]},
+{id:'box', s:'4a', t:'Box classifier',
+ q:R`Cosa aggiunge all'MDM e che limiti ha?`,
+ f:[R`\Re_i=\{\mathbf x:\ \lvert x_k-m_{ik}\rvert\le\alpha\,\sigma_{ik}\quad\forall k\}`],
+ a:[R`Usa anche la deviazione standard: un iper-rettangolo per classe, con lati proporzionali a $\sigma_{ik}$.`,
+    R`Limiti: scatole che si sovrappongono, campioni fuori da tutte le scatole, correlazione tra feature ignorata.`]},
+{id:'map', s:'4b', t:'Criterio MAP',
+ q:R`Enuncia il MAP. Perché è ottimo?`,
+ f:[R`\mathbf x\in\omega_j\iff P(\omega_j)\,p(\mathbf x\mid\omega_j)\ge P(\omega_i)\,p(\mathbf x\mid\omega_i)\quad\forall i`],
+ a:[R`Scelgo la classe con posterior $P(\omega_i\mid\mathbf x)$ massima.`,
+    R`Minimizza la **probabilità d'errore**: in ogni $\mathbf x$ la probabilità di sbagliare è $1-P(\omega_j\mid\mathbf x)$.`,
+    R`$P_e=1-\sum_i\int_{\Re_i}P(\omega_i)\,p(\mathbf x\mid\omega_i)\,d\mathbf x$.`]},
+{id:'mlc', s:'4b', t:'Criterio ML',
+ q:R`Che relazione ha con il MAP?`,
+ f:[R`\mathbf x\in\omega_j\iff p(\mathbf x\mid\omega_j)\ge p(\mathbf x\mid\omega_i)\quad\forall i`],
+ a:[R`È il MAP con **priori uguali**.`,
+    R`Con priori sbilanciate le due frontiere si allontanano: il MAP allarga la regione della classe più probabile.`]},
+{id:'criteri', s:'4b', t:'Mappa dei criteri',
+ q:R`Come si organizzano i criteri di decisione Bayesiani?`,
+ a:[R`Parametrizzazione **completa** (priori, likelihood, costi): rischio minimo, con MAP e ML come casi particolari.`,
+    R`Parametrizzazione **incompleta**: Minimax (caso peggiore sulle priori) e Neyman-Pearson (massima $P_D$ con $P_F$ vincolata).`]},
+{id:'costi', s:'4c', t:'Matrice dei costi',
+ q:R`Perché servono i costi? Com'è fatta $\Lambda$?`,
+ a:[R`Gli errori non pesano uguale: non segnalare un incendio costa più di un falso allarme.`,
+    R`$\lambda_{ij}=\lambda(\alpha_i\mid\omega_j)\ge0$: costo dell'azione $\alpha_i$ quando la classe vera è $\omega_j$.`,
+    R`Riga = azione, colonna = classe vera.`]},
+{id:'rischio', s:'4c', t:'Rischio e regola di Bayes',
+ q:R`Rischio condizionato, regola di Bayes, rischio di Bayes.`,
+ f:[R`R(\alpha_i\mid\mathbf x)=\sum_{j=1}^C\lambda(\alpha_i\mid\omega_j)\,P(\omega_j\mid\mathbf x)`, R`\alpha^*=\arg\min_i R(\alpha_i\mid\mathbf x)`],
+ a:[R`In ogni $\mathbf x$ scelgo l'azione a rischio condizionato minimo.`,
+    R`Rischio di Bayes $R^*=\int R(\alpha^*\mid\mathbf x)\,p(\mathbf x)\,d\mathbf x$: il minimo ottenibile.`,
+    R`Con costo 0-1: $R(\alpha_i\mid\mathbf x)=1-P(\omega_i\mid\mathbf x)$, cioè il MAP.`]},
+{id:'lrt', s:'4c', t:'Likelihood ratio test',
+ q:R`Scrivi la regola a due classi. Quando si riduce a MAP e a ML?`,
+ f:[R`\frac{p(\mathbf x\mid\omega_1)}{p(\mathbf x\mid\omega_2)}\ \ge\ \frac{P(\omega_2)}{P(\omega_1)}\cdot\frac{\lambda_{12}-\lambda_{22}}{\lambda_{21}-\lambda_{11}}`],
+ a:[R`Decido $\alpha_1$ se il rapporto di verosimiglianza supera una **soglia** fatta di priori e costi.`,
+    R`Costi simmetrici con diagonale nulla: soglia $P(\omega_2)/P(\omega_1)$, ed è il MAP.`,
+    R`In più priori uguali: soglia 1, ed è l'ML.`]},
+{id:'discr', s:'4d', t:'Funzioni discriminanti',
+ q:R`Cosa sono e che libertà ho nello sceglierle?`,
+ a:[R`$\mathbf x\in\omega_i$ se $g_i(\mathbf x)>g_j(\mathbf x)$ per ogni $j\ne i$.`,
+    R`Rischio minimo: $g_i=-R(\alpha_i\mid\mathbf x)$. Minimo errore: $g_i=P(\omega_i\mid\mathbf x)$.`,
+    R`Posso applicare una qualsiasi funzione monotona crescente (il log): la decisione non cambia.`]},
+{id:'gdisc', s:'4d', t:'Discriminante Gaussiano',
+ q:R`Scrivi $g_i$ per classi Gaussiane e commenta i termini.`,
+ f:[R`g_i(\mathbf x)=-\tfrac12(\mathbf x-\mathbf m_i)^t\Sigma_i^{-1}(\mathbf x-\mathbf m_i)-\tfrac n2\ln2\pi-\tfrac12\ln\lvert\Sigma_i\rvert+\ln P(\omega_i)`],
+ a:[R`È $\ln\left[p(\mathbf x\mid\omega_i)\,P(\omega_i)\right]$.`,
+    R`Nell'ordine: distanza di Mahalanobis dalla media, costante, volume della classe, priori.`,
+    R`Nei tre casi si eliminano i termini uguali per tutte le classi.`]},
+{id:'caso1', s:'4d', t:'Caso 1: Σ = σ²I',
+ q:R`Com'è la frontiera? Che effetto hanno le priori?`,
+ f:[R`g_i=\mathbf w_i^t\mathbf x+w_{i0}`, R`\mathbf w_i=\frac{\mathbf m_i}{\sigma^2},\qquad w_{i0}=-\frac{\mathbf m_i^t\mathbf m_i}{2\sigma^2}+\ln P(\omega_i)`],
+ a:[R`Discriminante **lineare**. Frontiera: iperpiano **ortogonale** a $\mathbf m_i-\mathbf m_j$.`,
+    R`Priori uguali: passa per il punto medio tra le medie.`,
+    R`Priori diverse: si sposta verso la media della classe meno probabile.`]},
+{id:'caso2', s:'4d', t:'Caso 2: Σ comune',
+ q:R`Cosa cambia rispetto al caso 1?`,
+ f:[R`\mathbf w_i=\Sigma^{-1}\mathbf m_i,\qquad w_{i0}=-\tfrac12\mathbf m_i^t\Sigma^{-1}\mathbf m_i+\ln P(\omega_i)`],
+ a:[R`Ancora **lineare**, ma la normale all'iperpiano è $\mathbf w=\Sigma^{-1}(\mathbf m_i-\mathbf m_j)$: in genere non è ortogonale alla congiungente delle medie.`,
+    R`La distanza euclidea diventa distanza di **Mahalanobis**.`]},
+{id:'caso3', s:'4d', t:'Caso 3: Σ arbitrarie',
+ q:R`Che forma hanno le frontiere?`,
+ f:[R`g_i=\mathbf x^t\mathbf W_i\mathbf x+\mathbf w_i^t\mathbf x+w_{i0},\qquad \mathbf W_i=-\tfrac12\Sigma_i^{-1}`],
+ a:[R`Discriminante **quadratico**: le frontiere sono iperquadriche.`,
+    R`Le regioni di decisione possono essere **sconnesse**.`,
+    R`Una $\Sigma_i$ per classe: molti più parametri da stimare.`]},
+{id:'tree', s:'4e', t:'Decision Trees',
+ q:R`Quando si usano e che proprietà hanno?`,
+ a:[R`Per dati **nominali**, dove non c'è una metrica: si classifica con una sequenza di domande.`,
+    R`Radice, nodi interni (test), rami (esiti), foglie (classe).`,
+    R`Interpretabili, veloci in classificazione, facili da arricchire con conoscenza a priori.`]},
+{id:'cart', s:'4e', t:'CART: questioni di progetto',
+ q:R`Quali decisioni richiede la costruzione di un albero?`,
+ a:[R`Quanti split per nodo: di solito **binari**.`,
+    R`Quale test in ogni nodo: principio di semplicità (rasoio di Occam).`,
+    R`Quando fermarsi, se e come potare.`,
+    R`Che etichetta dare alle foglie: la classe maggioritaria.`]},
+{id:'impur', s:'4e', t:'Misure di impurità',
+ q:R`Scrivi le misure di impurità di un nodo.`,
+ f:[R`i(N)=-\sum_jP(\omega_j)\log_2P(\omega_j)`],
+ a:[R`**Entropia** (sopra): zero se il nodo è puro, massima con classi equiprobabili.`,
+    R`**Gini**: $i(N)=1-\sum_jP^2(\omega_j)$. A due classi si usa la varianza $P(\omega_1)P(\omega_2)$.`,
+    R`**Misclassificazione**: $i(N)=1-\max_jP(\omega_j)$.`]},
+{id:'split', s:'4e', t:'Scelta dello split',
+ q:R`Come si sceglie lo split? È ottimo?`,
+ f:[R`\Delta i(N)=i(N)-P_L\,i(N_L)-(1-P_L)\,i(N_R)`],
+ a:[R`Si prende il test che massimizza la riduzione di impurità.`,
+    R`È una scelta **greedy**: ottimo locale, nessuna garanzia sull'albero intero.`,
+    R`**Twoing**: per alberi binari multiclasse, raggruppo le classi in due super-categorie e tratto lo split come un problema a due classi.`]},
+{id:'stop', s:'4e', t:'Stop e pruning',
+ q:R`Quando fermarsi? Meglio fermarsi prima o potare dopo?`,
+ a:[R`**Stopped splitting**: cross-validation, soglia su $\Delta i$, compromesso complessità-accuratezza, test d'ipotesi.`,
+    R`Rischio: fermarsi troppo presto e perdere split utili più in basso.`,
+    R`**Pruning**: cresco l'albero completo, poi fondo le foglie sorelle se l'impurità cresce poco.`]},
+{id:'instab', s:'4e', t:'Instabilità e altri alberi',
+ q:R`Qual è il punto debole degli alberi e quali varianti esistono?`,
+ a:[R`**Instabilità**: una piccola variazione del training set può cambiare l'albero del tutto.`,
+    R`Alberi multivariati: test $\mathbf w^t\mathbf x<w_0$ per frontiere oblique.`,
+    R`ID3 (attributi nominali, split a più vie) e C4.5 (feature reali, attributi mancanti, pruning).`,
+    R`**Random forest**: tanti alberi su campioni bootstrap, decisione a maggioranza.`]},
+{id:'generr', s:'4f', t:'Errore di generalizzazione',
+ q:R`Da cosa è composto? Rischio atteso contro rischio empirico.`,
+ f:[R`R(\alpha)=\int L(y,f(\mathbf x,\alpha))\,p(\mathbf x,y)\,d\mathbf x\,dy`, R`R_{emp}(\alpha)=\frac1N\sum_{i=1}^NL(y_i,f(\mathbf x_i,\alpha))`],
+ a:[R`Errore di **approssimazione** (modello troppo povero) + errore di **stima** (pochi dati per i suoi parametri).`,
+    R`Il rischio atteso richiede $p(\mathbf x,y)$, che è ignota: si minimizza il rischio empirico.`,
+    R`Modello più complesso: l'approssimazione scende, la stima sale.`]},
+{id:'cv', s:'4f', t:'Cross-validation',
+ q:R`Elenca le procedure di valutazione.`,
+ a:[R`**Hold-out**: una sola divisione. Semplice ma rumoroso.`,
+    R`**k-fold**: $k$ parti, ognuna fa da test una volta; media delle $k$ accuratezze.`,
+    R`**Monte-Carlo**: hold-out casuale ripetuto.`,
+    R`**Leave-one-out**: k-fold con $k=N$ (esaustiva).`,
+    R`**Nested**: ciclo interno per gli iperparametri, esterno per la stima dell'accuratezza.`]},
+{id:'conf', s:'4g', t:'Confusion matrix binaria',
+ q:R`Le quattro probabilità e le metriche derivate.`,
+ f:[R`\text{Precision}=\frac{TP}{TP+FP}\qquad\text{Recall}=\frac{TP}{TP+FN}`, R`F_1=\frac{2PR}{P+R}`],
+ a:[R`$P_D$ detection, $P_M$ mancato allarme, $P_F$ falso allarme, $P_C$ corretto rigetto.`,
+    R`$P_D+P_M=1$ e $P_C+P_F=1$.`,
+    R`Accuracy $=\frac{TP+TN}{TP+TN+FP+FN}$, specificity $=\frac{TN}{TN+FP}$.`]},
+{id:'roc', s:'4g', t:'Curva ROC e AUC',
+ q:R`Cos'è la ROC e da cosa dipende?`,
+ a:[R`TPR ($P_D$) contro FPR ($P_F$) al variare della soglia.`,
+    R`Dipende solo dalle due pdf $p(\mathbf x\mid H_0)$ e $p(\mathbf x\mid H_1)$.`,
+    R`Caso Gaussiano: $H_0\sim\mathcal N(0,\sigma^2)$, $H_1\sim\mathcal N(m,\sigma^2)$; la curva dipende da $h=m/\sigma$.`,
+    R`**AUC**: 0.5 è il caso, 1 è il classificatore perfetto.`]},
+{id:'multiacc', s:'4g', t:'Metriche multiclasse',
+ q:R`Overall accuracy e average accuracy: che differenza c'è?`,
+ f:[R`OA=\frac{\sum_iN_{ii}}{\sum_{ij}N_{ij}}\qquad AA=\frac1C\sum_i\frac{N_{ii}}{\sum_jN_{ij}}`],
+ a:[R`**OA**: frazione di campioni corretti, dominata dalle classi numerose.`,
+    R`**AA**: media delle accuratezze per classe, ogni classe pesa uguale.`,
+    R`OA alta e AA bassa: le classi piccole vengono sbagliate.`]},
+{id:'ttest', s:'4h', t:'T-test',
+ q:R`Come si confrontano due classificatori con il T-test?`,
+ f:[R`T=\frac{\bar\Delta}{\sqrt{\mathrm{Var}(\Delta)/k}},\qquad df=k-1`],
+ a:[R`Stessi $k$ fold per entrambi; $\Delta_i$ è la differenza di accuratezza sul fold $i$.`,
+    R`$H_0$: differenza media nulla. Rifiuto se $\lvert T\rvert>T_c$ (2.776 con $df=4$ al 5%).`,
+    R`Ipotesi: $\Delta_i$ Gaussiane. Costa $k$ addestramenti per classificatore.`]},
+{id:'mcnemar', s:'4h', t:'Test di McNemar',
+ q:R`Quando si usa e come funziona?`,
+ f:[R`Z^2=\frac{(N_{10}-N_{01})^2}{N_{10}+N_{01}}\sim\chi^2_1`],
+ a:[R`Un solo test set (hold-out): conto i campioni su cui i due classificatori **non concordano**.`,
+    R`$H_0$: disaccordi simmetrici, $N_{01}=N_{10}$. Rifiuto se $Z^2>3.84$ (95%).`,
+    R`Non parametrico, un solo addestramento.`]}
+];
+
+const LINKS = [
+/* Chapter 1 → resto */
+['pesci','fsprob',R`Scegliere le feature più discriminanti è il problema della feature selection.`],
+['pesci','lda',R`Il criterio di Fisher dà un numero alla feature migliore: medie lontane, classi compatte.`],
+['overfit','hughes',R`Troppe feature con pochi campioni: è lo stesso overfitting, visto dal lato delle feature.`],
+['overfit','generr',R`L'overfitting è errore di stima alto: modello troppo complesso per i dati disponibili.`],
+['overfit','stop',R`Il pruning semplifica l'albero per non imparare il rumore.`],
+['overfit','parzenh',R`$h$ troppo piccolo è overfitting nella stima della densità.`],
+['soglia','costi',R`Spostare la soglia perché gli errori costano diversamente è la teoria del rischio minimo.`],
+['sup','tasso',R`Tutto il Capitolo 4 è apprendimento supervisionato.`],
+['sup','lossreg',R`In regressione l'uscita è continua: cambia la loss.`],
+['unsup','emgmm',R`EM stima le componenti senza sapere da quale viene ogni campione.`],
+['unsup','pca',R`La PCA non usa le etichette.`],
+['blocchi','extr',R`È il blocco di feature extraction dello schema.`],
+['blocchi','tasso',R`È il blocco di classificazione dello schema.`],
+['fasi','reduction',R`È la fase di scelta delle feature.`],
+['fasi','cv',R`La fase di valutazione si fa con la cross-validation.`],
+['lossreg','generr',R`Il rischio empirico è la media di una loss sui campioni.`],
+['accbassa','cv',R`Primo passo: una stima affidabile dell'errore.`],
+['accbassa','generr',R`Confrontare training e test distingue errore di approssimazione ed errore di stima.`],
+['accbassa','hughes',R`Aggiungere feature può peggiorare: conta il rapporto tra campioni e feature.`],
+['pfpm','roc',R`Cambiare soglia vuol dire muoversi lungo la ROC.`],
+['pfpm','lrt',R`I costi entrano nella soglia del likelihood ratio.`],
+/* Chapter 2 → resto */
+['pdfgoal','map',R`Il MAP ha bisogno di $p(\mathbf x\mid\omega_i)$: si stimano con i metodi del Capitolo 2.`],
+['mlgauss','gdisc',R`Nel discriminante si inseriscono $\hat{\mathbf m}_i$ e $\hat\Sigma_i$ stimati con ML.`],
+['mlgauss','hughes',R`I parametri crescono come $n^2$: con $N$ fisso le stime peggiorano.`],
+['gauss','div',R`Con classi Gaussiane la divergenza ha forma chiusa.`],
+['gauss','bhatt',R`Con classi Gaussiane $B_{ij}$ si calcola da medie e covarianze.`],
+['gauss','gdisc',R`Il discriminante è il logaritmo della pdf Gaussiana moltiplicata per la priori.`],
+['gauss','pca',R`Gli assi degli ellissoidi sono gli autovettori della covarianza: le componenti principali.`],
+['mle','mlc',R`Stesso principio, massimizzare la likelihood: là rispetto a $\theta$, qui rispetto alla classe.`],
+['bayes','map',R`Stesso teorema di Bayes, prior × likelihood → posterior: là su $\theta$, qui sulle classi.`],
+['knn','map',R`Con $\hat p(\mathbf x\mid\omega_i)=K_i/(N_iV)$ nel MAP esce la regola K-NN: vince la classe più presente tra i $K$ vicini.`],
+['parzen','tasso',R`Parzen e K-NN danno la versione non parametrica del classificatore Bayesiano.`],
+['specht','map',R`Una stima di Parzen per classe più il MAP: è la Probabilistic Neural Network.`],
+['biasvar','generr',R`Bias ↔ errore di approssimazione, varianza ↔ errore di stima.`],
+['vuoto','knv',R`In alta dimensione servono regioni enormi per catturare $K$ campioni: la stima non parametrica soffre.`],
+['knv','parzenh',R`$h$ fissa la dimensione della regione: è lo stesso compromesso.`],
+['asint','parzenh',R`Stessa nozione di consistenza, applicata alla stima non parametrica.`],
+['cr','mle',R`Lo stimatore ML è asintoticamente efficiente: raggiunge il bound per $N\to\infty$.`],
+['mlbayes','mle',R`ML è il limite della stima Bayesiana con prior uniforme o con $N\to\infty$.`],
+['em','mle',R`EM cerca la stima ML quando ci sono variabili nascoste.`],
+['emgmm','mlgauss',R`L'M-step è la stima ML Gaussiana pesata dalle responsabilità.`],
+/* Chapter 3 → resto */
+['chernoff','map',R`L'errore di Bayes è la $P_e$ del classificatore MAP: il minimo possibile.`],
+['chernoff','bhatt',R`Bhattacharyya è Chernoff con $s=\frac12$.`],
+['bhatt','jm',R`JM è una trasformazione di $B$ che satura.`],
+['div','lrt',R`Stesso likelihood ratio: là mediato per misurare la separabilità, qui confrontato con una soglia.`],
+['bhatt','roc',R`Classi più separabili vuol dire ROC più vicina all'angolo in alto a sinistra.`],
+['hughes','ldac',R`Con $N<n$ la matrice $S_W$ è singolare.`],
+['hughes','generr',R`Più feature, più parametri, più errore di stima.`],
+['hughes','caso3',R`Il caso 3 stima una $\Sigma_i$ per classe: è il più esposto all'Hughes effect.`],
+['lda','caso2',R`Stessa direzione: $S_W^{-1}(\mathbf m_1-\mathbf m_2)$ e $\Sigma^{-1}(\mathbf m_i-\mathbf m_j)$.`],
+['sfs','split',R`Entrambe greedy: scelta migliore al passo corrente, nessuna garanzia globale.`],
+['esaust','sfs',R`SFS e SBS rinunciano all'ottimo per rendere la ricerca fattibile.`],
+['reduction','tasso',R`Le feature disponibili sono il primo ingrediente del progetto del classificatore.`],
+['pca','pcalda',R`Conserva la varianza, non la separabilità.`],
+['ldac','pcalda',R`Usa le etichette, ma dà al più $C-1$ feature.`],
+/* dentro il Chapter 4 */
+['mdm','caso1',R`Con priori uguali il caso 1 è esattamente l'MDM.`],
+['map','mlc',R`ML è il MAP con priori uguali.`],
+['rischio','map',R`Con costo 0-1 il rischio minimo diventa il MAP.`],
+['rischio','discr',R`$g_i=-R(\alpha_i\mid\mathbf x)$.`],
+['lrt','roc',R`Ogni valore della soglia è un punto della ROC.`],
+['criteri','roc',R`Neyman-Pearson sceglie il punto della ROC con $P_F$ fissata.`],
+['conf','costi',R`Falso allarme e mancato allarme sono gli errori a cui la matrice dei costi dà pesi diversi.`],
+['cv','stop',R`La cross-validation è uno dei criteri per fermare gli split.`],
+['cv','ttest',R`Il T-test usa le $k$ accuratezze del k-fold.`],
+['cv','mcnemar',R`McNemar usa un solo hold-out.`],
+['instab','generr',R`Instabilità vuol dire varianza alta: la random forest la riduce mediando tanti alberi.`],
+/* collegamenti interni che completano la mappa */
+['segnali','blocchi',R`È il primo blocco dello schema: l'acquisizione.`],
+['paradigmi','sup',R`Il paradigma più usato nel corso.`],
+['paradigmi','unsup',R`Il paradigma senza etichette.`],
+['app','sup',R`Ogni applicazione è un task: classificazione, regressione, ranking, captioning.`],
+['segn3','pdfgoal',R`Per la seconda e la terza categoria la pdf va stimata dai dati.`],
+['lik','mle',R`Lo stimatore ML massimizza la likelihood.`],
+['lik','bayes',R`È la likelihood a trasformare la prior in posterior.`],
+['modelli','pdfgoal',R`Stima parametrica: prima scelgo la forma della pdf, poi stimo $\theta$.`],
+['modelli','gauss',R`La Gaussiana è il modello più usato.`],
+['bayes','bayesg',R`Il caso in cui gli integrali si risolvono in forma chiusa.`],
+['bayesg','mlbayes',R`Con $N$ grande $\mu_N$ tende alla media campionaria, cioè alla stima ML.`],
+['incompl','em',R`EM è l'algoritmo per massimizzare la likelihood con dati incompleti.`],
+['incompl','emgmm',R`Le responsabilità $\gamma_{ij}$ sostituiscono le etichette mancanti.`],
+['div','multi',R`La divergenza è definita su una coppia di classi.`],
+['jm','multi',R`JM satura: nessuna coppia domina la media.`],
+['mdm','box',R`Il Box aggiunge la deviazione standard al solo baricentro.`],
+['tasso','tree',R`Approccio non parametrico: nessuna pdf da stimare.`],
+['tree','cart',R`CART è il framework per costruirli.`],
+['cart','split',R`La questione del test da fare in ogni nodo.`],
+['cart','stop',R`La questione di quando fermarsi e se potare.`],
+['impur','split',R`Lo split migliore è quello che riduce di più l'impurità.`],
+['conf','multiacc',R`La confusion matrix a $C$ classi generalizza quella binaria.`],
+['conf','roc',R`Ogni soglia dà una confusion matrix, cioè un punto della ROC.`]
+];
+
+
+/* Domande d'orale 2024/2025: n = numeri dei resoconti nel PDF in cui compare */
+const QS = [
+{id:'a1', ch:1, n:[17,34], k:['blocchi','fasi'], t:R`Schema a blocchi e fasi di progetto di un sistema ML: descrivi ogni blocco e ogni fase con esempi.`},
+{id:'a2', ch:1, n:[17], k:['sup','unsup'], t:R`Differenza tra classificazione supervisionata e non supervisionata.`},
+{id:'a3', ch:1, n:[17,30], k:['lossreg'], t:R`Loss function per la regressione: MSE, RMSE, errore assoluto, coefficiente di correlazione.`},
+{id:'a4', ch:1, n:[34], k:['pesci','lda'], t:R`Acquisizione e feature extraction: qual è la feature migliore in termini di discriminazione? (richiamo all'LDA)`},
+{id:'a5', ch:1, n:[17,34], k:['accbassa'], t:R`Cosa si può fare quando il modello ha accuratezza bassa?`},
+{id:'a6', ch:1, n:[34], k:['pfpm','roc'], t:R`L'utente finale vuole ridurre sia la probabilità di falso allarme sia quella di mancato allarme: cosa si può fare?`},
+
+{id:'b1', ch:2, n:[22], k:['lik'], t:R`Formula della likelihood: cosa descrive e perché si può scrivere come prodotto delle probabilità dei singoli campioni?`},
+{id:'b2', ch:2, n:[1,22], k:['biasvar','cr','asint'], t:R`Come si descrive la bontà di una stima? Definizione di bias.`},
+{id:'b3', ch:2, n:[22], k:['mle'], t:R`La stima Maximum Likelihood è un buon stimatore?`},
+{id:'b4', ch:2, n:[4,10,22], k:['mlbayes','bayes'], t:R`Differenze tra stima ML e stima Bayesiana. Formula della stima Bayesiana e spiegazione. Quale è meglio e perché?`},
+{id:'b5', ch:2, n:[24], k:['mlbayes'], t:R`In quale caso ML e stima Bayesiana danno lo stesso risultato?`},
+{id:'b6', ch:2, n:[4,10,39,42], k:['mlgauss','mle'], t:R`ML applicata alla Gaussiana: scrivi la likelihood, passa al logaritmo, deriva e arriva alla media campionaria. Che significato ha il risultato?`},
+{id:'b7', ch:2, n:[23], k:['mle'], t:R`Applica la stima Maximum Likelihood a un esercizio.`},
+{id:'b8', ch:2, n:[21], k:['gauss'], t:R`Formula della Gaussiana in uno spazio multidimensionale, con vettore medio e matrice di covarianza.`},
+{id:'b9', ch:2, n:[25,39], k:['pdfgoal','knv'], t:R`Stima non parametrica: cosa vuol dire, perché si usa. K-NN e Parzen tendono alla soluzione ottima?`},
+{id:'b10', ch:2, n:[1,18,20,39], k:['knn','knv'], t:R`Stima K-NN: come funziona e qual è la sua bontà. Esempio con un grafico: com'è la distribuzione stimata, cosa vogliono dire overfit e oversmooth?`},
+{id:'b11', ch:2, n:[18,20], k:['knn','map'], t:R`Come funziona il classificatore K-NN? Fai un esempio.`},
+{id:'b12', ch:2, n:[18], k:['knv','knn','parzen'], t:R`Differenze tra K-NN e finestre di Parzen.`},
+{id:'b13', ch:2, n:[16,25,39], k:['parzen'], t:R`Parzen: contesto e proprietà. Qual è la window function più comune (formula)? Disegna come funziona il conteggio / l'interpolazione con un paio di campioni.`},
+{id:'b14', ch:2, n:[16,25], k:['specht'], t:R`Kernel Gaussiano a simmetria sferica: formula e disegno.`},
+{id:'b15', ch:2, n:[16,25], k:['parzenh','asint'], t:R`Parzen: come incide la scelta della larghezza? È una buona stima? Bias, varianza e condizioni sulla larghezza per avere una stima consistente.`},
+{id:'b16', ch:2, n:[20], k:['em','incompl','emgmm'], t:R`Cos'è l'algoritmo EM e come funziona? Formula e i due step. Esempio con una mixture di Gaussiane.`},
+
+{id:'c1', ch:3, n:[35], k:['hughes','reduction'], t:R`Feature reduction, Hughes effect e grafico di Hughes.`},
+{id:'c2', ch:3, n:[35], k:['vuoto'], t:R`Spiegazione geometrica rapida della curse of dimensionality.`},
+{id:'c3', ch:3, n:[15,27], k:['reduction','fsprob'], t:R`Feature selection: cos'è e che differenza c'è con la feature extraction.`},
+{id:'c4', ch:3, n:[3,15], k:['div'], t:R`Misure di separabilità: la divergenza, il significato del likelihood ratio, le proprietà.`},
+{id:'c5', ch:3, n:[3], k:['bhatt','chernoff','map'], t:R`Distanza di Bhattacharyya: formula, confronto con la divergenza, a quale classificatore è collegata.`},
+{id:'c6', ch:3, n:[15,27], k:['jm','bhatt'], t:R`Jeffries-Matusita: formula, significato grafico, come si esprime tramite la distanza di Bhattacharyya (solo il risultato finale).`},
+{id:'c7', ch:3, n:[15,27], k:['multi'], t:R`Come si calcola la misura di separabilità con tre classi (media)? La matrice delle divergenze.`},
+{id:'c8', ch:3, n:[11,15,27], k:['sfs','fsprob'], t:R`SFS: come funziona e quali score function si usano per ordinare le feature.`},
+{id:'c9', ch:3, n:[11,27], k:['sfs'], t:R`SFS contro SBS: quale conviene e perché? Possono dare lo stesso risultato?`},
+{id:'c10', ch:3, n:[19], k:['pca','gauss'], t:R`Spiega la PCA. Matrice di covarianza: cos'è e come si costruisce. Equazione caratteristica, autovalori e autovettori.`},
+{id:'c11', ch:3, n:[19], k:['sfs','pca','reduction'], t:R`Differenze principali tra SFS e PCA.`},
+{id:'c12', ch:3, n:[28,36], k:['lda','pcalda'], t:R`LDA: cos'è? È supervisionata o no? E la PCA? Distanza between-class e within-class; caso ideale per due distribuzioni (classi compatte come impulsi, lontane tra loro).`},
+{id:'c13', ch:3, n:[28,36], k:['lda'], t:R`Criterio di Fisher scritto con le distanze e con le scatter matrices. Cosa rappresentano le scatter matrices? Come dipende la formula dalla direzione di proiezione? Le medie nella formula sono proiezioni delle medie o medie delle proiezioni: è la stessa cosa?`},
+{id:'c14', ch:3, n:[28,36], k:['lda'], t:R`Qual è il $\mathbf w$ che massimizza il generalized Rayleigh quotient? Scrivi la soluzione nel caso binario.`},
+{id:'c15', ch:3, n:[28,36], k:['ldac'], t:R`LDA con più classi: come cambia e cosa rappresentano i $C-1$ autovettori?`},
+{id:'c16', ch:3, n:[28,38], k:['pcalda'], t:R`Quando PCA e LDA danno lo stesso risultato? Disegna un esempio 2-D in cui coincidono e uno in cui sono molto diverse.`},
+
+{id:'d1', ch:4, n:[39], k:['box','mdm'], t:R`Spiega il Box classifier.`},
+{id:'d2', ch:4, n:[12,26], k:['map','mlc'], t:R`Criterio MAP: confronto e differenze con ML. Esempio di come le priori spostano la soglia rispetto al criterio ML.`},
+{id:'d3', ch:4, n:[26], k:['map'], t:R`Dimostra che il MAP minimizza l'errore.`},
+{id:'d4', ch:4, n:[26], k:['map','mlc','generr'], t:R`Alla fine è meglio MAP o ML, e perché? Perché il MAP potrebbe non essere il migliore? (legato all'errore di approssimazione)`},
+{id:'d5', ch:4, n:[6,7,8,12,21,40,41], k:['costi','rischio'], t:R`Teoria del rischio minimo nel suo insieme: struttura della matrice dei costi, criterio di decisione generale. Come si conoscono gli elementi della matrice dei costi?`},
+{id:'d6', ch:4, n:[8], k:['rischio'], t:R`Rischio condizionato e rischio di Bayes.`},
+{id:'d7', ch:4, n:[7,8,12,41], k:['lrt','costi'], t:R`Esempio con matrice dei costi 2×2 (l'incendio): ricava la regola di decisione come confronto del likelihood ratio con una soglia. Cosa succede se le due azioni hanno lo stesso rischio condizionato?`},
+{id:'d8', ch:4, n:[6,12,21,40,41], k:['lrt','rischio','map','mlc'], t:R`Come il rischio minimo comprende i criteri MAP e ML (con le formule)? Cosa succede se i costi sono ignoti o uguali? Qual è il criterio migliore?`},
+{id:'d9', ch:4, n:[5,9], k:['tree','cart'], t:R`Decision trees: cosa sono e come si progettano. Numero di split (branching factor) e cosa comporta averne pochi o molti.`},
+{id:'d10', ch:4, n:[5,9], k:['impur','split'], t:R`Scelta del test: impurità di un nodo, formula e formula dell'entropia.`},
+{id:'d11', ch:4, n:[5,9], k:['stop','cart'], t:R`Criterio di stop, stopped splitting e pruning. Come si assegna l'uscita alle foglie?`},
+{id:'d12', ch:4, n:[5], k:['tree','split','instab'], t:R`Pro e contro dei decision trees (veloci da addestrare, spiegabili; tendono all'overfitting, ottimizzazione solo locale).`},
+{id:'d13', ch:4, n:[9], k:['instab'], t:R`Cos'è una random forest e come si decide l'uscita (maggioranza o unanimità)?`},
+{id:'d14', ch:4, n:[1,2,7,13,14,29], k:['generr'], t:R`Errore di generalizzazione: formula e spiegazione. Errore di approssimazione ed errore di stima; trained machine, target space e hypothesis space.`},
+{id:'d15', ch:4, n:[2,7,14,29], k:['generr'], t:R`Rischio (errore) empirico: formula.`},
+{id:'d16', ch:4, n:[2,17], k:['cv'], t:R`Valutazione dell'accuratezza: perché serve. Hold-out e leave-one-out.`},
+{id:'d17', ch:4, n:[7,13,17,31], k:['cv'], t:R`Cross-validation: esaustiva, non esaustiva (k-fold), annidata (k×l). Perché il k-fold è di solito preferito all'hold-out?`},
+{id:'d18', ch:4, n:[2,6,17,32], k:['conf'], t:R`Classificatori binari (esempio con due Gaussiane): TN, TP, FP, FN e confusion matrix, con spiegazione grafica.`},
+{id:'d19', ch:4, n:[2,13,17,32], k:['conf'], t:R`Formule di accuracy, precision, recall (sensitivity) e F1-score.`},
+{id:'d20', ch:4, n:[2,17,32], k:['multiacc'], t:R`Confusion matrix per classificatori multiclasse: accuracy e average accuracy.`},
+{id:'d21', ch:4, n:[6,12,13,33,40,41], k:['roc'], t:R`Curva ROC: cos'è, spiegazione grafica, esempi, AUC.`},
+{id:'d22', ch:4, n:[6], k:['ttest'], t:R`Confronto statistico tra due classificatori: il T-test.`}
+];
+
+
+/* Risposte da orale: una per domanda. Le voci che iniziano con $$ sono formule in evidenza. */
+const ANS = {
+a1:[
+R`Distinguo due cose: lo **schema a blocchi** dice come funziona il sistema una volta costruito, le **fasi di progetto** dicono come lo costruisco.`,
+R`Nello schema a blocchi si parte dal mondo fisico. L'**acquisizione** prende il segnale con dei sensori e lo digitalizza: la telecamera sul nastro dei pesci, gli elettrodi di un ECG. Il **pre-processing** pulisce e prepara il dato: riduzione del rumore, normalizzazione, segmentazione (isolo il singolo pesce dallo sfondo). La **feature extraction** riassume il campione in poche misure discriminanti, il vettore $\mathbf x$: luminosità e larghezza del pesce, durata e ampiezza del complesso QRS. La **classificazione** assegna $\mathbf x$ a una classe con un criterio di decisione. Il **post-processing** raffina l'uscita usando il contesto o i costi, e si arriva alla **decisione**, cioè all'azione finale.`,
+R`Il **supervisore** osserva la decisione e retroagisce su tutti i blocchi: può cambiare sensore, filtro, feature, classificatore. Nel caso supervisionato fornisce anche le etichette.`,
+R`Le fasi di progetto sono cinque: **raccolta dei dati** (campioni rappresentativi ed etichette, spesso la parte più costosa), **scelta delle feature**, **scelta del modello**, **addestramento** (stimo i parametri ottimizzando una funzione di costo) e **valutazione** su dati non usati in training.`,
+R`Il processo è iterativo: se la valutazione non soddisfa torno a una qualsiasi fase precedente. E la **conoscenza a priori** sul problema guida ogni fase: un biologo sa già che la luminosità distingue i due pesci.`],
+
+a2:[
+R`La differenza è nel training set. Nel caso **supervisionato** ho coppie $\{(\mathbf x_i,y_i)\}$: conosco le classi e ho campioni etichettati di ciascuna, e addestro il classificatore a riprodurre la mappa $\mathbf x\mapsto y$. Esempio: classifico i pixel di un'immagine in acqua, vegetazione e asfalto partendo da pixel etichettati da un esperto.`,
+R`Nel caso **non supervisionato** ho solo i vettori $\{\mathbf x_i\}$: l'algoritmo cerca da solo la struttura dei dati, tipicamente gruppi di campioni simili (clustering), che poi interpreto io. Nel corso l'esempio è l'**EM** su una mixture di Gaussiane, che stima le componenti senza sapere a quale appartiene ogni campione.`,
+R`In mezzo ci sono il semi-supervisionato (poche etichette e molti dati non etichettati) e l'active learning (è il modello a chiedere quali campioni etichettare). Esistono perché etichettare costa.`],
+
+a3:[
+R`In regressione l'uscita è continua, quindi l'errore non si conta ma si misura. Con $y_i$ valore vero e $\hat y_i$ valore predetto su $N$ campioni di test:`,
+R`$$\text{MSE}=\frac1N\sum_{i=1}^N(y_i-\hat y_i)^2\qquad\text{RMSE}=\sqrt{\text{MSE}}\qquad\text{MAE}=\frac1N\sum_{i=1}^N\lvert y_i-\hat y_i\rvert`,
+R`L'**MSE** penalizza molto gli errori grandi per via del quadrato. L'**RMSE** ha la stessa unità di misura di $y$, quindi si interpreta direttamente. Il **MAE** è più robusto agli outlier.`,
+R`$$\rho=\frac{\sum_i(y_i-\bar y)(\hat y_i-\bar{\hat y})}{\sqrt{\sum_i(y_i-\bar y)^2}\,\sqrt{\sum_i(\hat y_i-\bar{\hat y})^2}}`,
+R`Il **coefficiente di correlazione** sta in $[-1,1]$ e dice quanto le predizioni seguono linearmente i valori veri. Da solo non basta, perché ignora offset e scala: se $\hat y=2y+3$ ottengo $\rho=1$ con tutte le predizioni sbagliate. Per questo si riporta insieme a RMSE o MAE.`],
+
+a4:[
+R`La feature migliore è quella più **discriminante**: quella per cui le classi sono lontane tra loro e compatte al loro interno, cioè con densità poco sovrapposte.`,
+R`Nell'esempio dei pesci la lunghezza è pessima, perché gli istogrammi di salmone e branzino si sovrappongono molto; la luminosità è meglio; luminosità più larghezza ancora meglio.`,
+R`Questa idea è formalizzata dal criterio di Fisher dell'**LDA**: cerco la direzione $\mathbf w$ che massimizza il rapporto tra la distanza delle medie proiettate e la dispersione delle classi proiettate.`,
+R`$$J(\mathbf w)=\frac{(\tilde m_1-\tilde m_2)^2}{\tilde s_1^2+\tilde s_2^2}`,
+R`In feature selection lo stesso concetto si misura con una misura di separabilità, come la distanza di Jeffries-Matusita.`],
+
+a5:[
+R`Ripercorro le fasi di progetto all'indietro, partendo dalla valutazione.`,
+R`**Valutazione**: controllo che la stima sia affidabile, con un k-fold invece di un solo hold-out, e confronto errore di training ed errore di test. Training buono e test scarso vuol dire **overfitting**; entrambi scarsi vuol dire modello troppo semplice, **underfitting**.`,
+R`**Dati**: raccolgo più campioni, miglioro le etichette e il pre-processing. Più dati riducono l'errore di stima e spostano in avanti il picco di Hughes.`,
+R`**Feature**: ne cerco di più discriminanti, oppure ne tolgo con selection o extraction. Se le densità delle classi si sovrappongono, nessun classificatore può scendere sotto l'errore di Bayes.`,
+R`**Modello**: se c'è overfitting lo semplifico (pruning dell'albero, $K$ più grande nel K-NN, finestra di Parzen più larga); se c'è underfitting lo arricchisco (frontiera quadratica al posto di una lineare).`,
+R`**Iperparametri**: li scelgo con la cross-validation, annidata se poi devo riportare l'accuratezza.`],
+
+a6:[
+R`Dipende da cosa posso toccare. Se sposto solo la **soglia** di decisione, o cambio i costi nella regola del rischio minimo, mi muovo lungo la stessa curva ROC: se la probabilità di falso allarme $P_F$ scende, quella di mancato allarme $P_M$ sale, e viceversa. Posso solo scegliere il compromesso che conviene all'utente: in medicina, per esempio, pochi mancati allarmi.`,
+R`Per ridurle **entrambe** devo ottenere una ROC migliore, più vicina all'angolo in alto a sinistra, cioè con AUC più alta. La ROC dipende solo dalle due densità condizionate, quindi devo renderle meno sovrapposte: feature più discriminanti, più dati di training, un modello più adatto.`,
+R`In pratica torno alle fasi di progetto: è la stessa risposta di quando l'accuratezza è bassa.`],
+
+b1:[
+R`Ho $N$ campioni $X=\{\mathbf x_1,\dots,\mathbf x_N\}$ estratti da una pdf di forma nota $p(\mathbf x\mid\theta)$, con $\theta$ incognito. La likelihood è la densità congiunta dei campioni, letta come funzione di $\theta$:`,
+R`$$p(X\mid\theta)=\prod_{k=1}^N p(\mathbf x_k\mid\theta)`,
+R`Si può scrivere come prodotto perché i campioni sono **iid**: sono indipendenti, quindi la congiunta si fattorizza, e identicamente distribuiti, quindi ogni fattore è la stessa pdf.`,
+R`Descrive quanto un certo valore di $\theta$ è compatibile con i dati osservati: i campioni sono fissi, è $\theta$ che varia.`,
+R`In pratica si usa la log-likelihood: il logaritmo è monotono crescente, quindi il massimo non si sposta, e il prodotto diventa una somma, più facile da derivare.`],
+
+b2:[
+R`Uno stimatore $\hat\theta$ è una funzione dei campioni, quindi è una variabile aleatoria: cambiando training set cambia la stima. Lo giudico dall'errore $\varepsilon=\hat\theta-\theta$.`,
+R`Il **bias** è il valore atteso dell'errore, $E\{\hat\theta\}-\theta$. Lo stimatore è unbiased se $E\{\hat\theta\}=\theta$, cioè se in media non sbaglia.`,
+R`La **varianza** dice quanto le stime si disperdono attorno alla loro media, e la voglio piccola. Per gli stimatori unbiased c'è un limite inferiore, il **Cramér-Rao bound**: $\operatorname{var}\{\varepsilon_i\}\ge[I^{-1}(\theta)]_{ii}$, dove $I$ è la matrice di informazione di Fisher. Lo stimatore che lo raggiunge si dice **efficiente**.`,
+R`Nei problemi reali gli stimatori sono spesso biased e non efficienti, quindi guardo le **proprietà asintotiche**: asintoticamente unbiased, asintoticamente efficiente e **consistente**, cioè la stima converge in probabilità al valore vero per $N\to\infty$.`],
+
+b3:[
+R`Sì, soprattutto asintoticamente. Se esiste uno stimatore efficiente, è proprio quello ML. E anche quando non esiste, la stima ML è asintoticamente unbiased, asintoticamente efficiente e consistente.`,
+R`Con pochi campioni però può essere biased. L'esempio classico è la covarianza della Gaussiana: $E\{\hat\Sigma\}=\frac{N-1}{N}\Sigma$, cioè sottostima, e il bias sparisce solo per $N\to\infty$.`,
+R`In più è semplice da calcolare e da interpretare, ed è per questo che è la scelta più diffusa nei problemi reali.`],
+
+b4:[
+R`La differenza sta nella natura di $\theta$. In **ML** $\theta$ è un valore fisso ma sconosciuto, e scelgo quello che massimizza la likelihood: ottengo un punto. Nella **stima Bayesiana** $\theta$ è una variabile aleatoria con una prior $p(\theta)$ nota, e i campioni la trasformano in una posterior:`,
+R`$$p(\theta\mid X)=\frac{p(X\mid\theta)\,p(\theta)}{\int p(X\mid\theta)\,p(\theta)\,d\theta}`,
+R`Non scelgo un solo $\theta$: la densità che cerco è la media di tutte le $p(\mathbf x\mid\theta)$, pesate da quanto ogni $\theta$ è credibile dopo aver visto i dati.`,
+R`$$p(\mathbf x\mid X)=\int p(\mathbf x\mid\theta)\,p(\theta\mid X)\,d\theta`,
+R`Nel caso Gaussiano con media incognita la posterior ha media $\mu_N$, un compromesso tra media campionaria e $\mu_0$ della prior, e varianza $\sigma_N^2$ che cala con $N$: più dati arrivano, più la posterior si stringe. È il Bayesian learning.`,
+R`Quale è meglio: Bayes sfrutta la conoscenza a priori, quindi aiuta con pochi campioni, purché la prior sia buona. Però richiede integrali costosi ed è meno immediato da interpretare. Con tanti campioni le due stime coincidono, quindi in pratica si preferisce ML.`],
+
+b5:[
+R`In due casi. Con **infiniti campioni di training**: la posterior diventa un picco sempre più stretto attorno alla stima ML e la prior non conta più. Oppure con **prior uniforme**: la posterior è proporzionale alla likelihood, quindi ha lo stesso massimo.`,
+R`Si vede bene nel caso Gaussiano 1-D:`,
+R`$$\mu_N=\frac{N\sigma_0^2}{N\sigma_0^2+\sigma^2}\,\bar X+\frac{\sigma^2}{N\sigma_0^2+\sigma^2}\,\mu_0`,
+R`Per $N\to\infty$, oppure per $\sigma_0^2\to\infty$ che vuol dire prior piatta, il peso della prior va a zero e $\mu_N\to\bar X$, che è la stima ML.`],
+
+b6:[
+R`Prendo una Gaussiana 1-D con varianza nota e media $m$ incognita, e $N$ campioni iid. La likelihood è il prodotto delle $N$ Gaussiane valutate nei campioni:`,
+R`$$p(X\mid m)=\prod_{k=1}^N\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{(x_k-m)^2}{2\sigma^2}\right]`,
+R`Passo al logaritmo, che non sposta il massimo e trasforma il prodotto in somma:`,
+R`$$\ln p(X\mid m)=\sum_{k=1}^N\left[-\tfrac12\ln(2\pi\sigma^2)-\frac{(x_k-m)^2}{2\sigma^2}\right]`,
+R`Derivo rispetto a $m$ e pongo uguale a zero:`,
+R`$$\frac{\partial}{\partial m}\ln p(X\mid m)=\sum_{k=1}^N\frac{x_k-m}{\sigma^2}=0\quad\Rightarrow\quad\hat m=\frac1N\sum_{k=1}^Nx_k`,
+R`Il risultato dice che la stima ML della media è la **media campionaria**. Graficamente è la campana che, facendola scorrere sull'asse, si accorda meglio con i campioni; con un solo campione $x_0$ si centra su di esso, $\hat m=x_0$.`,
+R`Nel caso multivariato esce lo stesso per $\hat{\mathbf m}$, e per la covarianza $\hat\Sigma=\frac1N\sum_k(\mathbf x_k-\hat{\mathbf m})(\mathbf x_k-\hat{\mathbf m})^t$, che è biased di un fattore $\frac{N-1}{N}$.`],
+
+b7:[
+R`La ricetta è sempre la stessa: scrivo la likelihood come prodotto, passo al logaritmo, derivo rispetto al parametro, pongo a zero e risolvo.`,
+R`Esempio con una densità esponenziale $p(x\mid\theta)=\theta e^{-\theta x}$, $x\ge0$:`,
+R`$$\ln p(X\mid\theta)=\sum_{k=1}^N(\ln\theta-\theta x_k)=N\ln\theta-\theta\sum_{k=1}^Nx_k`,
+R`$$\frac{d}{d\theta}\ln p(X\mid\theta)=\frac N\theta-\sum_{k=1}^Nx_k=0\quad\Rightarrow\quad\hat\theta=\frac{N}{\sum_kx_k}=\frac1{\bar x}`,
+R`Altro esercizio tipico: varianza di una Gaussiana con media nota. Derivando la log-likelihood rispetto a $\sigma^2$ esce $\hat\sigma^2=\frac1N\sum_k(x_k-m)^2$.`,
+R`Alla fine conviene dire che è un massimo (derivata seconda negativa) e commentare il risultato: qui il parametro stimato è l'inverso della media campionaria.`],
+
+b8:[
+R`$$p(\mathbf x)=\frac{1}{(2\pi)^{n/2}\lvert\Sigma\rvert^{1/2}}\exp\left[-\tfrac12(\mathbf x-\mathbf m)^t\Sigma^{-1}(\mathbf x-\mathbf m)\right]`,
+R`$\mathbf m$ è il **vettore medio**, con $n$ componenti, e dice dove sta il centro. $\Sigma$ è la **matrice di covarianza** $n\times n$: sulla diagonale ci sono le varianze delle singole feature, fuori diagonale le covarianze tra coppie di feature. È simmetrica, quindi ha $\frac{n(n+1)}2$ parametri liberi.`,
+R`L'esponente è la **distanza di Mahalanobis** al quadrato tra $\mathbf x$ e la media. I punti a densità costante sono quelli a Mahalanobis costante: sono **ellissoidi** centrati in $\mathbf m$, con assi lungo gli autovettori di $\Sigma$ e semiassi proporzionali alla radice degli autovalori.`,
+R`Se $\Sigma$ è diagonale le feature sono scorrelate e gli ellissi sono allineati agli assi; se è $\sigma^2I$ diventano sfere.`],
+
+b9:[
+R`**Non parametrica** vuol dire che non assumo nessuna forma funzionale per la pdf: non c'è un modello con pochi parametri $\theta$ da stimare, la stima si costruisce direttamente sui campioni. Serve quando non ho conoscenza a priori sulla forma, o quando i modelli parametrici non approssimano bene la densità, per esempio se è multimodale.`,
+R`L'idea base: prendo una regione $R$ di volume $V$ attorno al punto $\mathbf x^*$. La probabilità di cadere in $R$ è circa $p(\mathbf x^*)V$ se $R$ è piccola, e la stimo con la frequenza relativa $K/N$. Da qui:`,
+R`$$\hat p(\mathbf x^*)=\frac{K}{NV}`,
+R`C'è un compromesso su $R$: abbastanza grande da contenere abbastanza campioni, abbastanza piccola perché $p$ vari poco al suo interno.`,
+R`I due metodi differiscono in cosa fissano. Il **K-NN** fissa $K$ e allarga la cella finché contiene $K$ campioni. **Parzen** fissa il volume, cioè la larghezza $h$, e conta i campioni che ci cadono, poi generalizza la conta con un kernel.`,
+R`Tendono entrambi alla pdf vera per $N\to\infty$, sotto condizioni: per il K-NN $K_N\to\infty$ e $K_N/N\to0$; per Parzen $h_N\to0$ e $Nh_N^n\to\infty$. Con campioni finiti invece è difficile dire qualcosa di generale.`],
+
+b10:[
+R`Fisso a priori $K$ e la forma della cella, per esempio un'ipersfera centrata in $\mathbf x^*$. Espando la cella finché contiene $K$ campioni di training e chiamo $V_K(\mathbf x^*)$ il volume raggiunto:`,
+R`$$\hat p(\mathbf x^*)=\frac{K}{N\,V_K(\mathbf x^*)}`,
+R`Il volume si adatta ai dati: dove i campioni sono densi la cella resta piccola e la densità stimata è alta, dove sono radi la cella si allarga e la densità è bassa.`,
+R`Disegnando un caso 1-D con pochi campioni, la stima è piena di picchi e ha discontinuità nelle pendenze, che in genere non cadono sui campioni. Con $K$ piccolo segue il rumore dei singoli campioni: è **overfitting**. Con $K$ grande è liscia ma perde i dettagli, per esempio fonde due modi vicini: è **oversmoothing**.`,
+R`Bontà: è **consistente** se e solo se $K_N\to\infty$ e $K_N/N\to0$, per esempio $K_N=\sqrt N$. La prima condizione serve perché $K/N$ stimi bene la probabilità, la seconda perché il volume si restringa.`,
+R`Limite: la stima non è una vera pdf, perché le code decadono come $1/\lvert x\rvert$ e l'integrale diverge.`],
+
+b11:[
+R`Dato un campione $\mathbf x$ da classificare, prendo i $K$ campioni di training più vicini, senza guardare la classe, e conto quanti appartengono a ciascuna: $K_i$ alla classe $\omega_i$. Assegno $\mathbf x$ alla classe più rappresentata: è un **voto di maggioranza**.`,
+R`Si giustifica con il MAP. Nella cella di volume $V$ la stima K-NN della densità di classe è $\hat p(\mathbf x\mid\omega_i)=\frac{K_i}{N_iV}$ e la prior è $\hat P(\omega_i)=\frac{N_i}{N}$. Il prodotto è $\frac{K_i}{NV}$, quindi massimizzare la posterior equivale a scegliere la classe con $K_i$ massimo; la posterior stimata è $K_i/K$.`,
+R`Esempio: $K=5$, tra i cinque vicini ci sono tre salmoni e due branzini, quindi classifico come salmone. Con due classi conviene $K$ dispari per evitare pareggi.`,
+R`Con $K=1$ la frontiera è molto frastagliata e sensibile al rumore; aumentando $K$ diventa più liscia. Non c'è una fase di training, ma bisogna tenere in memoria tutti i campioni e calcolare le distanze, quindi le feature vanno normalizzate.`],
+
+b12:[
+R`Partono dalla stessa formula $\hat p=\frac{K}{NV}$ ma fissano cose diverse. Il **K-NN** fissa $K$ e ricava il volume dai dati; **Parzen** fissa il volume, cioè la larghezza $h$, e ricava $K$ contando.`,
+R`Conseguenza: il K-NN ha risoluzione adattiva, con celle piccole dove i dati sono densi e grandi dove sono radi. Parzen usa la stessa finestra ovunque, a meno della versione con $\sigma_k$ adattivo.`,
+R`Parzen con un kernel regolare dà una densità legittima, continua e con integrale 1. La stima K-NN non è una vera pdf: l'integrale diverge e le pendenze sono discontinue.`,
+R`Il parametro di smoothing è $K$ in un caso e $h$ nell'altro, e le condizioni di consistenza hanno la stessa struttura: $K_N\to\infty$, $K_N/N\to0$ da una parte; $h_N\to0$, $Nh_N^n\to\infty$ dall'altra.`],
+
+b13:[
+R`Siamo nella stima non parametrica con **volume fisso**. Parto da un ipercubo di lato $h$ centrato in $\mathbf x^*$, quindi $V=h^n$, e definisco la window function $\gamma$ che vale 1 dentro l'ipercubo unitario e 0 fuori. Il numero di campioni nella cella è $K=\sum_k\gamma\left(\frac{\mathbf x_k-\mathbf x^*}{h}\right)$, e sostituendo in $K/(NV)$:`,
+R`$$\hat p(\mathbf x)=\frac1N\sum_{k=1}^N\frac1{h^n}\,\gamma\left(\frac{\mathbf x-\mathbf x_k}{h}\right)`,
+R`Disegno in 1-D con due o tre campioni: ogni campione accende un rettangolo largo $h$ centrato su di sé e alto $\frac1{Nh}$, quindi di area $\frac1N$. La stima è la somma dei rettangoli: in un punto vale $\frac{K}{Nh}$, con $K$ il numero di rettangoli che lo coprono. Viene una funzione a gradini.`,
+R`Generalizzo sostituendo il rettangolo con un **kernel** liscio: ogni campione contribuisce con un peso che decresce con la distanza, e i contributi si raccordano in modo continuo. È un'interpolazione tra i campioni.`,
+R`Perché $\hat p$ sia una densità il kernel deve essere non negativo e avere integrale 1. Per una buona stima deve anche avere il massimo nell'origine, essere continuo e tendere a zero all'infinito.`,
+R`La window function più usata è la **Gaussiana**, $\gamma(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$. Altre: rettangolare, triangolare, esponenziale, Cauchy.`,
+R`Proprietà: la stima è biased, perché in media è la pdf vera convoluta con il kernel, ma è asintoticamente unbiased e consistente se $h_N\to0$ e $Nh_N^n\to\infty$.`],
+
+b14:[
+R`È il metodo di Specht: una stima di Parzen con kernel Gaussiano che ha la stessa $\sigma$ in tutte le direzioni.`,
+R`$$\hat p(\mathbf x)=\frac1N\sum_{k=1}^N\frac{1}{(2\pi\sigma^2)^{n/2}}\exp\left(-\frac{\lVert\mathbf x-\mathbf x_k\rVert^2}{2\sigma^2}\right)`,
+R`**Simmetria sferica** vuol dire che il kernel dipende da $\mathbf x$ solo attraverso la distanza dal campione: tutti i punti alla stessa distanza ricevono lo stesso peso. Il disegno in 2-D è una collinetta con curve di livello circolari su ogni campione; la stima è la somma delle collinette divisa per $N$.`,
+R`$\sigma$ è il parametro di smoothing: troppo piccola dà picchi isolati sui campioni (overfitting), troppo grande dà una stima sfocata (underfitting).`,
+R`Dato che $\sigma$ è la stessa su tutte le feature, prima bisogna **normalizzarle**, altrimenti il cerchio è enorme su un asse e minuscolo sull'altro.`,
+R`Esiste la versione adattiva con una $\sigma_k$ per campione, per esempio la distanza media dai suoi $L$ vicini: $\sigma_k=\frac1L\sum_{l=1}^L\lVert\mathbf x_k-\mathbf y_l\rVert$. Kernel stretti dove i dati sono densi, larghi dove sono radi. Il metodo si implementa con le Probabilistic Neural Networks.`],
+
+b15:[
+R`Tutto dipende da $h$. Con $h$ **grande** ogni kernel è largo e basso: la stima è liscia ma sfocata e perde i dettagli. Con $h$ **piccolo** ogni kernel è stretto e alto: la stima è una somma di picchi sui campioni, molto rumorosa.`,
+R`**Bias**: facendo la media sui possibili training set, la stima è la pdf vera convoluta con il kernel scalato, non la pdf stessa. Quindi è biased, e il bias non dipende da $N$: aumentare i campioni con $h$ fisso non lo toglie.`,
+R`$$E\{\hat p(\mathbf x)\}=p(\mathbf x)*\frac1{h^n}\,\gamma\left(\frac{\mathbf x}{h}\right)`,
+R`È però asintoticamente unbiased se $h_N\to0$, perché il kernel scalato tende a una delta di Dirac e convolvere con la delta restituisce $p$.`,
+R`**Varianza**: è limitata superiormente da una quantità che ha $Nh_N^n$ al denominatore.`,
+R`$$\text{Var}\{\hat p(\mathbf x)\}\le\frac{\sup\gamma\cdot E\{\hat p(\mathbf x)\}}{N\,h_N^n}`,
+R`$Nh^n$ è circa il numero di campioni che cadono nella finestra: con una finestra minuscola ne cadono pochissimi e la stima cambia molto da un dataset all'altro.`,
+R`Quindi bias e varianza tirano in direzioni opposte. La stima è **consistente** se valgono insieme $h_N\to0$ e $Nh_N^n\to\infty$: la finestra si restringe, ma più lentamente di quanto crescano i campioni. Esempio: $h_N=N^{-1/(2n)}$.`],
+
+b16:[
+R`EM serve per la stima ML con **dati incompleti**, cioè quando il modello dipende da variabili nascoste. Chiamo $X$ i dati osservati, $Y$ quelli mancanti e $Z=(X,Y)$ il dataset completo. Massimizzare direttamente $p(X\mid\theta)$ spesso non ha soluzione analitica.`,
+R`L'algoritmo parte da una stima iniziale $\theta^{(0)}$ e alterna due passi. **E-step**: calcolo il valore atteso della log-likelihood completa rispetto ai dati mancanti, dati $X$ e la stima corrente.`,
+R`$$Q(\theta,\theta^{(k)})=E\left\{\log p(X,Y\mid\theta)\mid X,\theta^{(k)}\right\}`,
+R`**M-step**: massimizzo $Q$ rispetto a $\theta$, e con il nuovo valore ripeto.`,
+R`$$\theta^{(k+1)}=\arg\max_\theta\,Q(\theta,\theta^{(k)})`,
+R`A ogni iterazione la log-likelihood non decresce, ma non è garantito il massimo globale: può fermarsi in massimi locali o punti di sella, e il risultato dipende dall'inizializzazione.`,
+R`Esempio tipico, la **mixture di Gaussiane** $p(\mathbf x)=\sum_iP_i\,p(\mathbf x\mid\mathbf m_i,\Sigma_i)$: il dato mancante è da quale componente viene ogni campione. Se lo sapessi stimerei ogni Gaussiana con ML; se conoscessi le Gaussiane saprei assegnare i campioni. EM spezza il circolo.`,
+R`Nell'E-step calcolo le responsabilità, cioè la probabilità a posteriori che il campione $j$ venga dalla componente $i$: $\gamma_{ij}=\frac{P_i\,p(\mathbf x_j\mid\mathbf m_i,\Sigma_i)}{\sum_lP_l\,p(\mathbf x_j\mid\mathbf m_l,\Sigma_l)}$. Nell'M-step aggiorno $P_i=\frac1N\sum_j\gamma_{ij}$ e $\mathbf m_i=\frac{\sum_j\gamma_{ij}\mathbf x_j}{\sum_j\gamma_{ij}}$, e allo stesso modo $\Sigma_i$: sono le formule ML della Gaussiana pesate dalle responsabilità.`],
+
+c1:[
+R`Aggiungere feature sembra sempre una buona idea, perché porta informazione in più. In pratica, con un numero finito di campioni di training, oltre un certo numero di feature l'accuratezza sul test **peggiora**: è l'Hughes effect, o curse of dimensionality.`,
+R`Il grafico ha il numero di feature in ascissa e l'accuratezza media sul test in ordinata, con una curva per ogni numero $N$ di campioni di training. Ogni curva sale, raggiunge un massimo e poi scende. Aumentando $N$ il massimo si sposta a destra e più in alto. Con $N=\infty$ la curva è monotona crescente: il problema è solo la finitezza dei dati.`,
+R`Succede perché il numero di parametri da stimare cresce con la dimensione mentre i campioni restano gli stessi. Una Gaussiana in $n$ dimensioni ha $n$ medie e $\frac{n(n+1)}2$ covarianze: le stime diventano inaffidabili.`,
+R`Per questo si fa **feature reduction**: passo da $n$ a $m<n$ feature cercando di mantenere la capacità di discriminare. Le strade sono due: **selection**, scelgo un sottoinsieme delle feature originali, ed **extraction**, ne creo di nuove combinandole.`],
+
+c2:[
+R`Il volume dello spazio cresce esponenzialmente con la dimensione, quindi a parità di campioni lo spazio si svuota. Se voglio campionare un ipercubo con 10 punti per lato mi servono $10^n$ campioni.`,
+R`L'argomento geometrico è l'ipersfera inscritta nell'ipercubo di lato $2r$. Il rapporto tra i due volumi tende a zero al crescere di $n$:`,
+R`$$f_n=\frac{V_s(r)}{V_c(r)}=\frac{1}{n\,2^{n-1}}\,\frac{\pi^{n/2}}{\Gamma(n/2)}\ \to\ 0`,
+R`In 2-D il cerchio occupa circa il 79% del quadrato, in 3-D la sfera il 52%, e poi crolla: quasi tutto il volume finisce negli angoli.`,
+R`Conseguenze: i dati in alta dimensione stanno per lo più in una struttura a dimensione più bassa, ed è il motivo per cui la riduzione funziona. Dati Gaussiani si concentrano nelle code e dati uniformi negli angoli, quindi stimare la densità diventa molto più difficile.`],
+
+c3:[
+R`Entrambe riducono le feature da $n$ a $m<n$ mantenendo la separabilità tra le classi, per contrastare l'Hughes effect.`,
+R`Nella **feature selection** scelgo un sottoinsieme di $m$ feature tra quelle originali. Il problema si scrive come ricerca del sottoinsieme che massimizza una misura di separabilità $J$:`,
+R`$$F^*=\arg\max_{F'\subset F,\ \operatorname{card}(F')=m}J(F')`,
+R`Servono due ingredienti: la misura $J$ (divergenza, Bhattacharyya, Jeffries-Matusita) e una strategia di ricerca (esaustiva, SFS, SBS). Le feature restano quelle originali, quindi mantengono il significato fisico.`,
+R`Nella **feature extraction** creo $m$ nuove feature trasformando le originali, di solito con una trasformazione lineare $\mathbf y=\Phi^t\mathbf x$. Può perdere meno informazione, perché ogni nuova feature combina tutte le vecchie: nell'esempio delle coordinate polari il solo raggio separa classi che nessuna feature cartesiana separa da sola. In cambio le nuove feature sono meno interpretabili. Esempi: PCA e LDA.`],
+
+c4:[
+R`Una misura di separabilità dice quanto bene due classi si distinguono in un certo sottospazio di feature. La più ovvia sarebbe l'accuratezza del classificatore, ma costa troppo; si usano misure legate alla sovrapposizione delle densità.`,
+R`La divergenza parte dal **likelihood ratio** $L_{ij}(\mathbf x)=\frac{p(\mathbf x\mid\omega_i)}{p(\mathbf x\mid\omega_j)}$, che confronta punto per punto le altezze delle due curve: è molto maggiore o molto minore di 1 dove una classe domina, e vale 1 dove si incrociano, cioè dove l'ambiguità è massima.`,
+R`La divergenza è il valore atteso del log-likelihood ratio, calcolato sotto la classe $i$, più quello del rapporto inverso sotto la classe $j$:`,
+R`$$D_{ij}=E_i\{\ln L_{ij}\}+E_j\{\ln L_{ji}\}=\int\left[p(\mathbf x\mid\omega_i)-p(\mathbf x\mid\omega_j)\right]\ln\frac{p(\mathbf x\mid\omega_i)}{p(\mathbf x\mid\omega_j)}\,d\mathbf x`,
+R`L'integrando è quasi nullo dove le curve si sovrappongono e grande dove una domina: meno sovrapposizione, divergenza più alta. Per classi Gaussiane ha forma chiusa, con un termine che misura la differenza tra le covarianze e uno la distanza tra le medie.`,
+R`Proprietà: vale zero solo se le classi coincidono, altrimenti è positiva; è simmetrica; è monotona, cioè aggiungere una feature non la fa diminuire; è additiva se le feature sono indipendenti.`,
+R`Il difetto è che **non satura**: l'accuratezza satura a 1 quando le classi sono già separate, la divergenza continua a crescere. Nel multiclasse una coppia facilissima gonfia la media e nasconde le coppie difficili.`],
+
+c5:[
+R`L'obiettivo è una distanza legata analiticamente all'errore del **classificatore di Bayes**, cosa che la divergenza non ha. L'errore di Bayes a due classi è l'area sotto il minimo delle due densità pesate:`,
+R`$$P_e=\int\min\left[P(\omega_i)\,p(\mathbf x\mid\omega_i),\;P(\omega_j)\,p(\mathbf x\mid\omega_j)\right]d\mathbf x`,
+R`L'integrale è difficile, quindi lo maggioro con $\min[a,b]\le a^sb^{1-s}$: è il Chernoff bound. Scegliendo $s=\frac12$ ottengo il **Bhattacharyya bound**:`,
+R`$$P_e\le\sqrt{P(\omega_i)P(\omega_j)}\,e^{-B_{ij}},\qquad B_{ij}=-\ln\int\sqrt{p(\mathbf x\mid\omega_i)\,p(\mathbf x\mid\omega_j)}\,d\mathbf x`,
+R`Distanza grande vuol dire limite sull'errore piccolo. Per classi Gaussiane:`,
+R`$$B_{ij}=\frac18(\mathbf m_i-\mathbf m_j)^t\left[\frac{\Sigma_i+\Sigma_j}2\right]^{-1}(\mathbf m_i-\mathbf m_j)+\frac12\ln\frac{\left\lvert\frac{\Sigma_i+\Sigma_j}2\right\rvert}{\lvert\Sigma_i\rvert^{1/2}\lvert\Sigma_j\rvert^{1/2}}`,
+R`Il primo termine è una distanza di Mahalanobis tra le medie con la covarianza media, il secondo misura quanto sono diverse le covarianze.`,
+R`Confronto con la divergenza: stesse proprietà (nulla per classi uguali, simmetrica, monotona, additiva con feature indipendenti) e stesso difetto, non satura. La differenza è il legame esplicito con l'errore: la divergenza è solo ispirata alla sovrapposizione, Bhattacharyya dà un upper bound dell'errore di Bayes. Con covarianze uguali le due sono proporzionali, $D=8B$.`],
+
+c6:[
+R`Nasce per avere una misura che **satura**, come fa l'accuratezza. È una distanza media tra le due densità, calcolata sulle loro radici:`,
+R`$$JM_{ij}=\left\{\int\left[\sqrt{p(\mathbf x\mid\omega_i)}-\sqrt{p(\mathbf x\mid\omega_j)}\right]^2d\mathbf x\right\}^{1/2}`,
+R`Significato grafico: è la distanza euclidea tra due funzioni invece che tra due vettori. In ogni punto prendo la differenza tra le radici delle due pdf, la elevo al quadrato e integro: $JM^2$ è l'area sotto quella curva, quasi nulla dove le densità si sovrappongono.`,
+R`In funzione della distanza di Bhattacharyya:`,
+R`$$JM_{ij}=\sqrt{2\left(1-e^{-B_{ij}}\right)}`,
+R`Si ottiene sviluppando il quadrato: i due integrali delle pdf valgono 1 e il termine misto è $2\int\sqrt{p_ip_j}=2e^{-B_{ij}}$.`,
+R`Quindi vale 0 per classi identiche e tende a $\sqrt2$ per classi lontanissime. Disegnata in funzione della distanza tra le classi sale ripida e poi si appiattisce, con la stessa forma della probabilità di corretta classificazione. Per questo è più affidabile nelle medie multiclasse.`],
+
+c7:[
+R`Le misure di separabilità sono definite per una coppia di classi. Con $C$ classi calcolo la misura per ogni coppia e organizzo i valori in una matrice $C\times C$: la cella $(i,j)$ contiene $D_{ij}$.`,
+R`La matrice ha la diagonale a zero, perché una classe confrontata con sé stessa ha distanza nulla, ed è simmetrica. Basta quindi il triangolo superiore: $\frac{C(C-1)}2$ coppie, tre nel caso di tre classi.`,
+R`Per avere un solo numero $J$ da usare nella selection ho due modi. La **media** pesata dalle priori:`,
+R`$$D_{ave}=\sum_{i=1}^{C}\sum_{j>i}P(\omega_i)\,P(\omega_j)\,D_{ij}`,
+R`Oppure il **caso peggiore**, la coppia più difficile: $D_{\min}=\min_{i<j}D_{ij}$.`,
+R`Con tre classi: $D_{ave}=P_1P_2D_{12}+P_1P_3D_{13}+P_2P_3D_{23}$. Se $D_{12}=2$, $D_{13}=40$, $D_{23}=5$ con priori uguali, la media vale circa 5.2 e sembra buona, ma il minimo è 2: le classi 1 e 2 si confondono. La coppia già separatissima gonfia la media perché la divergenza non satura. Con la JM, che satura a $\sqrt2$, la media torna affidabile.`],
+
+c8:[
+R`SFS, Sequential Forward Selection, è una strategia di ricerca **bottom-up** e subottima. Parto dall'insieme vuoto. A ogni passo provo ad aggiungere, una alla volta, ciascuna delle feature non ancora scelte, calcolo $J$ del sottoinsieme che ne risulta e tengo quella che dà il valore più alto. Ripeto finché ho $m$ feature.`,
+R`Esempio con $n=4$ e $m=3$: al primo passo valuto le quattro feature singole e tengo la migliore; al secondo valuto le tre coppie che la contengono; al terzo le due terne.`,
+R`La score function è una **misura di separabilità** tra le classi: divergenza, distanza di Bhattacharyya, distanza di Jeffries-Matusita, nella versione media o minima se le classi sono più di due. In alternativa si può usare direttamente l'accuratezza del classificatore, ma costa un addestramento per ogni sottoinsieme.`,
+R`È molto più veloce della ricerca esaustiva, che dovrebbe valutare $\binom nm$ sottoinsiemi. Il prezzo è il **nesting effect**: una feature inserita non viene più tolta, quindi l'ottimo non è garantito.`],
+
+c9:[
+R`**SFS** parte da zero e aggiunge una feature alla volta; **SBS** parte da tutte le $n$ e toglie ogni volta quella la cui rimozione fa calare meno $J$. Sono entrambe greedy e subottime per il nesting effect: in SFS una feature inserita non esce più, in SBS una feature tolta non rientra più.`,
+R`Quale conviene dipende da $m$ rispetto a $n$. Se $m\ll n$ conviene **SFS**, perché fa pochi passi: con $n=200$ e $m=20$ sono circa 3 800 valutazioni contro quasi 20 000 di SBS. Se $m$ è vicino a $n$ conviene **SBS**: con $m=160$ sono circa 7 200 contro 19 000.`,
+R`C'è un secondo motivo a favore di SFS: SBS valuta $J$ su sottoinsiemi grandi, quindi ogni valutazione costa di più (matrici di covarianza più grandi da invertire) e le stime in alta dimensione sono meno affidabili. In compenso SBS vede fin dall'inizio le feature tutte insieme, quindi tiene conto delle loro interazioni.`,
+R`Possono dare lo stesso risultato, ma non è garantito: seguono percorsi diversi e in generale arrivano a sottoinsiemi diversi, nessuno dei due necessariamente ottimo. Coincidono, e coincidono con l'ottimo, quando $J$ è additiva, cioè con feature indipendenti: in quel caso basta prendere le $m$ feature singolarmente migliori.`],
+
+c10:[
+R`La PCA è una feature extraction lineare e **non supervisionata**: cerca le direzioni che rappresentano meglio i dati, non quelle che separano le classi. Il criterio è l'errore di ricostruzione: proietto i dati centrati su $m$ direzioni ortonormali e voglio che la somma degli errori quadratici sia minima.`,
+R`Serve la **matrice di covarianza**. Calcolo il baricentro $\mathbf m$, centro i dati sottraendolo, e sommo i prodotti esterni degli scarti:`,
+R`$$S=\sum_{i=1}^N(\mathbf x_i-\mathbf m)(\mathbf x_i-\mathbf m)^t,\qquad\Sigma=\frac1N\,S`,
+R`È una matrice $n\times n$ simmetrica: sulla diagonale le varianze delle singole feature, fuori diagonale le covarianze, che dicono quanto due feature variano insieme.`,
+R`La soluzione è un problema agli autovalori, $S\boldsymbol\phi=\lambda\boldsymbol\phi$. Gli autovalori si trovano dall'**equazione caratteristica** $\det(S-\lambda I)=0$, e per ciascuno si ricava l'autovettore. Essendo $S$ simmetrica, gli autovalori sono reali e non negativi e gli autovettori ortogonali.`,
+R`Gli autovettori sono le **componenti principali**, cioè i nuovi assi; l'autovalore è la varianza dei dati lungo quell'asse. Ordino per autovalore decrescente e tengo i primi $m$: l'errore di ricostruzione è la somma degli autovalori scartati.`,
+R`$$J_m=\sum_{k>m}\lambda_k`,
+R`Le nuove feature sono $\mathbf y=\Phi^t(\mathbf x-\mathbf m)$ e risultano scorrelate.`],
+
+c11:[
+R`Sono due strade diverse per ridurre le feature. **SFS** è feature selection: sceglie un sottoinsieme delle feature originali, che quindi mantengono il loro significato fisico e le altre si possono smettere di misurare. **PCA** è feature extraction: crea nuove feature come combinazioni lineari di tutte le originali, meno interpretabili, e tutte le originali vanno comunque acquisite.`,
+R`SFS ha bisogno di una misura di separabilità tra le classi, quindi usa le etichette ed è orientata alla discriminazione. PCA è non supervisionata: guarda solo la varianza dei dati e minimizza l'errore di ricostruzione, senza sapere niente delle classi.`,
+R`SFS è una ricerca greedy e subottima, per il nesting effect. PCA ha una soluzione in forma chiusa, gli autovettori della matrice di covarianza, ed è ottima per il suo criterio.`,
+R`In breve: SFS tiene le feature migliori per distinguere le classi, PCA tiene le direzioni di massima varianza, che non è detto siano quelle discriminanti.`],
+
+c12:[
+R`L'LDA è una feature extraction lineare che cerca le direzioni migliori per **discriminare** le classi, mentre la PCA cerca quelle migliori per rappresentare i dati. Con due classi proietto i campioni su una retta, $y=\mathbf w^t\mathbf x$, e voglio che le proiezioni delle due classi siano ben separate.`,
+R`È **supervisionata**: usa le etichette, perché deve sapere quali campioni appartengono a quale classe. La PCA è **non supervisionata**.`,
+R`Due quantità misurano la bontà di una direzione. La distanza **between-class** è la distanza tra le medie delle due classi proiettate, $(\tilde m_1-\tilde m_2)^2$: la voglio grande. La dispersione **within-class** è quanto ogni classe proiettata è sparpagliata attorno alla propria media, $\tilde s_1^2+\tilde s_2^2$: la voglio piccola.`,
+R`Il caso ideale sono due distribuzioni proiettate strette come impulsi e lontane tra loro. Non basta allontanare le medie: se in quella direzione le classi sono molto sparse si sovrappongono lo stesso. Per questo il criterio di Fisher è il rapporto tra le due quantità.`],
+
+c13:[
+R`Dopo la proiezione $y=\mathbf w^t\mathbf x$ definisco per ogni classe la media proiettata $\tilde m_i$ e lo scatter proiettato $\tilde s_i^2=\sum_{y\in\omega_i}(y-\tilde m_i)^2$. Il criterio di Fisher è:`,
+R`$$J(\mathbf w)=\frac{(\tilde m_1-\tilde m_2)^2}{\tilde s_1^2+\tilde s_2^2}`,
+R`Le medie nella formula sono le medie dei punti proiettati, e coincidono con le proiezioni delle medie: la proiezione è lineare, quindi $\tilde m_i=\frac1{N_i}\sum\mathbf w^t\mathbf x=\mathbf w^t\mathbf m_i$. Sono lo stesso oggetto.`,
+R`Per rendere esplicita la dipendenza da $\mathbf w$ definisco le scatter matrices nello spazio originale:`,
+R`$$S_i=\sum_{\mathbf x\in X_i}(\mathbf x-\mathbf m_i)(\mathbf x-\mathbf m_i)^t,\qquad S_W=S_1+S_2,\qquad S_B=(\mathbf m_1-\mathbf m_2)(\mathbf m_1-\mathbf m_2)^t`,
+R`$S_W$, within-class, rappresenta la dispersione dei campioni attorno alla media della propria classe, cioè quanto le classi sono larghe e in quali direzioni. $S_B$, between-class, rappresenta la distanza tra le medie delle classi.`,
+R`Sostituendo, numeratore e denominatore diventano forme quadratiche in $\mathbf w$:`,
+R`$$J(\mathbf w)=\frac{\mathbf w^tS_B\mathbf w}{\mathbf w^tS_W\mathbf w}`,
+R`Si vede che $J$ dipende solo dalla direzione di $\mathbf w$ e non dalla sua lunghezza.`],
+
+c14:[
+R`Il criterio $J(\mathbf w)=\frac{\mathbf w^tS_B\mathbf w}{\mathbf w^tS_W\mathbf w}$ è un quoziente di Rayleigh generalizzato. Il massimo si ha per:`,
+R`$$\mathbf w=S_W^{-1}(\mathbf m_1-\mathbf m_2)`,
+R`Si ricava ponendo a zero il gradiente: si ottiene il problema agli autovalori generalizzato $S_B\mathbf w=\lambda S_W\mathbf w$. Ma $S_B\mathbf w$ è sempre parallelo a $\mathbf m_1-\mathbf m_2$, quindi $S_W\mathbf w$ deve esserlo anche lui, da cui la soluzione. La scala di $\mathbf w$ non conta.`,
+R`Interpretazione: parto dalla direzione ingenua, la congiungente delle medie, e la correggo con $S_W^{-1}$, che penalizza le direzioni in cui le classi sono molto disperse. Se $S_W$ è proporzionale all'identità resta la congiungente delle medie.`,
+R`Serve $S_W$ invertibile, cosa che di solito richiede più campioni che feature.`],
+
+c15:[
+R`Con $C$ classi non proietto più su una retta ma su uno spazio a $C-1$ dimensioni: la trasformazione è $\mathbf y=W^t\mathbf x$, con $W$ matrice $n\times(C-1)$.`,
+R`Le scatter matrices si generalizzano. La within è la somma di quelle di tutte le classi; la between misura la distanza della media di ogni classe dalla media globale $\mathbf m$, pesata dal numero di campioni della classe:`,
+R`$$S_W=\sum_{i=1}^CS_i,\qquad S_B=\sum_{i=1}^C\#(X_i)\,(\mathbf m_i-\mathbf m)(\mathbf m_i-\mathbf m)^t`,
+R`Il criterio usa i determinanti, che misurano il volume della dispersione:`,
+R`$$J(W)=\frac{\lvert W^tS_BW\rvert}{\lvert W^tS_WW\rvert}`,
+R`La soluzione: le colonne di $W$ sono gli autovettori di $S_W^{-1}S_B$ con gli autovalori più grandi.`,
+R`I $C-1$ autovettori sono le direzioni discriminanti, cioè gli assi del nuovo spazio lungo cui le classi sono più separate rispetto alla loro dispersione; l'autovalore dice quanto ciascuna separa. Sono al più $C-1$ perché $S_B$ ha rango al più $C-1$: è somma di $C$ matrici di rango 1 legate da un vincolo, dato che gli scarti delle medie dalla media globale, pesati, sommano a zero. Con $C=2$ resta una sola direzione, quella del caso binario.`],
+
+c16:[
+R`Danno lo stesso risultato quando la direzione di massima varianza totale coincide con quella che separa le classi. Succede se le classi sono compatte, più o meno isotrope, e lontane tra loro: la varianza complessiva è dominata dalla distanza tra le medie, quindi la prima componente principale è la congiungente delle medie. E con $S_W$ proporzionale all'identità anche l'LDA dà $\mathbf w\propto\mathbf m_1-\mathbf m_2$.`,
+R`Disegno per questo caso: due nuvole tonde, una a sinistra e una a destra. PCA e LDA scelgono entrambe l'asse orizzontale.`,
+R`Sono molto diverse quando le classi sono allungate nella stessa direzione e affiancate lungo quella a bassa varianza. Disegno: due ellissi strette inclinate a 45 gradi, una accanto all'altra. La PCA sceglie la diagonale, lungo cui le classi sono allungate, e proiettando lì gli istogrammi si sovrappongono quasi del tutto. L'LDA sceglie una direzione quasi ortogonale e li separa.`,
+R`La lezione è che la direzione di massima varianza non è in generale quella di massima separabilità: la PCA massimizza la varianza totale, che può essere dominata dalla dispersione interna alle classi; l'LDA divide proprio per quella dispersione.`],
+
+d1:[
+R`È un classificatore parametrico molto semplice, un passo oltre l'MDM. L'MDM riassume ogni classe con il solo baricentro e assegna il campione alla media più vicina; il Box aggiunge la **dispersione** della classe lungo ogni feature.`,
+R`Per ogni classe stimo media $m_{ik}$ e deviazione standard $\sigma_{ik}$ di ogni feature, e costruisco un iper-rettangolo centrato sulla media con lati proporzionali alle deviazioni standard:`,
+R`$$\Re_i=\{\mathbf x:\ \lvert x_k-m_{ik}\rvert\le\alpha\,\sigma_{ik}\quad\forall k\}`,
+R`Un campione viene assegnato alla classe nella cui scatola cade. Equivale ad assumere una densità uniforme dentro la scatola.`,
+R`Vantaggi: è velocissimo, bastano confronti con delle soglie, e tiene conto del fatto che le classi possono avere larghezze diverse.`,
+R`Limiti: le scatole possono sovrapporsi, e allora il campione è ambiguo; un campione può cadere fuori da tutte e restare non classificato; i lati sono paralleli agli assi, quindi la correlazione tra le feature è ignorata e una classe allungata in diagonale viene rappresentata male.`],
+
+d2:[
+R`Il **MAP** assegna $\mathbf x$ alla classe con probabilità a posteriori massima. Con il teorema di Bayes, togliendo l'evidence che è comune a tutte le classi:`,
+R`$$\mathbf x\in\omega_j\iff P(\omega_j)\,p(\mathbf x\mid\omega_j)\ge P(\omega_i)\,p(\mathbf x\mid\omega_i)\quad\forall i`,
+R`Il criterio **ML** confronta solo le likelihood, $p(\mathbf x\mid\omega_j)\ge p(\mathbf x\mid\omega_i)$: si usa quando le priori non sono note. È il MAP con priori uguali, quindi è un suo caso particolare ed è ottimo solo se le classi sono davvero equiprobabili.`,
+R`A due classi, in termini di likelihood ratio: ML confronta $\frac{p(\mathbf x\mid\omega_1)}{p(\mathbf x\mid\omega_2)}$ con 1, MAP con $\frac{P(\omega_2)}{P(\omega_1)}$.`,
+R`Esempio: due Gaussiane 1-D con la stessa varianza. Con ML la soglia sta dove le due campane si incrociano, a metà tra le medie. Con MAP ogni campana viene moltiplicata per la sua prior: quella della classe più probabile si alza, l'altra si abbassa, e il punto di incrocio si sposta verso la media della classe meno probabile. La regione della classe più frequente si allarga.`,
+R`Numericamente: $P(\omega_1)=0.7$, $P(\omega_2)=0.3$ e in un punto $p(\mathbf x\mid\omega_1)=0.1$, $p(\mathbf x\mid\omega_2)=0.2$. ML sceglie $\omega_2$; MAP confronta $0.07$ con $0.06$ e sceglie $\omega_1$.`],
+
+d3:[
+R`Prendo un classificatore qualsiasi, che divide lo spazio in regioni di decisione $\Re_i$. La probabilità media d'errore è, per ogni classe, la probabilità che un suo campione cada fuori dalla sua regione, pesata con la prior:`,
+R`$$P_e=\sum_{i=1}^CP(\mathbf x\notin\Re_i\mid\omega_i)\,P(\omega_i)`,
+R`Scrivo la probabilità di cadere fuori come uno meno quella di cadere dentro:`,
+R`$$P_e=\sum_iP(\omega_i)\left[1-\int_{\Re_i}p(\mathbf x\mid\omega_i)\,d\mathbf x\right]=1-\sum_i\int_{\Re_i}P(\omega_i)\,p(\mathbf x\mid\omega_i)\,d\mathbf x`,
+R`Minimizzare $P_e$ equivale quindi a massimizzare la somma degli integrali. Ogni punto $\mathbf x$ appartiene a una sola regione e contribuisce con l'integrando di quella regione: la somma è massima se metto ogni punto nella regione in cui $P(\omega_i)\,p(\mathbf x\mid\omega_i)$ è più grande.`,
+R`Questa è esattamente la regola MAP. L'errore che si ottiene è l'**errore di Bayes**: nessun classificatore può fare meglio, se le densità sono quelle vere.`],
+
+d4:[
+R`In teoria è meglio il **MAP**: usa più informazione, le priori oltre alle likelihood, e minimizza la probabilità media d'errore. L'ML è ottimo solo se le classi sono equiprobabili; se le priori sono sbilanciate sbaglia sistematicamente a sfavore della classe più frequente.`,
+R`L'ML ha senso quando le priori non sono note o non sono affidabili: una prior stimata male può fare più danni che non usarla.`,
+R`Il MAP però può non essere il migliore in pratica. La sua ottimalità vale con le densità vere, e io le densità le stimo. Se il modello che ho scelto non contiene la densità vera, per esempio assumo una Gaussiana per una classe bimodale, ho un **errore di approssimazione** che nessuna quantità di dati toglie; a questo si somma l'errore di stima dovuto ai campioni finiti. Il classificatore che ottengo non è più quello di Bayes, e un altro approccio può fare meglio.`,
+R`Inoltre il MAP tratta tutti gli errori allo stesso modo. Se hanno costi diversi il criterio giusto è il rischio minimo, di cui il MAP è un caso particolare.`],
+
+d5:[
+R`MAP e ML minimizzano la probabilità d'errore trattando tutti gli errori allo stesso modo. In molte applicazioni a ogni decisione segue un'**azione** con un costo, e sbagliare in un verso o nell'altro pesa diversamente. La teoria del rischio minimo porta i costi dentro la decisione, e contiene MAP e ML come casi particolari.`,
+R`Ho $C$ classi $\omega_j$ e $R$ azioni $\alpha_i$, che in generale possono essere in numero diverso. La **matrice dei costi** $\Lambda$ è $R\times C$: l'elemento $\lambda_{ij}=\lambda(\alpha_i\mid\omega_j)\ge0$ è il costo di prendere l'azione $\alpha_i$ quando la classe vera è $\omega_j$. Riga uguale a cosa faccio, colonna uguale a come stanno le cose.`,
+R`Esempio dell'incendio: classi fuoco e niente fuoco, azioni chiamo e non chiamo i pompieri. Sulla diagonale zero, perché le azioni corrette non costano. Fuori diagonale il costo di un falso allarme, per esempio mille euro, e quello di un incendio non segnalato, per esempio un milione.`,
+R`Il criterio generale: per ogni azione calcolo il **rischio condizionato**, cioè il costo atteso pesando i costi con le posterior, e scelgo l'azione che lo minimizza.`,
+R`$$R(\alpha_i\mid\mathbf x)=\sum_{j=1}^C\lambda(\alpha_i\mid\omega_j)\,P(\omega_j\mid\mathbf x),\qquad\alpha^*=\arg\min_iR(\alpha_i\mid\mathbf x)`,
+R`Come si conoscono gli elementi della matrice: non si stimano dai dati di training. Li fissa l'applicazione, cioè l'utente o l'esperto del dominio, valutando le conseguenze economiche o pratiche di ogni azione: è conoscenza a priori. Nel caso a due classi conta solo il rapporto tra i costi, non il loro valore assoluto.`],
+
+d6:[
+R`Il **rischio condizionato** dell'azione $\alpha_i$ per un pattern $\mathbf x$ è la perdita attesa: non so quale sia la classe vera, quindi per ognuna prendo il costo che pagherei e lo peso con la probabilità che sia quella.`,
+R`$$R(\alpha_i\mid\mathbf x)=\sum_{j=1}^C\lambda(\alpha_i\mid\omega_j)\,P(\omega_j\mid\mathbf x)`,
+R`La **regola di Bayes** sceglie, per ogni $\mathbf x$, l'azione $\alpha^*$ con rischio condizionato minimo.`,
+R`Il **rischio di Bayes** è il rischio complessivo che ne risulta, cioè il rischio condizionato dell'azione scelta mediato su tutti i possibili $\mathbf x$:`,
+R`$$R^*=\int R(\alpha^*\mid\mathbf x)\,p(\mathbf x)\,d\mathbf x`,
+R`È la migliore prestazione ottenibile: dato che minimizzo l'integrando punto per punto, minimizzo anche l'integrale.`],
+
+d7:[
+R`Classi $\omega_1$ fuoco e $\omega_2$ niente fuoco; azioni $\alpha_1$ chiamo i pompieri e $\alpha_2$ non li chiamo. I due rischi condizionati sono:`,
+R`$$R(\alpha_1\mid\mathbf x)=\lambda_{11}P(\omega_1\mid\mathbf x)+\lambda_{12}P(\omega_2\mid\mathbf x),\qquad R(\alpha_2\mid\mathbf x)=\lambda_{21}P(\omega_1\mid\mathbf x)+\lambda_{22}P(\omega_2\mid\mathbf x)`,
+R`Scelgo $\alpha_1$ se $R(\alpha_1\mid\mathbf x)\le R(\alpha_2\mid\mathbf x)$. Raccolgo le posterior:`,
+R`$$P(\omega_1\mid\mathbf x)\,(\lambda_{21}-\lambda_{11})\ge P(\omega_2\mid\mathbf x)\,(\lambda_{12}-\lambda_{22})`,
+R`Applico il teorema di Bayes, semplifico $p(\mathbf x)$ e divido, tenendo conto che $\lambda_{21}>\lambda_{11}$ perché sbagliare costa più che indovinare:`,
+R`$$\frac{p(\mathbf x\mid\omega_1)}{p(\mathbf x\mid\omega_2)}\ \ge\ \frac{P(\omega_2)}{P(\omega_1)}\cdot\frac{\lambda_{12}-\lambda_{22}}{\lambda_{21}-\lambda_{11}}`,
+R`La regola, scritta in termini delle classi invece che delle azioni, è un test sul **likelihood ratio** contro una soglia fatta di priori e costi.`,
+R`Con i numeri: $\lambda_{12}=10^3$, $\lambda_{21}=10^6$, diagonale nulla. La soglia viene moltiplicata per $10^{-3}$: chiamo i pompieri appena $P(\text{fuoco}\mid\mathbf x)$ supera circa lo 0.1%. Se un sensore dà l'1% di probabilità di fuoco, il MAP direbbe niente fuoco; il rischio minimo confronta 990 euro attesi se chiamo con 10 000 se non chiamo, e chiama.`,
+R`Se le due azioni hanno lo stesso rischio condizionato sono sulla **frontiera di decisione**: il costo atteso è identico, quindi la scelta è indifferente e si risolve per convenzione, per esempio assegnando $\alpha_1$ con il maggiore o uguale.`],
+
+d8:[
+R`Parto dalla regola a due classi del rischio minimo:`,
+R`$$\frac{p(\mathbf x\mid\omega_1)}{p(\mathbf x\mid\omega_2)}\ \ge\ \frac{P(\omega_2)}{P(\omega_1)}\cdot\frac{\lambda_{12}-\lambda_{22}}{\lambda_{21}-\lambda_{11}}`,
+R`Se le azioni corrette non costano e i due errori costano uguale, $\lambda_{11}=\lambda_{22}=0$ e $\lambda_{12}=\lambda_{21}$, il fattore dei costi vale 1 e resta il **MAP**:`,
+R`$$\frac{p(\mathbf x\mid\omega_1)}{p(\mathbf x\mid\omega_2)}\ \ge\ \frac{P(\omega_2)}{P(\omega_1)}`,
+R`Se in più le priori sono uguali la soglia diventa 1 e resta l'**ML**: confronto solo le likelihood.`,
+R`In generale, per qualunque numero di classi, con il costo 0-1 il rischio condizionato è $R(\alpha_i\mid\mathbf x)=1-P(\omega_i\mid\mathbf x)$: minimizzarlo equivale a massimizzare la posterior.`,
+R`Se i costi sono ignoti la scelta naturale è assumerli uguali, e si torna al MAP; se sono ignote anche le priori, all'ML.`,
+R`Il migliore è il rischio minimo, perché è il più generale: usa tutta l'informazione disponibile, cioè likelihood, priori e costi, e raggiunge il rischio di Bayes. MAP e ML sono ottimi solo sotto le loro ipotesi, costi uguali e priori uguali.`],
+
+d9:[
+R`I decision trees sono classificatori non parametrici pensati per dati **nominali**, cioè attributi come colore o forma, per i quali non esiste una metrica. Si classifica con una sequenza di domande: si parte dalla radice, ogni nodo interno fa un test su un attributo, ogni ramo è un esito, e le foglie portano l'etichetta di classe.`,
+R`Per costruirli si usa il framework **CART**, che pone alcune questioni di progetto: quanti split fare in ogni nodo, quale test scegliere, quando fermarsi, se e come potare, che etichetta dare alle foglie.`,
+R`**Numero di split**, o branching factor: ogni decisione divide un sottoinsieme dei dati di training. Con tanti rami per nodo l'albero è basso, ma i dati si frammentano subito in sottoinsiemi piccoli, e le scelte successive si basano su pochi campioni. Con pochi rami, al limite due, l'albero è più profondo ma ogni split lascia più dati ai figli.`,
+R`Qualunque albero con split multipli si può riscrivere come albero binario, solo più profondo. Per questo CART usa di solito split **binari**, con domande sì/no.`,
+R`Il principio guida nella scelta dei test è la semplicità, il rasoio di Occam: preferisco l'albero più compatto che spiega i dati.`],
+
+d10:[
+R`In ogni nodo devo scegliere quale domanda fare. Voglio che i figli siano il più possibile **puri**, cioè che contengano campioni di una sola classe. Lo misuro con l'impurità $i(N)$ del nodo, calcolata dalle frazioni $P(\omega_j)$ di campioni di ogni classe che arrivano al nodo.`,
+R`La più usata è l'**impurità entropica**:`,
+R`$$i(N)=-\sum_jP(\omega_j)\log_2P(\omega_j)`,
+R`Vale zero se tutti i campioni sono della stessa classe ed è massima quando le classi sono equiprobabili: con due classi al 50% vale 1 bit.`,
+R`Le alternative sono l'impurità di **Gini**, $i(N)=1-\sum_jP^2(\omega_j)$, che a due classi è la varianza $P(\omega_1)P(\omega_2)$, e l'impurità di **misclassificazione**, $i(N)=1-\max_jP(\omega_j)$. Hanno lo stesso andamento: nulle per nodi puri, massime per classi equiprobabili.`,
+R`Lo split scelto è quello che massimizza la **riduzione di impurità**, dove $P_L$ è la frazione di campioni che va nel figlio sinistro:`,
+R`$$\Delta i(N)=i(N)-P_L\,i(N_L)-(1-P_L)\,i(N_R)`,
+R`È una scelta greedy: ottimizza il singolo nodo, non l'albero intero.`],
+
+d11:[
+R`Se continuo a dividere finché ogni foglia è pura ottengo errore zero sul training ma un albero enorme che fa overfitting. Se mi fermo troppo presto l'errore resta alto. Ci sono due strategie.`,
+R`**Stopped splitting**, cioè fermarsi prima. I criteri: la cross-validation, fermandosi quando l'errore di validazione smette di calare; una soglia sulla riduzione di impurità, sotto la quale non divido più; un criterio che bilancia complessità dell'albero e accuratezza; un test d'ipotesi per vedere se lo split è statisticamente significativo. Il rischio è fermarsi a un nodo che sembra inutile da dividere ma che avrebbe portato a split molto utili più sotto.`,
+R`**Pruning**, cioè potare dopo. Faccio crescere l'albero fino in fondo e poi considero le coppie di foglie sorelle: se eliminandole, cioè fondendole nel nodo padre, l'impurità aumenta poco, le fondo. Evita il problema di prima e usa tutti i dati, ma costa di più.`,
+R`**Uscita**: a ogni foglia assegno la classe **maggioritaria** tra i campioni di training che ci arrivano. Se la foglia è pura la classe è una sola; altrimenti è la più rappresentata.`],
+
+d12:[
+R`**Pro**. Sono **interpretabili**: ogni percorso dalla radice a una foglia è una regola leggibile, del tipo se il colore è giallo e la forma è sottile allora banana. Sono **veloci**, sia da addestrare sia in classificazione, dove bastano poche domande. Trattano in modo naturale i dati nominali, senza bisogno di una metrica. Ed è facile incorporare conoscenza a priori di un esperto.`,
+R`**Contro**. Tendono all'**overfitting**: se li lascio crescere imparano il training set a memoria, e servono stop o pruning. La costruzione è **greedy**: ogni split è ottimo localmente, ma niente garantisce che l'albero complessivo sia il migliore.`,
+R`Sono **instabili**: una piccola variazione del training set può cambiare uno split in alto e quindi tutto l'albero sotto. Da qui nascono le random forest.`,
+R`Infine gli split sono paralleli agli assi: una frontiera obliqua viene approssimata a scalini e richiede un albero profondo. Lo si risolve con gli alberi multivariati, che testano una combinazione lineare delle feature.`],
+
+d13:[
+R`La random forest nasce per curare l'instabilità degli alberi. Invece di un albero ne addestro molti, rendendoli diversi tra loro in due modi: ognuno vede un campione **bootstrap** del training set, cioè un'estrazione con reinserimento, e a ogni nodo sceglie lo split solo tra un **sottoinsieme casuale** delle feature.`,
+R`L'uscita si decide con il **voto di maggioranza**: ogni albero classifica il campione e vince la classe più votata. Non serve l'unanimità, che anzi lascerebbe quasi tutti i campioni senza decisione.`,
+R`Funziona perché ogni albero preso da solo ha varianza alta, ma gli errori di alberi diversi sono poco correlati: mediandoli la varianza si riduce senza aumentare molto il bias. Il prezzo è l'interpretabilità, perché una foresta non si legge più come una regola.`],
+
+d14:[
+R`Addestrare vuol dire scegliere, nello **spazio delle ipotesi**, cioè tra i modelli che la mia macchina può rappresentare, quello più vicino alla funzione vera, che sta nello **spazio obiettivo**. La macchina è una famiglia di mappe $\mathbf x\mapsto f(\mathbf x,\alpha)$ indicizzate dai parametri $\alpha$; fissare $\alpha$ dà una **macchina addestrata**.`,
+R`L'errore di generalizzazione è la distanza tra la funzione vera e il modello addestrato, e ha due cause.`,
+R`**Errore di approssimazione**: tra la funzione vera e il miglior modello dello spazio delle ipotesi. C'è perché lo spazio delle ipotesi può non contenere la funzione vera, cioè il modello è troppo semplice. Si riduce con un modello più ricco.`,
+R`**Errore di stima**: tra il miglior modello dello spazio e quello che trovo davvero. C'è perché ho dati finiti. Si riduce con più dati o con un modello più semplice.`,
+R`È il compromesso bias-varianza: allargare lo spazio delle ipotesi riduce l'approssimazione ma aumenta la stima, a parità di dati.`,
+R`In formula, il valore atteso dell'errore di una macchina addestrata è il **rischio atteso**, dove $L$ è la loss e $p(\mathbf x,y)$ la distribuzione sconosciuta da cui vengono i dati:`,
+R`$$R(\alpha)=\int L\big(y,f(\mathbf x,\alpha)\big)\,p(\mathbf x,y)\,d\mathbf x\,dy`,
+R`Per esempio $L=\frac12\lvert y-f(\mathbf x,\alpha)\rvert$ con etichette $\pm1$ vale 0 se classifico giusto e 1 se sbaglio, e allora $R$ è la probabilità d'errore. Il problema è che $p(\mathbf x,y)$ non la conosco, quindi $R$ non si può calcolare.`],
+
+d15:[
+R`Dato che il rischio atteso richiede la distribuzione $p(\mathbf x,y)$, che è ignota, lo sostituisco con la perdita media misurata su un insieme finito di $N$ campioni:`,
+R`$$R_{emp}(\alpha)=\frac1N\sum_{i=1}^NL\big(y_i,f(\mathbf x_i,\alpha)\big)`,
+R`Con la loss 0-1 è semplicemente il tasso d'errore sui campioni.`,
+R`È una buona approssimazione dell'errore di generalizzazione solo se $N$ è molto grande, per la legge dei grandi numeri.`,
+R`Calcolato sul training set è **ottimista**: i parametri sono stati scelti proprio per renderlo piccolo su quei dati. Un albero cresciuto fino in fondo ha rischio empirico zero ma può generalizzare male. Per questo l'errore va stimato su dati non usati in addestramento, con le procedure di valutazione.`],
+
+d16:[
+R`Il rischio vero non si può calcolare e quello empirico sul training è ottimista, quindi serve stimare l'accuratezza su dati che la macchina non ha visto. Serve a tre cose: regolare gli **iperparametri**, valutare quanto è efficace la macchina addestrata, e fare **confronti statistici** tra macchine diverse.`,
+R`**Hold-out**: divido una sola volta i dati, per esempio 70% per il training e 30% per il test. È il più semplice e costa un solo addestramento. Però la stima dipende da come è capitata la divisione, quindi è rumorosa, e spreca dati: il 30% non viene usato per imparare.`,
+R`**Leave-one-out**: è un k-fold con $k=N$. Addestro su $N-1$ campioni e testo sull'unico escluso, e ripeto per ogni campione; l'accuratezza è la media degli $N$ esiti. Usa quasi tutti i dati per il training, quindi ha pochissimo bias, ed è esaustivo: non c'è casualità nella divisione. Costa $N$ addestramenti, quindi è adatto a dataset piccoli.`],
+
+d17:[
+R`La cross-validation stima l'errore di generalizzazione ripetendo più volte la divisione tra training e test. Si classifica in tre famiglie.`,
+R`**Esaustiva**: prova tutte le divisioni possibili di un certo tipo. L'esempio è il leave-one-out, in cui ogni campione fa da test una volta.`,
+R`**Non esaustiva**: ne prova solo alcune. L'hold-out fa una sola divisione. Il **k-fold** divide i dati in $k$ parti, addestra su $k-1$ e testa sulla rimanente, a rotazione, e fa la media delle $k$ accuratezze. Il Monte-Carlo ripete molte volte un hold-out casuale.`,
+R`**Annidata**, k×l-fold: un ciclo esterno k-fold stima l'accuratezza; dentro ogni training esterno, un ciclo interno l-fold sceglie gli iperparametri. Serve perché, se scelgo gli iperparametri guardando l'accuratezza di un k-fold e poi riporto quella stessa accuratezza, la stima è ottimista.`,
+R`Il k-fold è preferito all'hold-out per tre motivi. Ogni campione viene usato sia per il training sia per il test, esattamente una volta, quindi non spreco dati. La stima è una media su $k$ prove, quindi dipende molto meno dalla divisione ed è meno rumorosa. E le $k$ accuratezze danno anche un'idea della variabilità, utile per il T-test. Il prezzo sono $k$ addestramenti; i valori tipici sono $k=5$ o $10$.`],
+
+d18:[
+R`Un classificatore binario decide tra due ipotesi: $H_0$, la classe negativa, e $H_1$, la positiva. Disegno le due densità condizionate come due Gaussiane 1-D, quella di $H_0$ a sinistra e quella di $H_1$ a destra, parzialmente sovrapposte, e una soglia: a destra decido positivo, a sinistra negativo.`,
+R`Le aree danno quattro probabilità. L'area di $H_1$ a destra della soglia è la probabilità di **detection** $P_D$; quella a sinistra è la probabilità di **mancato allarme** $P_M$. L'area di $H_0$ a destra della soglia è la probabilità di **falso allarme** $P_F$; quella a sinistra è il corretto rigetto $P_C$. Valgono $P_D+P_M=1$ e $P_C+P_F=1$.`,
+R`Contando i campioni di test ottengo la **confusion matrix** 2×2, con le classi vere sulle righe e quelle predette sulle colonne. **TP**: positivi classificati positivi. **FN**: positivi classificati negativi, i mancati allarmi. **FP**: negativi classificati positivi, i falsi allarmi. **TN**: negativi classificati negativi.`,
+R`Le frequenze stimano le probabilità: il tasso di veri positivi $\frac{TP}{TP+FN}$ stima $P_D$, il tasso di falsi positivi $\frac{FP}{FP+TN}$ stima $P_F$.`,
+R`Graficamente, spostando la soglia a destra calano i falsi allarmi ma aumentano i mancati allarmi: le due aree di errore non si possono ridurre insieme senza separare di più le campane.`],
+
+d19:[
+R`$$\text{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}`,
+R`È la frazione di campioni classificati correttamente. Con classi sbilanciate inganna: se il 99% dei campioni è negativo, dire sempre negativo dà il 99%.`,
+R`$$\text{Precision}=\frac{TP}{TP+FP}\qquad\text{Recall}=\frac{TP}{TP+FN}`,
+R`La **precision** dice, tra quelli che ho dichiarato positivi, quanti lo sono davvero: cala con i falsi allarmi. La **recall**, o sensitivity, dice, tra i positivi veri, quanti ne ho trovati: è la probabilità di detection, e cala con i mancati allarmi.`,
+R`$$\text{Specificity}=\frac{TN}{TN+FP}\qquad F_1=\frac{2\,P\,R}{P+R}`,
+R`La **specificity** è la recall della classe negativa, uno meno il tasso di falsi allarmi. L'**F1** è la media armonica di precision e recall: è alta solo se lo sono entrambe. La versione generale $F_\beta=\frac{(1+\beta^2)PR}{\beta^2P+R}$ dà più peso alla recall se $\beta>1$.`],
+
+d20:[
+R`Con $C$ classi la confusion matrix è $C\times C$: l'elemento $N_{ij}$ è il numero di campioni della classe vera $\omega_i$ classificati come $\omega_j$. Sulla diagonale ci sono i corretti, fuori diagonale gli errori, e si vede subito quali classi si confondono tra loro.`,
+R`$$OA=\frac{\sum_iN_{ii}}{\sum_{i,j}N_{ij}}\qquad\text{Acc}(\omega_i)=\frac{N_{ii}}{\sum_jN_{ij}}\qquad AA=\frac1C\sum_{i=1}^C\text{Acc}(\omega_i)`,
+R`L'**overall accuracy** è la somma della diagonale divisa per il totale: la frazione di campioni corretti. L'accuratezza **per classe** è l'elemento diagonale diviso per il totale della riga. L'**average accuracy** è la media delle accuratezze per classe.`,
+R`La differenza conta con classi sbilanciate. L'OA è dominata dalle classi numerose; nell'AA ogni classe pesa uguale. Se l'OA è alta e l'AA bassa vuol dire che le classi piccole vengono classificate male.`],
+
+d21:[
+R`La curva ROC descrive un classificatore binario al variare della **soglia** di decisione. In ascissa c'è il tasso di falsi positivi, cioè la probabilità di falso allarme $P_F$; in ordinata il tasso di veri positivi, cioè la probabilità di detection $P_D$.`,
+R`Esempio con due Gaussiane 1-D: $H_0\sim\mathcal N(0,\sigma^2)$ e $H_1\sim\mathcal N(m,\sigma^2)$. Per ogni soglia, $P_F$ è l'area di $H_0$ a destra della soglia e $P_D$ l'area di $H_1$ a destra. Con la soglia tutta a destra sono entrambe zero, punto $(0,0)$; facendola scorrere verso sinistra crescono entrambe, fino al punto $(1,1)$.`,
+R`La forma dipende solo dalle due densità condizionate, non dalle priori né dai costi: quelli servono a scegliere il **punto di lavoro** sulla curva. Nel caso Gaussiano tutto è riassunto dal parametro $h=m/\sigma$: più le campane sono separate, più la curva si avvicina all'angolo in alto a sinistra, che è il classificatore ideale con $P_D=1$ e $P_F=0$.`,
+R`La diagonale corrisponde a decidere a caso, cioè a densità completamente sovrapposte.`,
+R`L'**AUC** è l'area sotto la curva e la riassume in un numero: 0.5 per il caso, 1 per il classificatore perfetto. Permette di confrontare classificatori indipendentemente dalla soglia.`],
+
+d22:[
+R`Il problema: due classificatori hanno accuratezze diverse sugli stessi dati, e voglio sapere se la differenza è reale o dovuta al caso.`,
+R`Faccio una k-fold cross-validation usando gli **stessi fold** per entrambi. Per ogni fold $i$ ho le due accuratezze e calcolo la differenza $\Delta_i=A_{1i}-A_{2i}$. Poi media e varianza campionaria delle differenze:`,
+R`$$\bar\Delta=\frac1k\sum_{i=1}^k\Delta_i,\qquad\mathrm{Var}(\Delta)=\frac1{k-1}\sum_{i=1}^k(\Delta_i-\bar\Delta)^2`,
+R`L'ipotesi nulla $H_0$ è che i due classificatori siano equivalenti, cioè che la differenza media vera sia zero. Assumendo le $\Delta_i$ Gaussiane, la statistica`,
+R`$$T=\frac{\bar\Delta}{\sqrt{\mathrm{Var}(\Delta)/k}}`,
+R`segue una distribuzione t di Student con $k-1$ gradi di libertà.`,
+R`Decisione: fisso un livello di significatività, di solito il 5%, e leggo dalla tabella il valore critico $T_c$; con $k=5$, quindi 4 gradi di libertà, è 2.776. Se $\lvert T\rvert>T_c$ rifiuto $H_0$: la differenza è statisticamente significativa. Altrimenti non posso dire che i due classificatori siano diversi.`,
+R`L'alternativa è il test di McNemar, che lavora su un solo test set contando i campioni su cui i due classificatori sono in disaccordo, e non assume nessuna distribuzione.`]
+};
+
+/* ---------------------------------------------------------------- helpers */
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tex(s, display){
+  if (window.katex){
+    try { return katex.renderToString(s, {output:'mathml', displayMode:!!display, throwOnError:false, strict:false}); } catch(e){}
+  }
+  return '<code class="tex">' + esc(s) + '</code>';
+}
+function rich(s){
+  return s.split('$').map((p,i) => i%2 ? tex(p) : esc(p).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')).join('');
+}
+const plain = s => s.replace(/\*\*/g,'').toLowerCase();
+
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const secById = Object.fromEntries(SEC.map(s => [s.id, s]));
+NODES.forEach(n => { n.ch = secById[n.s].ch; n.hay = plain([n.t, n.q, ...n.a].join(' ')); n.links = []; });
+LINKS.forEach((l,i) => { byId[l[0]].links.push({to:l[1], why:l[2], i}); byId[l[1]].links.push({to:l[0], why:l[2], i}); });
+
+/* ---------------------------------------------------------------- state */
+const KEY = 'ml-m1p1-map-v1';
+let status = {};
+try { status = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ status = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(status)); } catch(e){} };
+
+let selected = null, hover = null, revealed = false, filter = 'all', query = '';
+const ST = [['ok','Lo so','✓'],['mid','Incerto','~'],['bad','Non lo so','×']];
+const stGlyph = {ok:'✓', mid:'~', bad:'×'};
+
+/* ---------------------------------------------------------------- build map */
+const cols = $('#cols'), wires = $('#wires'), inner = $('#inner');
+const nodeEl = {}, pathEl = [];
+
+CH.forEach(c => {
+  const col = document.createElement('section');
+  col.className = 'col'; col.style.setProperty('--cc', `var(--c${c.id})`); col.dataset.ch = c.id;
+  col.innerHTML = `<div class="col-head"><div class="col-num">${c.id}</div><div class="col-title">${esc(c.t)}</div>
+    <div class="col-sub" id="sub${c.id}"></div><div class="meter" id="meter${c.id}"></div></div>`;
+  SEC.filter(s => s.ch === c.id).forEach(s => {
+    const box = document.createElement('div'); box.className = 'sec';
+    box.innerHTML = `<div class="sec-title">${esc(s.t)}</div>`;
+    NODES.filter(n => n.s === s.id).forEach(n => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'node'; b.dataset.id = n.id;
+      b.innerHTML = `<span class="mark"></span><span class="lbl">${esc(n.t)}</span><span class="deg" title="Collegamenti">${n.links.length || ''}</span>`;
+      b.addEventListener('click', () => select(n.id));
+      b.addEventListener('mouseenter', () => { hover = n.id; paint(); });
+      b.addEventListener('mouseleave', () => { hover = null; paint(); });
+      b.addEventListener('focus', () => { hover = n.id; paint(); });
+      b.addEventListener('blur', () => { hover = null; paint(); });
+      nodeEl[n.id] = b; box.appendChild(b);
+    });
+    col.appendChild(box);
+  });
+  cols.appendChild(col);
+});
+
+LINKS.forEach(() => {
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  wires.appendChild(p); pathEl.push(p);
+});
+
+function layout(){
+  const o = inner.getBoundingClientRect();
+  const box = id => { const r = nodeEl[id].getBoundingClientRect();
+    return {l:r.left-o.left, r:r.right-o.left, y:r.top-o.top+r.height/2}; };
+  LINKS.forEach((l,i) => {
+    let a = box(l[0]), b = box(l[1]), d;
+    if (Math.abs(a.l - b.l) < 12){
+      const k = 20 + Math.min(26, Math.abs(a.y-b.y)/10);
+      d = `M${a.r},${a.y} C${a.r+k},${a.y} ${b.r+k},${b.y} ${b.r},${b.y}`;
+    } else {
+      if (a.l > b.l) [a,b] = [b,a];
+      const dx = (b.l - a.r) * 0.45;
+      d = `M${a.r},${a.y} C${a.r+dx},${a.y} ${b.l-dx},${b.y} ${b.l},${b.y}`;
+    }
+    pathEl[i].setAttribute('d', d);
+  });
+}
+
+/* ---------------------------------------------------------------- paint */
+function matches(n){
+  const st = status[n.id] || 'none';
+  if (filter !== 'all' && st !== filter) return false;
+  if (query && !n.hay.includes(query)) return false;
+  return true;
+}
+function paint(){
+  const act = hover || selected;
+  const nb = new Set(act ? byId[act].links.map(l => l.to) : []);
+  const on = new Set(act ? byId[act].links.map(l => l.i) : []);
+  NODES.forEach(n => {
+    const el = nodeEl[n.id], st = status[n.id];
+    if (st) el.dataset.st = st; else delete el.dataset.st;
+    el.querySelector('.mark').textContent = st ? stGlyph[st] : '';
+    el.classList.toggle('sel', n.id === selected);
+    el.classList.toggle('nb', !!act && nb.has(n.id));
+    el.classList.toggle('dim', !matches(n) || (!!act && n.id !== act && !nb.has(n.id)));
+  });
+  wires.classList.toggle('active', !!act);
+  wires.classList.toggle('focus', !$('#wiresAll').checked);
+  pathEl.forEach((p,i) => p.classList.toggle('on', on.has(i)));
+}
+function counts(list){
+  const c = {ok:0, mid:0, bad:0, none:0};
+  list.forEach(n => c[status[n.id] || 'none']++);
+  return c;
+}
+function paintStats(){
+  const c = counts(NODES), tot = NODES.length;
+  const items = [['all','Tutti',tot,''],['ok','Lo so',c.ok,'ok'],['mid','Incerto',c.mid,'mid'],['bad','Non lo so',c.bad,'bad'],['none','Da valutare',c.none,'']];
+  $('#filters').innerHTML = items.map(([k,l,v,cls]) =>
+    `<button type="button" class="chip" data-f="${k}" aria-pressed="${filter===k}">${k==='all'?'':`<span class="dot ${cls}"></span>`}${l} <b>${v}</b></button>`).join('');
+  CH.forEach(ch => {
+    const list = NODES.filter(n => n.ch === ch.id), k = counts(list), t = list.length;
+    $('#sub'+ch.id).textContent = `${ch.k} · ${k.ok}/${t}`;
+    $('#meter'+ch.id).innerHTML = ['ok','mid','bad'].map(s => `<i class="${s}" style="width:${100*k[s]/t}%"></i>`).join('');
+  });
+}
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f; paintStats(); paint();
+});
+
+/* ---------------------------------------------------------------- panel */
+const panel = $('#panel');
+function renderPanel(){
+  if (!selected){
+    const cross = LINKS.filter(l => byId[l[0]].ch !== byId[l[1]].ch).length;
+    panel.style.removeProperty('--cc');
+    panel.innerHTML = `<div class="intro">
+      <h2>${NODES.length} argomenti, ${LINKS.length} collegamenti</h2>
+      <p>Scorri le quattro colonne e fermati su ogni argomento: sapresti rispondere alla domanda? Clicca per vederla, rispondi ad alta voce, poi controlla e segna com'è andata.</p>
+      <p>${cross} collegamenti attraversano i capitoli. Passa sopra un argomento per vedere a cosa si aggancia.</p>
+      <p>In alto, <strong>Domande d'esame</strong> raccoglie le ${QS.length} domande d'orale degli anni scorsi, senza ripetizioni.</p>
+      <div class="row" style="margin-top:4px"><button class="btn primary" type="button" data-act="next">Inizia il ripasso</button></div>
+      <h3>Legenda</h3>
+      <div class="legend">
+        <span class="dot"></span><span>Da valutare</span>
+        <span class="dot ok"></span><span>Lo so</span>
+        <span class="dot mid"></span><span>Incerto, da ripassare</span>
+        <span class="dot bad"></span><span>Non lo so</span>
+        <span class="ln"></span><span>Collegamento tra due argomenti</span>
+        <span class="lb"></span><span>Argomento collegato a quello attivo</span>
+      </div>
+      <h3>Tastiera</h3>
+      <div class="keys">
+        <kbd>N</kbd><span>prossima domanda (prima quelle non sapute)</span>
+        <kbd>Spazio</kbd><span>mostra la risposta</span>
+        <kbd>1</kbd><span>lo so</span><kbd>2</kbd><span>incerto</span><kbd>3</kbd><span>non lo so</span>
+        <kbd>Esc</kbd><span>chiudi l'argomento</span>
+      </div>
+      <p class="note">Le valutazioni restano salvate in questo browser.</p>
+    </div>`;
+    return;
+  }
+  const n = byId[selected], s = secById[n.s], st = status[n.id];
+  const open = revealed || $('#openAns').checked;
+  panel.style.setProperty('--cc', `var(--c${n.ch})`);
+  let h = `<span class="tag">Capitolo ${n.ch} · ${esc(s.t)}</span><h2>${esc(n.t)}</h2><p class="q">${rich(n.q)}</p>`;
+  if (!open){
+    h += `<button class="btn primary" type="button" data-act="reveal">Mostra risposta</button>
+      <p class="hint">Rispondi ad alta voce prima di guardare. Prova anche a dire a cosa si collega: ${n.links.length} ${n.links.length===1?'collegamento':'collegamenti'}.</p>`;
+  } else {
+    if (n.f) h += n.f.map(f => `<div class="formula">${tex(f,true)}</div>`).join('');
+    h += `<ul class="ans">${n.a.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`;
+  }
+  h += `<div class="rate" role="group" aria-label="Come è andata">` + ST.map(([k,l],i) =>
+    `<button type="button" class="r-${k}" data-rate="${k}" aria-pressed="${st===k}">${l} <kbd>${i+1}</kbd></button>`).join('') + `</div>`;
+  if (open && n.links.length){
+    h += `<h3>Si collega a</h3><ul class="links">` + n.links.map(l => { const t = byId[l.to];
+      return `<li><button type="button" data-go="${t.id}" style="--cc:var(--c${t.ch})"><span class="lt">${esc(t.t)}</span><span class="lc">Cap. ${t.ch}</span><span class="lw">${rich(l.why)}</span></button></li>`; }).join('') + `</ul>`;
+  }
+  if (open && n.asked){
+    h += `<h3>Chiesto all'orale</h3><ul class="asked">` + n.asked.map(q =>
+      `<li><span>${rich(q.t)}</span><span class="times${q.n.length>=4?' hot':''}">${q.n.length===1?'1 volta':q.n.length+' volte'}</span></li>`).join('') + `</ul>`;
+  }
+  h += `<div class="row"><button class="btn" type="button" data-act="next">Prossima domanda</button><button class="btn quiet" type="button" data-act="close">Chiudi</button></div>
+    <p class="note">Appunti: ${esc(s.note)}</p>`;
+  panel.innerHTML = h;
+  panel.scrollTop = 0;
+}
+panel.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.act === 'reveal'){ revealed = true; renderPanel(); }
+  else if (b.dataset.act === 'next') next();
+  else if (b.dataset.act === 'close') select(null);
+  else if (b.dataset.rate) rate(b.dataset.rate);
+  else if (b.dataset.go) select(b.dataset.go, true);
+});
+panel.addEventListener('mouseover', e => { const b = e.target.closest('[data-go]'); if (b) nodeEl[b.dataset.go].classList.add('sel'); });
+panel.addEventListener('mouseout', e => { const b = e.target.closest('[data-go]'); if (b && b.dataset.go !== selected) nodeEl[b.dataset.go].classList.remove('sel'); });
+
+function select(id, scroll){
+  selected = id; revealed = false; hover = null;
+  paint(); renderPanel();
+  if (id && scroll) nodeEl[id].scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'});
+}
+function rate(k){
+  if (!selected) return;
+  if (status[selected] === k) delete status[selected]; else status[selected] = k;
+  save(); paintStats(); paint(); renderPanel();
+}
+function next(){
+  const w = {bad:4, none:3, mid:2, ok:0};
+  let pool = NODES.filter(n => n.id !== selected && w[status[n.id] || 'none'] > 0);
+  if (!pool.length) pool = NODES.filter(n => n.id !== selected);
+  const tot = pool.reduce((s,n) => s + (w[status[n.id] || 'none'] || 1), 0);
+  let r = Math.random() * tot, pick = pool[0];
+  for (const n of pool){ r -= (w[status[n.id] || 'none'] || 1); if (r <= 0){ pick = n; break; } }
+  select(pick.id, true);
+}
+
+/* ---------------------------------------------------------------- exam view */
+QS.forEach(q => { q.hay = plain(q.t); q.k.forEach(id => (byId[id].asked = byId[id].asked || []).push(q)); });
+const NEXT = {undefined:'ok', ok:'mid', mid:'bad', bad:undefined};
+const openQ = new Set();
+const ansHtml = id => (ANS[id] || []).map(x => x.startsWith('$$') ? `<div class="formula">${tex(x.slice(2), true)}</div>` : `<p>${rich(x)}</p>`).join('');
+function reExam(){ const t = $('#exam').scrollTop; renderExam(); $('#exam').scrollTop = t; }
+function renderExam(){
+  const all = $('#openAns').checked;
+  const hot = $('#hotFirst').checked;
+  $('#examTitle').textContent = `${QS.length} domande d'orale, senza ripetizioni`;
+  $('#examList').innerHTML = CH.map(c => {
+    let list = QS.filter(q => q.ch === c.id);
+    if (hot) list = list.slice().sort((a,b) => b.n.length - a.n.length);
+    const done = list.filter(q => status['q_'+q.id] === 'ok').length;
+    return `<section class="exam-ch" style="--cc:var(--c${c.id})"><h3><b>${c.id}</b>${esc(c.t)}<span>${done}/${list.length} sapute</span></h3><div class="qlist">` +
+      list.map(q => { const st = status['q_'+q.id];
+        return `<div class="qrow" data-q="${q.id}"${st?` data-st="${st}"`:''}${query && !q.hay.includes(query)?' hidden':''}>
+          <button type="button" class="qmark" data-cycle="${q.id}" aria-label="Segna: lo so, incerto, non lo so">${st?stGlyph[st]:''}</button>
+          <div><div class="qtext">${rich(q.t)}</div><div class="qtags">${q.k.map(id =>
+            `<button type="button" class="qtag" data-go="${id}" style="--cc:var(--c${byId[id].ch})">${esc(byId[id].t)}</button>`).join('')}${all?'':`<button type="button" class="qshow" data-ans="${q.id}" aria-expanded="${openQ.has(q.id)}">${openQ.has(q.id)?'Nascondi risposta':'Mostra risposta'}</button>`}</div></div>
+          <span class="times${q.n.length>=4?' hot':''}" title="Resoconti n. ${q.n.join(', ')} del PDF">${q.n.length===1?'1 volta':q.n.length+' volte'}</span>
+          ${all || openQ.has(q.id) ? `<div class="qans">${ansHtml(q.id)}</div>` : ''}
+        </div>`; }).join('') + `</div></section>`;
+  }).join('');
+}
+$('#examList').addEventListener('click', e => {
+  const c = e.target.closest('[data-cycle]'), g = e.target.closest('[data-go]'), a = e.target.closest('[data-ans]');
+  if (a){ const id = a.dataset.ans; if (openQ.has(id)) openQ.delete(id); else openQ.add(id); reExam(); }
+  else if (c){ const key = 'q_'+c.dataset.cycle, nx = NEXT[status[key]];
+    if (nx) status[key] = nx; else delete status[key];
+    save(); const top = $('#exam').scrollTop; renderExam(); $('#exam').scrollTop = top; }
+  else if (g) select(g.dataset.go);
+});
+$('#hotFirst').addEventListener('change', renderExam);
+let view = 'map';
+function setView(v){
+  view = v;
+  document.body.classList.toggle('exam-on', v === 'exam');
+  $('#map').hidden = v !== 'map'; $('#exam').hidden = v !== 'exam';
+  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  if (v === 'exam') renderExam(); else layout();
+}
+document.querySelector('.views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+
+/* ---------------------------------------------------------------- controls */
+$('#quiz').addEventListener('click', next);
+$('#search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); paint(); if (view === 'exam') renderExam(); });
+$('#wiresAll').addEventListener('change', paint);
+$('#openAns').addEventListener('change', () => { renderPanel(); if (view === 'exam') reExam(); });
+let armed = 0;
+$('#reset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (Date.now() - armed < 3500){ status = {}; save(); armed = 0; b.textContent = 'Azzera'; paintStats(); paint(); renderPanel(); if (view === 'exam') renderExam(); return; }
+  armed = Date.now(); b.textContent = 'Azzerare tutto? Clicca ancora';
+  setTimeout(() => { if (armed && Date.now() - armed >= 3400){ armed = 0; b.textContent = 'Azzera'; } }, 3500);
+});
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT'){ if (e.key === 'Escape') e.target.blur(); return; }
+  const k = e.key.toLowerCase();
+  if (k === 'n'){ next(); e.preventDefault(); }
+  else if (k === 'escape') select(null);
+  else if (selected && (k === '1' || k === '2' || k === '3')) rate(ST[+k-1][0]);
+  else if (selected && k === ' ' && tag !== 'BUTTON'){ revealed = true; renderPanel(); e.preventDefault(); }
+});
+
+/* ---------------------------------------------------------------- go */
+paintStats(); paint(); renderPanel(); layout();
+if (location.hash === '#domande') setView('exam');
+if (window.ResizeObserver) new ResizeObserver(layout).observe(inner);
+window.addEventListener('resize', layout);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+</script>
+</body>
+</html>

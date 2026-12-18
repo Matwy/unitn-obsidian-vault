@@ -1,0 +1,62 @@
+.uts-popup {
+	position: fixed;
+	z-index: var(--layer-popover, 30);
+	max-width: 420px;
+	min-width: 160px;
+	padding: 6px 10px 10px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m, 8px);
+	box-shadow: var(--shadow-s);
+	font-size: var(--font-ui-small);
+	line-height: 1.45;
+}
+
+.uts-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.uts-lang {
+	font-size: var(--font-ui-smaller);
+	font-weight: 600;
+	color: var(--text-muted);
+	letter-spacing: 0.04em;
+}
+
+.uts-actions {
+	display: flex;
+	gap: 2px;
+}
+
+.uts-popup .uts-btn {
+	padding: 2px;
+	height: auto;
+	background: transparent;
+	box-shadow: none;
+}
+
+.uts-popup .uts-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.uts-body {
+	max-height: 260px;
+	overflow-y: auto;
+	white-space: pre-wrap;
+	user-select: text;
+}
+
+.uts-body.uts-loading {
+	color: var(--text-faint);
+	font-style: italic;
+}
+
+.uts-body.uts-error {
+	color: var(--text-error);
+}

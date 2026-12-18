@@ -1,21 +1,10 @@
 [
   "obsidian-vimrc-support",
-  "obsidian-relative-line-numbers",
-  "oz-image-plugin",
-  "syncthing-integration",
   "templater-obsidian",
-  "obsidian-projects",
-  "dataview",
-  "chronology",
   "obsidian-style-settings",
-  "table-editor-obsidian",
   "obsidian-icon-folder",
-  "obsidian-mind-map",
-  "omnisearch",
-  "obsidian-image-toolkit",
   "quick-latex",
-  "obsidian-tasks-plugin",
-  "obsidian-pandoc",
-  "image-converter",
-  "better-export-pdf"
+  "realclaudian",
+  "lazy-plugins",
+  "unitn-selection-translate"
 ]

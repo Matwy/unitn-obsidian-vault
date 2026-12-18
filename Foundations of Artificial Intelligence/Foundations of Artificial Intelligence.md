@@ -10,11 +10,21 @@ Materia: "[[Foundations of Artificial Intelligence]]"
 - lab cartella drive https://drive.google.com/drive/folders/1NrASNmMTaJI1lG6UHCPYTqxHDNQY5oCt
 ### Slides
 - https://disi.unitn.it/rseba/DIDATTICA/
-- [[00-course-intro.pdf]]
-- [[01-AI-intro.pdf]]
-- [[02-IntelligentAgents.pdf]]
-- [[03-search.pdf]]
-- [[00-course-intro.pdf#page=13&selection=0,0,0,21|00-course-intro, pagina 13]]
+- [[HANDOUTS-00-course-intro.pdf]]
+- [[HANDOUTS-01-AI-intro.pdf]]
+- [[HANDOUTS-02-IntelligentAgents.pdf]] → appunti: [[00 Indice Chapter 02]]
+- [[HANDOUTS-03-search.pdf]] → appunti: [[00 Indice FAI Chapter 03]]
+- [[HANDOUTS-04-beyond-classicalsearch.pdf]] → appunti: [[00 Indice Chapter 04]]
+- [[HANDOUTS-05-CSPs.pdf]] → appunti: [[00 Indice Chapter 05]]
+- [[HANDOUTS-06-AdversarialSearch.pdf]] → appunti: [[00 Indice Chapter 06]]
+- [[HANDOUTS-07-logical-agents.pdf]]
+- [[HANDOUTS-08-FOL.pdf]]
+- [[HANDOUTS-09-FOL-inference.pdf]]
+- [[HANDOUTS-10-KnowledgeRepresentation.pdf]]
+- [[HANDOUTS-11-Planning.pdf]]
+- Versioni con animazioni in `Slides/Originali/`
+- Schema degli "oggetti" degli pseudocodici → [[Framework UML - Problem, Node, CSP, Game]]
+- [[HANDOUTS-00-course-intro.pdf#page=10|00-course-intro, slide 10]]
 
 # Lezione 2 
 ## Agents and Environments
@@ -104,8 +114,8 @@ Materia: "[[Foundations of Artificial Intelligence]]"
 - **Lowest level of abstraction**
 
 # Lezione 3
-> Slides: [[03-search.pdf#page=4|03-search, pagine 4–42]]
-> Seguito (pag. 22–109: tree/graph search, UCS, DLS/IDS, A*, euristiche) → [[03 Problem Solving as Search]]
+> Slides: [[HANDOUTS-03-search.pdf#page=4|03-search, slide 4–21]]
+> Seguito (slide 22–110: tree/graph search, UCS, DLS/IDS, A*, euristiche) → [[03 Problem Solving as Search]]
 
 ## Problem Solving as Search
 - **Idea**: formulare un problema come **ricerca in uno spazio di stati** (*state space*)

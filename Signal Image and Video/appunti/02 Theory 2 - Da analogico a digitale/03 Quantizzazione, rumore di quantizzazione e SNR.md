@@ -27,6 +27,7 @@ $$
 
 Nella figura: le soglie in ingresso sono in $\pm\Delta, \pm 2\Delta, \pm 3\Delta,\dots$ e i livelli di uscita sono in $\pm\Delta/2, \pm 3\Delta/2, \pm 5\Delta/2,\dots$ (i livelli stanno **a metà** di ogni intervallo, così l'errore massimo è $\Delta/2$).
 
+
 ## Errore di quantizzazione ([[02-theory-2.pdf#page=18|slide 18]])
 Prendendo un singolo gradino della funzione, l'**errore** in funzione dell'ingresso è un'**onda a dente di sega** (*sawtooth*) che oscilla tra $-\Delta/2$ e $+\Delta/2$:
 $$

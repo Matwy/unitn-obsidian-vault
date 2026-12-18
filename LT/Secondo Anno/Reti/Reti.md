@@ -13,6 +13,21 @@ Materia: "[[Reti]]"
 - [[reti4-5.pdf]]
 - [[reti6.pdf]]
 
-```dataview
-TABLE file.ctime as "Created" FROM "Primo\ Anno /Reti" SORT file.ctime DESC 
+```base
+filters:
+  and:
+    - file.inFolder("LT/Secondo Anno/Reti")
+    - file.ext == "md"
+properties:
+  file.ctime:
+    displayName: Created
+views:
+  - type: table
+    name: Reti
+    order:
+      - file.name
+      - file.ctime
+    sort:
+      - property: file.ctime
+        direction: DESC
 ```

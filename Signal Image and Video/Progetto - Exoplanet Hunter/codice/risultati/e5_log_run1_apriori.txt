@@ -1,0 +1,24 @@
+Kepler-1 (TrES-2)    truth=pianeta         pred=falso positivo  P=2.4706 SDE=128.2 SNR=7159.4 depth=10524ppm oe=4.5 sec=6.8 match=K00001.01 [pari/dispari 4.5σ, secondaria 6.8σ] bls 57s
+Kepler-10            truth=pianeta         pred=pianeta         P=0.8375 SDE=107.6 SNR=211.7 depth=178ppm oe=2.1 sec=0.5 match=K00072.01 [transito pulito] bls 53s
+[KIC 8700771] 18 files, 66864 samples, search 19.4s, download/load 25.3s
+Kepler-806           truth=pianeta         pred=pianeta         P=8.0922 SDE=80.3 SNR=31.0 depth=49ppm oe=2.2 sec=0.6 match=K01283.01 [transito pulito] bls 56s
+[KIC 11811193] 18 files, 66864 samples, search 6.8s, download/load 27.3s
+Kepler-1163          truth=pianeta         pred=pianeta         P=6.1179 SDE=70.1 SNR=23.8 depth=48ppm oe=0.2 sec=1.1 match=K02260.01 [transito pulito] bls 54s
+[KIC 9071386] 18 files, 66864 samples, search 20.9s, download/load 25.8s
+KOI-23               truth=falso positivo  pred=falso positivo  P=4.6932 SDE=88.8 SNR=4576.7 depth=13430ppm oe=8.3 sec=108.0 match=K00023.01 [pari/dispari 8.3σ, secondaria 108.0σ] bls 52s
+[KIC 10960993] 18 files, 66864 samples, search 22.4s, download/load 30.3s
+KOI-1284             truth=falso positivo  pred=falso positivo  P=1.5585 SDE=100.2 SNR=2518.7 depth=7517ppm oe=543.9 sec=-4.4 match=K01284.01 ×0.5 [pari/dispari 543.9σ] bls 55s
+[KIC 7255336] 18 files, 66864 samples, search 17.8s, download/load 29.2s
+KOI-19               truth=falso positivo  pred=falso positivo  P=1.2032 SDE=127.9 SNR=754.2 depth=1935ppm oe=19.6 sec=30.0 match=K00019.01 [pari/dispari 19.6σ, secondaria 30.0σ] bls 54s
+[KIC 7700871] 18 files, 66864 samples, search 7.7s, download/load 32.4s
+KOI-88               truth=falso positivo  pred=falso positivo  P=2.5899 SDE=95.3 SNR=72.8 depth=77ppm oe=7.5 sec=1.6 match=K00088.01 ×0.5 [pari/dispari 7.5σ] bls 54s
+[KIC 10972507] 18 files, 66864 samples, search 17.8s, download/load 27.3s
+KIC 10972507         truth=nessun segnale  pred=nessun segnale  P=0.6475 SDE=15.5 SNR=nan depth=nanppm oe=nan sec=nan match=None [sotto soglia] bls 56s
+[KIC 10592770] 18 files, 66864 samples, search 23.8s, download/load 31.9s
+KIC 10592770         truth=nessun segnale  pred=falso positivo  P=93.1233 SDE=12.7 SNR=13.9 depth=146ppm oe=12.4 sec=-0.4 match=None [pari/dispari 12.4σ] bls 84s
+[KIC 10323195] 18 files, 66864 samples, search 13.5s, download/load 29.7s
+KIC 10323195         truth=nessun segnale  pred=nessun segnale  P=0.5569 SDE=24.5 SNR=nan depth=nanppm oe=nan sec=nan match=None [sotto soglia] bls 55s
+confusion (rows=truth, cols=pred) ['pianeta', 'falso positivo', 'nessun segnale']
+[[3 1 0]
+ [0 4 0]
+ [0 1 2]]

@@ -8,5 +8,6 @@
     "bullet-points",
     "image-center"
   ],
-  "theme": "obsidian"
+  "theme": "obsidian",
+  "showRibbon": true
 }

@@ -1,0 +1,26 @@
+baseline (no injection): P=0.6475 SDE=15.5 sigma1=51.7 ppm
+SNR_exp   0.0-7.1   :  0/14 recovered
+SNR_exp   7.1-10    :  1/ 7 recovered
+SNR_exp  10.0-12.5  :  0/ 5 recovered
+SNR_exp  12.5-15    :  4/ 6 recovered
+SNR_exp  15.0-20    :  6/ 6 recovered
+SNR_exp  20.0-1e+09 : 32/32 recovered
+lost because the highest peak was elsewhere: 27 / 27 ; of which at the baseline spurious period: 27
+max SNR_exp lost: 13.4  min SNR_exp recovered: 9.5
+depth x period (recovered/2):
+ppm \ P     3     7    15    30    60
+     10      1     0     0     0     0
+     15      2     0     0     0     0
+     20      2     2     0     0     0
+     30      2     2     2     0     0
+     50      2     2     2     2     2
+    100      2     2     2     2     2
+    300      2     2     2     2     2
+noise slider on Kepler-10 b:
+  +   0 ppm: recovered 2/2, SDE 108, 108, sigma1 58 ppm
+  + 400 ppm: recovered 2/2, SDE 83, 90, sigma1 401 ppm
+  + 800 ppm: recovered 2/2, SDE 47, 35, sigma1 786 ppm
+  +1200 ppm: recovered 1/2, SDE 19, 24, sigma1 1174 ppm
+  +1600 ppm: recovered 0/2, SDE 19, 19, sigma1 1572 ppm
+  +2400 ppm: recovered 0/2, SDE 20, 19, sigma1 2349 ppm
+  +3200 ppm: recovered 0/2, SDE 18, 19, sigma1 3113 ppm

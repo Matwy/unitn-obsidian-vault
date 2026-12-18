@@ -1,0 +1,40 @@
+[KIC 6922244] 18 files, 66864 samples, search 15.8s, download/load 26.6s
+[KIC 11337566] 15 files, 53029 samples, search 12.2s, download/load 27.0s
+[KIC 8801343] 18 files, 66864 samples, search 22.1s, download/load 31.0s
+[KIC 10488450] 15 files, 53514 samples, search 18.0s, download/load 25.6s
+[KIC 10002817] 18 files, 66864 samples, search 12.0s, download/load 30.1s
+[KIC 10130724] 18 files, 66864 samples, search 10.0s, download/load 29.8s
+analysis of 17 stars in parallel: 399s
+[A] Kepler-1 (TrES-2)  vero=pianeta         v1=falso positivo  v2=pianeta         P=2.4706 D=1.5h SDE=128.2 SNR=7159.4 δ=10524 odd/even=10531/10518 sec=10.0 ep_med/mean=1.02 match=K00001.01 | v1: pari/dispari 4.5σ, secondaria 6.8σ | v2: transito pulito
+[A] Kepler-10          vero=pianeta         v1=pianeta         v2=pianeta         P=0.8375 D=1.5h SDE=107.6 SNR=211.7 δ=178 odd/even=176/180 sec=0.4 ep_med/mean=0.99 match=K00072.01 | v1: transito pulito | v2: transito pulito
+[A] Kepler-806         vero=pianeta         v1=pianeta         v2=pianeta         P=8.0922 D=5.0h SDE=80.3 SNR=31.0 δ=49 odd/even=52/45 sec=0.9 ep_med/mean=0.96 match=K01283.01 | v1: transito pulito | v2: transito pulito
+[A] Kepler-1163        vero=pianeta         v1=pianeta         v2=pianeta         P=6.1179 D=3.0h SDE=70.1 SNR=23.8 δ=48 odd/even=48/49 sec=2.2 ep_med/mean=0.94 match=K02260.01 | v1: transito pulito | v2: transito pulito
+[A] KOI-23             vero=falso positivo  v1=falso positivo  v2=falso positivo  P=4.6932 D=4.0h SDE=88.8 SNR=4576.7 δ=13430 odd/even=13454/13405 sec=313.1 ep_med/mean=1.00 match=K00023.01 | v1: pari/dispari 8.3σ, secondaria 108.0σ | v2: secondaria 108.0σ, 2.3% del primario
+[A] KOI-1284           vero=falso positivo  v1=falso positivo  v2=falso positivo  P=1.5585 D=2.0h SDE=100.2 SNR=2518.7 δ=7517 odd/even=9137/5891 sec=-13.3 ep_med/mean=0.98 match=K01284.01 ×0.5 | v1: pari/dispari 543.9σ | v2: pari/dispari 543.9σ, 43%
+[A] KOI-19             vero=falso positivo  v1=falso positivo  v2=falso positivo  P=1.2032 D=1.5h SDE=127.9 SNR=754.2 δ=1935 odd/even=1986/1885 sec=76.9 ep_med/mean=1.01 match=K00019.01 | v1: pari/dispari 19.6σ, secondaria 30.0σ | v2: secondaria 30.0σ, 4.0% del primario
+[A] KOI-88             vero=falso positivo  v1=falso positivo  v2=falso positivo  P=2.5899 D=3.0h SDE=95.3 SNR=72.8 δ=77 odd/even=70/86 sec=1.7 ep_med/mean=0.74 match=K00088.01 ×0.5 | v1: pari/dispari 7.5σ | v2: pari/dispari 7.5σ, 21%
+[A] KIC 10972507       vero=nessun segnale  v1=falso positivo  v2=nessun segnale  P=0.6475 D=10.0h SDE=15.5 SNR=10.7 δ=3 odd/even=2/3 sec=1.5 ep_med/mean=1.03 match=None | v1: secondaria 6.1σ | v2: D/P = 0.64: variabilità, non transito
+[A] KIC 10592770       vero=nessun segnale  v1=falso positivo  v2=nessun segnale  P=93.1233 D=1.0h SDE=12.7 SNR=13.9 δ=146 odd/even=44/311 sec=-3.7 ep_med/mean=0.27 match=None | v1: pari/dispari 12.4σ | v2: evento singolo (mediana/media = 0.27)
+[A] KIC 10323195       vero=nessun segnale  v1=nessun segnale  v2=nessun segnale  P=0.5569 D=10.0h SDE=24.5 SNR=6.9 δ=73 odd/even=70/76 sec=38.1 ep_med/mean=0.91 match=None | v1: sotto soglia | v2: sotto soglia
+[B] Kepler-8           vero=pianeta         v1=falso positivo  v2=pianeta         P=3.5225 D=3.0h SDE=102.6 SNR=2024.7 δ=7448 odd/even=7441/7456 sec=14.6 ep_med/mean=1.01 match=K00010.01 | v1: secondaria 3.9σ | v2: transito pulito
+[B] Kepler-1298        vero=pianeta         v1=pianeta         v2=pianeta         P=7.1282 D=5.0h SDE=44.7 SNR=19.9 δ=35 odd/even=33/36 sec=-0.9 ep_med/mean=0.91 match=K02632.01 | v1: transito pulito | v2: transito pulito
+[B] KOI-1247           vero=falso positivo  v1=falso positivo  v2=falso positivo  P=2.7399 D=3.0h SDE=89.0 SNR=1125.3 δ=19030 odd/even=19014/19045 sec=1711.7 ep_med/mean=1.01 match=K01247.01 | v1: secondaria 100.7σ | v2: secondaria 100.7σ, 9.0% del primario
+[B] KOI-290            vero=falso positivo  v1=falso positivo  v2=falso positivo  P=2.6834 D=2.0h SDE=60.3 SNR=55.3 δ=180 odd/even=176/183 sec=20.9 ep_med/mean=1.00 match=K00290.01 | v1: secondaria 6.5σ | v2: secondaria 6.5σ, 11.7% del primario
+[B] KIC 10002817       vero=nessun segnale  v1=pianeta         v2=nessun segnale  P=0.6286 D=8.0h SDE=14.1 SNR=10.0 δ=3 odd/even=3/3 sec=0.1 ep_med/mean=0.86 match=None | v1: transito pulito | v2: D/P = 0.53: variabilità, non transito
+[B] KIC 10130724       vero=nessun segnale  v1=falso positivo  v2=nessun segnale  P=93.1595 D=1.0h SDE=19.5 SNR=15.4 δ=143 odd/even=259/28 sec=-21.8 ep_med/mean=0.18 match=None | v1: pari/dispari 12.5σ | v2: evento singolo (mediana/media = 0.18)
+set A v1: correct 8/11  (rows=truth, cols=pred ['pianeta', 'falso positivo', 'nessun segnale'])
+[[3 1 0]
+ [0 4 0]
+ [0 2 1]]
+set A v2: correct 11/11  (rows=truth, cols=pred ['pianeta', 'falso positivo', 'nessun segnale'])
+[[4 0 0]
+ [0 4 0]
+ [0 0 3]]
+set B v1: correct 3/6  (rows=truth, cols=pred ['pianeta', 'falso positivo', 'nessun segnale'])
+[[1 1 0]
+ [0 2 0]
+ [1 1 0]]
+set B v2: correct 6/6  (rows=truth, cols=pred ['pianeta', 'falso positivo', 'nessun segnale'])
+[[2 0 0]
+ [0 2 0]
+ [0 0 2]]

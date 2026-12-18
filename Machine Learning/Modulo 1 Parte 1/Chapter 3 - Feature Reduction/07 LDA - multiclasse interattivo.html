@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDA multiclasse: visualizzazione interattiva</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #fcfcfb; --page: #f9f9f7;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
+  --plane: rgba(82,81,78,0.10); --btn: #f0efec;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #1a1a19; --page: #0d0d0d;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+    --plane: rgba(195,194,183,0.10); --btn: #262624;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); margin: 0 0 14px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 12px; }
+.legend { display: flex; gap: 14px; color: var(--text-secondary); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.big-dot { width: 14px; height: 14px; border: 2px solid var(--surface-1); box-shadow: 0 0 0 1px var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--btn); color: var(--text-primary); }
+button:hover { border-color: var(--muted); }
+.grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.col { display: flex; flex-direction: column; gap: 14px; }
+h2 { font-size: 14px; margin: 0 0 6px; }
+h3 { font-size: 13px; margin: 10px 0 4px; font-weight: 600; }
+.hint { color: var(--muted); font-weight: 400; }
+.j { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-weight: 400; }
+canvas { width: 100%; display: block; touch-action: none; }
+#c3d { cursor: grab; }
+#c3d.dragging { cursor: grabbing; }
+.notes { margin-top: 14px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; }
+@media (max-width: 860px) { .notes { grid-template-columns: 1fr; } }
+.notes ol { margin: 0; padding-left: 20px; }
+.notes li { margin-bottom: 6px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-secondary); font-weight: 600; }
+.tip { position: fixed; pointer-events: none; opacity: 0; transition: opacity .1s;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 10; }
+</style>
+</head>
+<body class="viz-root">
+<div class="wrap">
+  <h1>LDA con C = 3 classi in n = 3 dimensioni: proiezione su C − 1 = 2</h1>
+  <p class="sub">Dati sintetici: ogni classe è una nuvola allungata nella stessa direzione. Trascina il grafico 3D per ruotarlo; passa sopra i punti per i valori.</p>
+
+  <div class="bar">
+    <div class="legend">
+      <span><i class="dot" style="background:var(--series-1)"></i>Classe 1</span>
+      <span><i class="dot" style="background:var(--series-2)"></i>Classe 2</span>
+      <span><i class="dot" style="background:var(--series-3)"></i>Classe 3</span>
+      <span><i class="dot big-dot" style="background:var(--muted)"></i>media di classe</span>
+    </div>
+    <div class="controls">
+      <button data-view="init">Vista iniziale</button>
+      <button data-view="front">Piano dei centri di fronte</button>
+      <button data-view="w1">Asse orizzontale = w₁ (J massimo)</button>
+      <button data-view="w3">Asse orizzontale = w₃ (J = 0)</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Spazio originale (x₁, x₂, x₃) <span class="hint">· trascina per ruotare</span></h2>
+      <canvas id="c3d" data-aspect="0.98"></canvas>
+      <h3>Proiezione sull'asse orizzontale dello schermo <span class="j" id="jlive"></span></h3>
+      <canvas id="live" data-aspect="0.2"></canvas>
+    </section>
+    <section class="col">
+      <div class="card">
+        <h2>Proiezione LDA: (y₁, y₂) = (w₁ᵗx, w₂ᵗx)</h2>
+        <canvas id="lda" data-aspect="0.62"></canvas>
+      </div>
+      <div class="card">
+        <h2>Per confronto: PCA (PC1, PC2)</h2>
+        <canvas id="pca" data-aspect="0.62"></canvas>
+      </div>
+      <div class="card">
+        <h2>La direzione scartata: w₃ <span class="j" id="jw3"></span></h2>
+        <canvas id="w3" data-aspect="0.26"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <div class="card notes">
+    <div>
+      <h2>Cosa osservare</h2>
+      <ol>
+        <li><b>I centri stanno su un piano.</b> I tre cerchi grandi (le medie di classe) definiscono il piano grigio: 3 punti stanno sempre su un piano, cioè in 2 = C − 1 dimensioni.</li>
+        <li><b>La direzione inutile.</b> Premi «Asse orizzontale = w₃». Vedi il piano di taglio e i tre centri si allineano in verticale. Nella striscia sotto, le tre classi cadono una sopra l'altra: J = 0. w₃ è perpendicolare al piano dei centri ed è l'autovettore con autovalore 0, quello che LDA scarta.</li>
+        <li><b>La direzione migliore.</b> Premi «Asse orizzontale = w₁»: J vale λ₁, il massimo possibile. Ruota a mano e prova a superarlo: non ci riesci.</li>
+        <li><b>LDA contro PCA.</b> LDA usa w₁ e w₂ e separa tutte e tre le classi. La PCA prende le direzioni di massima varianza totale. PC1 è la direzione in cui ogni nuvola è allungata, cioè dispersione dentro le classi, e così le classi 2 e 3 si mescolano.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Autovalori di S<sub>W</sub>⁻¹S<sub>B</sub></h2>
+      <table id="eig"></table>
+      <p class="sub" style="margin-top:8px">Ogni autovalore è il valore di J lungo il suo autovettore. S<sub>B</sub> ha rango ≤ C − 1 = 2, quindi il terzo è zero.</p>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+// ---------- piccola algebra 3D ----------
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const add = (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+const mul = (a, s) => [a[0]*s, a[1]*s, a[2]*s];
+const norm = a => Math.hypot(a[0], a[1], a[2]);
+const unit = a => mul(a, 1 / norm(a));
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const zeros = () => [[0,0,0],[0,0,0],[0,0,0]];
+const matVec = (M, v) => M.map(r => dot(r, v));
+const T = M => [0,1,2].map(i => [M[0][i], M[1][i], M[2][i]]);
+const matMul = (A, B) => A.map(r => [0,1,2].map(j => r[0]*B[0][j] + r[1]*B[1][j] + r[2]*B[2][j]));
+const quad = (M, w) => dot(w, matVec(M, w));
+function outerAdd(M, a, w) { for (let i=0;i<3;i++) for (let j=0;j<3;j++) M[i][j] += w*a[i]*a[j]; }
+function rot(v, k, t) { const c = Math.cos(t), s = Math.sin(t);
+  return add(add(mul(v, c), mul(cross(k, v), s)), mul(k, dot(k, v)*(1-c))); }
+function rotX(a) { const c=Math.cos(a), s=Math.sin(a); return [[1,0,0],[0,c,-s],[0,s,c]]; }
+function rotZ(a) { const c=Math.cos(a), s=Math.sin(a); return [[c,-s,0],[s,c,0],[0,0,1]]; }
+
+// autovalori/autovettori di una matrice simmetrica 3x3 (Jacobi)
+function jacobi(A0) {
+  const a = A0.map(r => r.slice()); const V = [[1,0,0],[0,1,0],[0,0,1]];
+  for (let sweep = 0; sweep < 60; sweep++) {
+    const off = a[0][1]**2 + a[0][2]**2 + a[1][2]**2;
+    if (off < 1e-24) break;
+    for (let p = 0; p < 3; p++) for (let q = p+1; q < 3; q++) {
+      if (Math.abs(a[p][q]) < 1e-18) continue;
+      const th = (a[q][q] - a[p][p]) / (2*a[p][q]);
+      const t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th*th + 1));
+      const c = 1 / Math.sqrt(t*t + 1), s = t*c;
+      for (let k=0;k<3;k++) { const x=a[k][p], y=a[k][q]; a[k][p]=c*x-s*y; a[k][q]=s*x+c*y; }
+      for (let k=0;k<3;k++) { const x=a[p][k], y=a[q][k]; a[p][k]=c*x-s*y; a[q][k]=s*x+c*y; }
+      for (let k=0;k<3;k++) { const x=V[k][p], y=V[k][q]; V[k][p]=c*x-s*y; V[k][q]=s*x+c*y; }
+    }
+  }
+  return [0,1,2].map(i => ({ val: a[i][i], vec: [V[0][i], V[1][i], V[2][i]] }))
+                .sort((x, y) => y.val - x.val);
+}
+function cholesky(A) { const L = zeros();
+  for (let i=0;i<3;i++) for (let j=0;j<=i;j++) { let s = A[i][j];
+    for (let k=0;k<j;k++) s -= L[i][k]*L[j][k];
+    L[i][j] = i === j ? Math.sqrt(s) : s / L[j][j]; }
+  return L; }
+function invLower(L) { const X = zeros();
+  for (let c=0;c<3;c++) for (let i=0;i<3;i++) { let s = i === c ? 1 : 0;
+    for (let k=0;k<i;k++) s -= L[i][k]*X[k][c]; X[i][c] = s / L[i][i]; }
+  return X; }
+function fixSign(v) { const i = [0,1,2].reduce((b, k) => Math.abs(v[k]) > Math.abs(v[b]) ? k : b, 0);
+  return v[i] < 0 ? mul(v, -1) : v; }
+
+// ---------- dati sintetici (seed fisso) ----------
+function mulberry32(a) { return function() { a |= 0; a = a + 0x6D2B79F5 | 0;
+  let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rnd = mulberry32(11);
+const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*rnd()); };
+
+const C = 3, NPER = 60;
+const dL = unit([0.8, 0, 0.6]), e1 = [-0.6, 0, 0.8], e2 = [0, 1, 0];   // nuvole allungate lungo dL
+const centersL = [[0, 2.2, 0], [-1.9, -1.1, 0], [1.9, -1.1, 0]];        // centri su un piano
+const R = matMul(rotZ(0.6), rotX(-0.55));                               // inclino tutto
+const pts = [];
+centersL.forEach((c, k) => { for (let i = 0; i < NPER; i++) {
+  const p = add(add(add(c, mul(dL, 2.4*gauss())), mul(e1, 0.45*gauss())), mul(e2, 0.45*gauss()));
+  pts.push({ x: matVec(R, p), c: k, j: rnd() }); } });
+
+// ---------- LDA e PCA calcolate dai dati ----------
+const N = pts.length;
+const m = mul(pts.reduce((s, p) => add(s, p.x), [0,0,0]), 1/N);
+const means = [0,1,2].map(k => { const P = pts.filter(p => p.c === k);
+  return mul(P.reduce((s, p) => add(s, p.x), [0,0,0]), 1/P.length); });
+const SW = zeros(), SB = zeros(), ST = zeros();
+pts.forEach(p => { outerAdd(SW, sub(p.x, means[p.c]), 1); outerAdd(ST, sub(p.x, m), 1); });
+means.forEach(mk => outerAdd(SB, sub(mk, m), NPER));
+
+const Li = invLower(cholesky(SW));
+const eig = jacobi(matMul(matMul(Li, SB), T(Li)));        // problema generalizzato S_B w = λ S_W w
+const W = eig.map(e => fixSign(unit(matVec(T(Li), e.vec))));
+const lam = W.map(w => quad(SB, w) / quad(SW, w));
+const PC = jacobi(ST).map(e => fixSign(e.vec));
+
+const nrm = unit(cross(sub(means[1], means[0]), sub(means[2], means[0])));  // normale al piano dei centri
+const u1 = unit(sub(means[0], m)), u2 = cross(nrm, u1);
+const radii = pts.map(p => norm(sub(p.x, m))).sort((a, b) => a - b);
+const Rmax = radii[Math.floor(0.97*N)];
+const ldaXY = pts.map(p => [dot(W[0], sub(p.x, m)), dot(W[1], sub(p.x, m))]);
+const pcaXY = pts.map(p => [dot(PC[0], sub(p.x, m)), dot(PC[1], sub(p.x, m))]);
+const ldaM = means.map(mk => [dot(W[0], sub(mk, m)), dot(W[1], sub(mk, m))]);
+const pcaM = means.map(mk => [dot(PC[0], sub(mk, m)), dot(PC[1], sub(mk, m))]);
+
+// ---------- disegno ----------
+const root = document.body;
+const v = k => getComputedStyle(root).getPropertyValue(k).trim();
+const col = k => v('--series-' + (k+1));
+const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+const fmt = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d).replace('-', '−');
+const hits = new Map();
+
+function setup(cv) {
+  const dpr = window.devicePixelRatio || 1, Wd = cv.clientWidth, H = Math.round(Wd * +cv.dataset.aspect);
+  cv.style.height = H + 'px';
+  if (cv.width !== Math.round(Wd*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(Wd*dpr); cv.height = Math.round(H*dpr); }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, Wd, H);
+  return { ctx, W: Wd, H };
+}
+function circle(ctx, x, y, r, fill, ring, ringW) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 2*Math.PI); ctx.fillStyle = fill; ctx.fill();
+  if (ring) { ctx.lineWidth = ringW; ctx.strokeStyle = ring; ctx.stroke(); }
+}
+function arrow(ctx, x0, y0, x1, y1, color, dashed, label) {
+  ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5;
+  if (dashed) ctx.setLineDash([6, 5]);
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
+  const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0);
+  if (L > 12) { ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - 11*Math.cos(a - 0.4), y1 - 11*Math.sin(a - 0.4));
+    ctx.lineTo(x1 - 11*Math.cos(a + 0.4), y1 - 11*Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); }
+  ctx.font = '600 13px ' + FONT; ctx.textBaseline = 'middle';
+  const ux = L > 1 ? (x1 - x0)/L : 1, uy = L > 1 ? (y1 - y0)/L : 0;
+  ctx.textAlign = ux >= 0 ? 'left' : 'right';
+  ctx.fillText(label, x1 + ux*8, y1 + uy*8 + (Math.abs(uy) > 0.9 ? 0 : -2));
+  ctx.restore();
+}
+
+// camera ortografica: r = destra, u = su, b = verso chi guarda
+function ortho(c) { const r = unit(c.r); const u = unit(sub(c.u, mul(r, dot(c.u, r)))); return { r, u, b: cross(r, u) }; }
+const camInit = (() => { let c = { r: [1,0,0], u: [0,0,1], b: [0,-1,0] };
+  c.r = rot(c.r, c.u, 0.5); c.b = rot(c.b, c.u, 0.5); c.u = rot(c.u, c.r, 0.38); return ortho(c); })();
+let cam = camInit;
+const views = {
+  init: () => camInit,
+  front: () => ortho({ r: unit(sub(means[2], means[1])), u: cross(nrm, unit(sub(means[2], means[1]))) }),
+  w1: () => ortho({ r: W[0], u: W[1] }),
+  w3: () => ortho({ r: W[2], u: u1 }),
+};
+
+function draw3D() {
+  const cv = document.getElementById('c3d'); const { ctx, W: Wd, H } = setup(cv);
+  const s = 0.44 * Math.min(Wd, H) / Rmax;
+  const P = p => { const q = sub(p, m); return [Wd/2 + s*dot(cam.r, q), H/2 - s*dot(cam.u, q), dot(cam.b, q)]; };
+  // assi originali
+  ctx.font = '12px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  [[1,0,0],[0,1,0],[0,0,1]].forEach((e, i) => {
+    const a = P(m), b = P(add(m, mul(e, Rmax*0.9)));
+    ctx.strokeStyle = v('--axis'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    const c = P(add(m, mul(e, Rmax*0.98))); ctx.fillStyle = v('--muted'); ctx.fillText('x' + '₁₂₃'[i], c[0], c[1]);
+  });
+  // piano dei centri
+  const a = 3.4, corners = [[1,1],[1,-1],[-1,-1],[-1,1]].map(([i, j]) => P(add(m, add(mul(u1, a*i), mul(u2, a*j)))));
+  ctx.beginPath(); corners.forEach((c, i) => i ? ctx.lineTo(c[0], c[1]) : ctx.moveTo(c[0], c[1])); ctx.closePath();
+  ctx.fillStyle = v('--plane'); ctx.fill(); ctx.strokeStyle = v('--axis'); ctx.lineWidth = 1; ctx.stroke();
+  const mp = means.map(P);
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = v('--muted'); ctx.beginPath();
+  mp.forEach((c, i) => i ? ctx.lineTo(c[0], c[1]) : ctx.moveTo(c[0], c[1])); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  // punti ordinati per profondità
+  const list = pts.map((p, i) => ({ i, q: P(p.x) })).sort((A, B) => A.q[2] - B.q[2]);
+  const surf = v('--surface-1'), h = [];
+  ctx.globalAlpha = 0.8;
+  list.forEach(({ i, q }) => { circle(ctx, q[0], q[1], 4, col(pts[i].c), surf, 1);
+    h.push({ x: q[0], y: q[1], text: `Classe ${pts[i].c+1} · x = (${pts[i].x.map(z => fmt(z)).join(', ')})` }); });
+  ctx.globalAlpha = 1;
+  mp.forEach((c, k) => { circle(ctx, c[0], c[1], 8, col(k), surf, 2.5);
+    h.push({ x: c[0], y: c[1], text: `Media classe ${k+1}` }); });
+  // direzioni LDA
+  const o = P(m), L = Rmax * 0.62;
+  [[0, false, 'w₁'], [1, false, 'w₂'], [2, true, 'w₃ (J = 0)']].forEach(([k, dashed, lab]) => {
+    const e = P(add(m, mul(W[k], L))); arrow(ctx, o[0], o[1], e[0], e[1], dashed ? v('--muted') : v('--text-primary'), dashed, lab); });
+  hits.set(cv, h);
+}
+
+function drawStrip(cv, dir, range) {
+  const { ctx, W: Wd, H } = setup(cv);
+  const left = 70, right = 12, top = 6, lane = (H - top - 18) / C;
+  const X = t => left + (t + range) / (2*range) * (Wd - left - right);
+  ctx.strokeStyle = v('--grid'); ctx.lineWidth = 1;
+  ctx.font = '12px ' + FONT; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  for (let k = 0; k < C; k++) { const y = top + lane*(k + 0.5);
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(Wd - right, y); ctx.stroke();
+    ctx.fillStyle = v('--text-secondary'); ctx.fillText('Classe ' + (k+1), 4, y); }
+  const surf = v('--surface-1'), h = [];
+  ctx.globalAlpha = 0.7;
+  pts.forEach(p => { const t = dot(dir, sub(p.x, m)), x = X(t), y = top + lane*(p.c + 0.5) + (p.j - 0.5)*lane*0.6;
+    circle(ctx, x, y, 4, col(p.c), surf, 1); h.push({ x, y, text: `Classe ${p.c+1} · y = ${fmt(t)}` }); });
+  ctx.globalAlpha = 1;
+  means.forEach((mk, k) => { const x = X(dot(dir, sub(mk, m))), y = top + lane*(k + 0.5);
+    ctx.strokeStyle = v('--text-primary'); ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(x, y - lane*0.48); ctx.lineTo(x, y + lane*0.48); ctx.stroke(); });
+  ctx.fillStyle = v('--muted'); ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText('trattino verticale = media della classe proiettata', Wd - right, H);
+  hits.set(cv, h);
+}
+
+function drawScatter(cv, xy, mxy, xl, yl) {
+  const { ctx, W: Wd, H } = setup(cv);
+  const pad = 26;
+  let x0 = Math.min(...xy.map(p => p[0])), x1 = Math.max(...xy.map(p => p[0]));
+  let y0 = Math.min(...xy.map(p => p[1])), y1 = Math.max(...xy.map(p => p[1]));
+  const s = Math.min((Wd - 2*pad) / (x1 - x0), (H - 2*pad) / (y1 - y0));    // stessa scala sui due assi
+  const cx = (x0 + x1)/2, cy = (y0 + y1)/2;
+  const X = t => Wd/2 + (t - cx)*s, Y = t => H/2 - (t - cy)*s;
+  ctx.strokeStyle = v('--grid'); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(Wd, Y(0)); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.stroke();
+  ctx.font = '12px ' + FONT; ctx.fillStyle = v('--muted');
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText(xl + ' →', Wd - 4, H - 2);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('↑ ' + yl, 4, 2);
+  const surf = v('--surface-1'), h = [];
+  ctx.globalAlpha = 0.75;
+  xy.forEach((p, i) => { const x = X(p[0]), y = Y(p[1]); circle(ctx, x, y, 4, col(pts[i].c), surf, 1);
+    h.push({ x, y, text: `Classe ${pts[i].c+1} · ${xl} = ${fmt(p[0])}, ${yl} = ${fmt(p[1])}` }); });
+  ctx.globalAlpha = 1;
+  ctx.font = '600 12px ' + FONT; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  mxy.forEach((p, k) => { const x = X(p[0]), y = Y(p[1]); circle(ctx, x, y, 8, col(k), surf, 2.5);
+    ctx.fillStyle = v('--text-primary'); ctx.fillText(String(k+1), x + 11, y - 9); });
+  hits.set(cv, h);
+}
+
+function drawLive() {
+  draw3D();
+  drawStrip(document.getElementById('live'), cam.r, Rmax);
+  const J = quad(SB, cam.r) / quad(SW, cam.r);
+  document.getElementById('jlive').textContent = `· J = ${fmt(J)}   (massimo λ₁ = ${fmt(lam[0])})`;
+}
+function drawAll() {
+  drawLive();
+  drawScatter(document.getElementById('lda'), ldaXY, ldaM, 'y₁', 'y₂');
+  drawScatter(document.getElementById('pca'), pcaXY, pcaM, 'PC1', 'PC2');
+  const w3r = Math.max(...pts.map(p => Math.abs(dot(W[2], sub(p.x, m))))) * 1.05;
+  drawStrip(document.getElementById('w3'), W[2], w3r);
+  document.getElementById('jw3').textContent = `· J = ${fmt(lam[2])}: i tre centri coincidono`;
+}
+
+// tabella autovalori
+document.getElementById('eig').innerHTML =
+  '<tr><th>Autovettore</th><th>λ = J</th><th>Uso</th></tr>' +
+  W.map((w, k) => `<tr><td>w${'₁₂₃'[k]}</td><td>${lam[k] < 1e-9 ? '≈ 0' : fmt(lam[k])}</td><td>${k < 2 ? 'tenuto' : 'scartato'}</td></tr>`).join('');
+
+// ---------- interazione ----------
+let anim = 0, dragging = false, last = null;
+function goTo(name, instant) {
+  const t = views[name](); cancelAnimationFrame(anim);
+  if (instant) { cam = t; drawLive(); return; }
+  const f = { r: cam.r, u: cam.u };
+  const tr = dot(f.r, t.r) < 0 ? mul(t.r, -1) : t.r, tu = dot(f.u, t.u) < 0 ? mul(t.u, -1) : t.u;
+  const t0 = performance.now();
+  const step = now => { let a = Math.min(1, (now - t0) / 700); a = a < 0.5 ? 2*a*a : 1 - (-2*a + 2)**2 / 2;
+    const lr = add(mul(f.r, 1 - a), mul(tr, a)), lu = add(mul(f.u, 1 - a), mul(tu, a));
+    cam = ortho({ r: lr, u: lu }); drawLive(); if (a < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+document.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.view)));
+
+const c3d = document.getElementById('c3d');
+c3d.addEventListener('pointerdown', e => { dragging = true; last = [e.clientX, e.clientY]; c3d.setPointerCapture(e.pointerId); c3d.classList.add('dragging'); cancelAnimationFrame(anim); });
+c3d.addEventListener('pointerup', () => { dragging = false; c3d.classList.remove('dragging'); });
+c3d.addEventListener('pointermove', e => { if (!dragging) return;
+  const dx = (e.clientX - last[0]) * 0.01, dy = (e.clientY - last[1]) * 0.01; last = [e.clientX, e.clientY];
+  let { r, u, b } = cam;
+  r = rot(r, u, -dx); b = rot(b, u, -dx);
+  u = rot(u, r, -dy); b = rot(b, r, -dy);
+  cam = ortho({ r, u }); drawLive(); });
+
+const tip = document.getElementById('tip');
+['c3d', 'live', 'lda', 'pca', 'w3'].forEach(id => { const cv = document.getElementById(id);
+  cv.addEventListener('pointermove', e => {
+    if (dragging) { tip.style.opacity = 0; return; }
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    let best = null, bd = 100;
+    for (const h of hits.get(cv) || []) { const d = (h.x - x)**2 + (h.y - y)**2; if (d < bd) { bd = d; best = h; } }
+    if (best) { tip.textContent = best.text; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; tip.style.opacity = 1; }
+    else tip.style.opacity = 0; });
+  cv.addEventListener('pointerleave', () => tip.style.opacity = 0); });
+
+new ResizeObserver(() => drawAll()).observe(document.querySelector('.grid'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+drawAll();
+const h0 = location.hash.slice(1); if (views[h0]) goTo(h0, true);
+</script>
+</body>
+</html>

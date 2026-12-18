@@ -1,0 +1,88 @@
+[KIC 10972507] local: 18 files, 69778 samples, 0.12s
+no injection: {'period': 0.6475437004165736, 'sde': 15.484208171342967, 'snr_vet': 10.711467540369703, 'sigma1_ppm': 51.70767629040722}
+[KIC 11904151] local: 15 files, 54876 samples, 0.11s
+84 pipelines in 660s
+d=  10 P=  3.0 SNRexp=   9.5 -> P=  3.0000 SDE=  16.2 SNR=  10.8 rec=True alias=False
+d=  10 P=  3.0 SNRexp=   9.4 -> P=  0.6475 SDE=  15.2 SNR=  11.0 rec=False alias=False
+d=  10 P=  7.0 SNRexp=   7.1 -> P=  0.6475 SDE=  15.5 SNR=  10.8 rec=False alias=False
+d=  10 P=  7.0 SNRexp=   6.9 -> P=  0.6475 SDE=  15.4 SNR=  10.6 rec=False alias=False
+d=  10 P= 15.0 SNRexp=   5.5 -> P=  0.6475 SDE=  15.5 SNR=  10.8 rec=False alias=False
+d=  10 P= 15.0 SNRexp=   5.5 -> P=  0.6475 SDE=  15.4 SNR=  10.7 rec=False alias=False
+d=  10 P= 30.0 SNRexp=   4.2 -> P=  0.6475 SDE=  15.4 SNR=  10.7 rec=False alias=False
+d=  10 P= 30.0 SNRexp=   4.3 -> P=  0.6475 SDE=  15.4 SNR=  10.8 rec=False alias=False
+d=  10 P= 60.0 SNRexp=   3.6 -> P=  0.6475 SDE=  15.4 SNR=  10.7 rec=False alias=False
+d=  10 P= 60.0 SNRexp=   3.5 -> P=  0.6475 SDE=  15.5 SNR=  10.7 rec=False alias=False
+d=  15 P=  3.0 SNRexp=  14.0 -> P=  3.0001 SDE=  24.9 SNR=  13.2 rec=True alias=False
+d=  15 P=  3.0 SNRexp=  14.1 -> P=  3.0000 SDE=  16.3 SNR=  10.9 rec=True alias=False
+d=  15 P=  7.0 SNRexp=  10.6 -> P=  0.6475 SDE=  15.5 SNR=  10.7 rec=False alias=False
+d=  15 P=  7.0 SNRexp=  10.5 -> P=  0.6475 SDE=  15.3 SNR=  10.6 rec=False alias=False
+d=  15 P= 15.0 SNRexp=   8.1 -> P=  0.6475 SDE=  15.3 SNR=  10.7 rec=False alias=False
+d=  15 P= 15.0 SNRexp=   8.4 -> P=  0.6475 SDE=  15.7 SNR=  10.4 rec=False alias=False
+d=  15 P= 30.0 SNRexp=   6.6 -> P=  0.6475 SDE=  15.4 SNR=  10.9 rec=False alias=False
+d=  15 P= 30.0 SNRexp=   6.6 -> P=  0.6475 SDE=  15.4 SNR=  10.5 rec=False alias=False
+d=  15 P= 60.0 SNRexp=   5.1 -> P=  0.6475 SDE=  15.4 SNR=  10.5 rec=False alias=False
+d=  15 P= 60.0 SNRexp=   5.0 -> P=  0.6475 SDE=  15.4 SNR=  10.5 rec=False alias=False
+d=  20 P=  3.0 SNRexp=  19.0 -> P=  2.9999 SDE=  45.5 SNR=  18.2 rec=True alias=False
+d=  20 P=  3.0 SNRexp=  18.7 -> P=  3.0000 SDE=  42.1 SNR=  17.4 rec=True alias=False
+d=  20 P=  7.0 SNRexp=  14.2 -> P=  6.9999 SDE=  20.5 SNR=  12.0 rec=True alias=False
+d=  20 P=  7.0 SNRexp=  14.1 -> P=  6.9999 SDE=  16.2 SNR=  10.7 rec=True alias=False
+d=  20 P= 15.0 SNRexp=  11.1 -> P=  0.6475 SDE=  15.6 SNR=  10.7 rec=False alias=False
+d=  20 P= 15.0 SNRexp=  11.0 -> P=  0.6475 SDE=  15.0 SNR=  10.3 rec=False alias=False
+d=  20 P= 30.0 SNRexp=   8.9 -> P=  0.6475 SDE=  15.4 SNR=  10.9 rec=False alias=False
+d=  20 P= 30.0 SNRexp=   8.8 -> P=  0.6475 SDE=  15.6 SNR=  10.9 rec=False alias=False
+d=  20 P= 60.0 SNRexp=   7.0 -> P=  0.6475 SDE=  15.5 SNR=  10.7 rec=False alias=False
+d=  20 P= 60.0 SNRexp=   6.7 -> P=  0.6475 SDE=  16.0 SNR=  11.0 rec=False alias=False
+d=  30 P=  3.0 SNRexp=  28.5 -> P=  3.0000 SDE=  73.1 SNR=  26.0 rec=True alias=False
+d=  30 P=  3.0 SNRexp=  28.3 -> P=  3.0000 SDE=  69.3 SNR=  24.2 rec=True alias=False
+d=  30 P=  7.0 SNRexp=  21.5 -> P=  6.9999 SDE=  44.9 SNR=  18.2 rec=True alias=False
+d=  30 P=  7.0 SNRexp=  21.4 -> P=  6.9999 SDE=  44.9 SNR=  18.0 rec=True alias=False
+d=  30 P= 15.0 SNRexp=  16.2 -> P= 14.9997 SDE=  22.2 SNR=  12.5 rec=True alias=False
+d=  30 P= 15.0 SNRexp=  16.6 -> P= 14.9997 SDE=  18.9 SNR=  11.5 rec=True alias=False
+d=  30 P= 30.0 SNRexp=  13.2 -> P=  0.6475 SDE=  15.2 SNR=  10.7 rec=False alias=False
+d=  30 P= 30.0 SNRexp=  13.4 -> P=  0.6475 SDE=  15.3 SNR=  10.7 rec=False alias=False
+d=  30 P= 60.0 SNRexp=  10.4 -> P=  0.6475 SDE=  15.1 SNR=  10.7 rec=False alias=False
+d=  30 P= 60.0 SNRexp=   9.9 -> P=  0.6475 SDE=  15.1 SNR=  10.5 rec=False alias=False
+d=  50 P=  3.0 SNRexp=  47.0 -> P=  3.0000 SDE=  94.3 SNR=  39.5 rec=True alias=False
+d=  50 P=  3.0 SNRexp=  47.1 -> P=  3.0000 SDE=  95.0 SNR=  40.6 rec=True alias=False
+d=  50 P=  7.0 SNRexp=  34.4 -> P=  6.9999 SDE=  77.5 SNR=  28.5 rec=True alias=False
+d=  50 P=  7.0 SNRexp=  35.8 -> P=  6.9999 SDE=  86.6 SNR=  32.0 rec=True alias=False
+d=  50 P= 15.0 SNRexp=  27.8 -> P= 14.9997 SDE=  56.5 SNR=  20.8 rec=True alias=False
+d=  50 P= 15.0 SNRexp=  27.9 -> P= 14.9997 SDE=  60.5 SNR=  21.7 rec=True alias=False
+d=  50 P= 30.0 SNRexp=  21.6 -> P= 29.9991 SDE=  42.6 SNR=  17.3 rec=True alias=False
+d=  50 P= 30.0 SNRexp=  21.9 -> P= 30.0007 SDE=  34.1 SNR=  15.4 rec=True alias=False
+d=  50 P= 60.0 SNRexp=  16.8 -> P= 59.9998 SDE=  20.2 SNR=  12.0 rec=True alias=False
+d=  50 P= 60.0 SNRexp=  17.5 -> P= 59.9998 SDE=  26.4 SNR=  13.5 rec=True alias=False
+d= 100 P=  3.0 SNRexp=  94.3 -> P=  3.0000 SDE= 103.5 SNR=  83.1 rec=True alias=False
+d= 100 P=  3.0 SNRexp=  94.5 -> P=  2.9999 SDE=  90.5 SNR=  77.1 rec=True alias=False
+d= 100 P=  7.0 SNRexp=  68.6 -> P=  6.9999 SDE= 106.0 SNR=  58.0 rec=True alias=False
+d= 100 P=  7.0 SNRexp=  69.9 -> P=  6.9999 SDE= 104.6 SNR=  60.3 rec=True alias=False
+d= 100 P= 15.0 SNRexp=  54.4 -> P= 15.0003 SDE=  95.1 SNR=  44.6 rec=True alias=False
+d= 100 P= 15.0 SNRexp=  55.5 -> P= 14.9997 SDE= 101.3 SNR=  46.1 rec=True alias=False
+d= 100 P= 30.0 SNRexp=  44.1 -> P= 30.0007 SDE=  92.0 SNR=  33.3 rec=True alias=False
+d= 100 P= 30.0 SNRexp=  44.6 -> P= 30.0007 SDE=  95.1 SNR=  34.7 rec=True alias=False
+d= 100 P= 60.0 SNRexp=  34.9 -> P= 59.9998 SDE=  86.6 SNR=  26.2 rec=True alias=False
+d= 100 P= 60.0 SNRexp=  35.8 -> P= 59.9998 SDE=  72.0 SNR=  23.1 rec=True alias=False
+d= 300 P=  3.0 SNRexp= 284.7 -> P=  3.0000 SDE= 105.7 SNR= 265.6 rec=True alias=False
+d= 300 P=  3.0 SNRexp= 281.9 -> P=  3.0000 SDE= 105.3 SNR= 264.6 rec=True alias=False
+d= 300 P=  7.0 SNRexp= 215.8 -> P=  6.9999 SDE=  99.3 SNR= 201.2 rec=True alias=False
+d= 300 P=  7.0 SNRexp= 205.2 -> P=  6.9999 SDE= 102.0 SNR= 191.4 rec=True alias=False
+d= 300 P= 15.0 SNRexp= 164.1 -> P= 14.9997 SDE= 102.1 SNR= 153.9 rec=True alias=False
+d= 300 P= 15.0 SNRexp= 164.7 -> P= 14.9997 SDE= 101.3 SNR= 154.6 rec=True alias=False
+d= 300 P= 30.0 SNRexp= 132.7 -> P= 30.0007 SDE= 100.8 SNR= 122.1 rec=True alias=False
+d= 300 P= 30.0 SNRexp= 132.0 -> P= 30.0007 SDE= 101.3 SNR= 125.0 rec=True alias=False
+d= 300 P= 60.0 SNRexp= 105.1 -> P= 59.9998 SDE= 119.6 SNR=  93.2 rec=True alias=False
+d= 300 P= 60.0 SNRexp= 103.3 -> P= 59.9998 SDE= 123.0 SNR=  95.7 rec=True alias=False
+noise=   0 -> P=  0.8375 SDE= 107.6 SNR= 211.7 sigma1=58 rec=True
+noise=   0 -> P=  0.8375 SDE= 107.6 SNR= 211.7 sigma1=58 rec=True
+noise= 400 -> P=  0.8375 SDE=  83.2 SNR=  24.2 sigma1=401 rec=True
+noise= 400 -> P=  0.8375 SDE=  89.5 SNR=  28.4 sigma1=398 rec=True
+noise= 800 -> P=  0.8375 SDE=  46.7 SNR=  15.7 sigma1=786 rec=True
+noise= 800 -> P=  0.8375 SDE=  35.2 SNR=  13.0 sigma1=790 rec=True
+noise=1200 -> P=  0.8375 SDE=  18.9 SNR=   9.8 sigma1=1174 rec=True
+noise=1200 -> P=  0.5065 SDE=  24.2 SNR=  10.5 sigma1=1183 rec=False
+noise=1600 -> P=  0.5430 SDE=  19.5 SNR=   9.2 sigma1=1572 rec=False
+noise=1600 -> P=  0.5574 SDE=  19.0 SNR=   7.5 sigma1=1563 rec=False
+noise=2400 -> P=  0.5120 SDE=  20.3 SNR=  13.2 sigma1=2349 rec=False
+noise=2400 -> P=  0.5405 SDE=  18.5 SNR=  10.8 sigma1=2362 rec=False
+noise=3200 -> P=  0.5471 SDE=  18.3 SNR=  11.0 sigma1=3113 rec=False
+noise=3200 -> P=  0.5297 SDE=  18.9 SNR=   8.2 sigma1=3119 rec=False
